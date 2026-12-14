@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "scope": "design sources only; excludes harness and self",
+  "scope": "design sources and explicitly tracked supporting research; excludes harness and self",
   "hash_algorithm": "git blob SHA-1",
   "artifacts": [
     {
@@ -102,6 +102,11 @@
       "path": "hardware/kicad_v0.3_review/STM32H743_176pins_v0.3_review.csv",
       "git_blob_sha1": "2161b9512667fc8a8f90fae2b5a8290e28ebeaa0",
       "status": "candidate_review"
+    },
+    {
+      "path": "docs/research/PERIPHERAL_ECOSYSTEM_BENCHMARK.md",
+      "git_blob_sha1": "97ae0c3cd114872b1bfdada9c90585fe50181091",
+      "status": "research_review_only"
     }
   ]
 }
