@@ -20,3 +20,5 @@
 - [ユーザー体験・AIセットアップ構想（対話中）](USER_EXPERIENCE.md)
 
 - [公開ドローン作例・適合候補の調査](research/OPEN_DRONE_REFERENCE_BUILDS.md)
+
+- [現行要件差分](REQUIREMENTS_CURRENT.md) / [複数FW・20A級検討計画](exec-plans/active/MULTI_FIRMWARE_20A.md) / [ADR-010](adr/ADR-010-multi-firmware-20a.md)

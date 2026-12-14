@@ -1,0 +1,21 @@
+# Multi-firmware / 20A class feasibility
+2026-12-14 / 未着手の調査計画。根拠 O-07/08、ADR-010、[現行要件](../../REQUIREMENTS_CURRENT.md)。旧G1計画を補完。回路変更、物理試験、製造は非対象。
+
+## 一次資料で確認済みの入口
+- PX4 porting: https://docs.px4.io/main/en/hardware/porting_guide ; https://docs.px4.io/main/en/hardware/board_support_guide
+- ArduPilot STM32H743/ChibiOS hwdef: https://ardupilot.org/dev/docs/porting.html
+- Betaflight H743/config.h: https://betaflight.com/docs/development/manufacturer/manufacturer-design-guidelines ; https://betaflight.com/docs/development/Custom-Board-Configuration
+- ESC command boundary: https://betaflight.com/docs/development/API/Dshot ; https://docs.px4.io/main/en/esc/esc_protocols
+- X500 v2: https://docs.holybro.com/drone-development-kit/px4-development-kit-x500v2 （BLHeli_S 20A ESC×4、4S対応、XT30）。20A表記だけでは持続条件は未確認。
+公式資料は2026-12-14参照。対象FW版とコミットは今後固定。
+
+## 作業
+- [ ] 各FWの対象MCU/センサー/ストレージ/USB/通信/タイマー/DMA/IRQ/ADCと既存ドライバーの対応表を作る。
+- [ ] 単一MCU直接制御、共通ESC処理層、デュアルコアまたは同一PCB上の専用ESC制御を比較。標準ESC指令・テレメトリ・独立安全、保守/上流差分、コスト・面積・重量を比較し、本人の主要構成承認を得る。
+- [ ] ボード定義・共通ピン/資源仕様・起動/復旧の候補を整理。各上流版・代表フォークでの差分とビルド再現性、独自FWの移植経路を評価する。
+- [ ] X500 v2の元ESC/モーター/電池の仕様と適合条件を調査。20Aの測定点・連続/ピーク・周囲温度・気流を定義。4系統同時負荷の配電、FET・端子・銅損・熱・電池能力と基板寸法を机上比較。20A×4は単純合計80A、相電流と電池電流を同一視しない。
+- [ ] 旧BOM/ピン/PCB候補への影響、価格・重量・サイズと小型機適合性、未決事項を整理。
+- [ ] G1/G2/G3/G5/G8の追加受入条件、将来の人間承認付き検証計画を提案。旧ゲートは未合格のまま。
+
+## 受入（この調査の完了条件）
+一次資料・版・比較表・候補ごとの未成立点、根拠と再現手順を保存。採用判断や製造承認とは別。旧データを上書きせず、新規版をPRで提案。再開は最初の未完項目。現時点ではDCU上でのビルド、実機、定格の試験は未実施。

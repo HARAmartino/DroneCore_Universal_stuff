@@ -50,3 +50,6 @@
 
 ## 製品ビジョン対話3-3 補足
 [PRODUCT_VISION.md](docs/PRODUCT_VISION.md) v0.6に既存OSSコミュニティが自らDCU版を作りやすく受け入れやすいことを重視する本人の発言を追記。UX・比較調査・AGENTSにも反映。既存開発資産をどこまで維持するかを次の自由回答の問いとする。公開範囲・ライセンス・ファームウェア対応・電気設計・検証ゲートは変更なし。
+
+## 所有者判断 O-07/08（2026-12-14）
+PX4・ArduPilot・Betaflightおよび派生/独自FWの移植容易性、X500 v2の20A ESC級対応を本人が指定。[現行要件差分](docs/REQUIREMENTS_CURRENT.md)、[ADR-010](docs/adr/ADR-010-multi-firmware-20a.md)、[検討計画](docs/exec-plans/active/MULTI_FIRMWARE_20A.md) を新設。旧設計原本・BOM・ピン表・ゲート状態を維持。次は各FWとESC制御境界、電力/熱/寸法/コストへの影響の机上比較。回路変更・ビルド・実機検証なし。
