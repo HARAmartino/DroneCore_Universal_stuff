@@ -59,3 +59,6 @@ PX4・ArduPilot・Betaflightおよび派生/独自FWの移植容易性、X500 v2
 
 ## 所有者判断 O-10（2026-12-14）
 [PRODUCT_VISION.md](docs/PRODUCT_VISION.md) v0.9にコミュニティによる低価格化・高度用途・未対応サイズへの発展、DCUの中心性という本人の原文を保存。公開方針・所有者判断・設計原則・AGENTSに反映。次の問いは公式基板と互換/派生基板の関係。具体ライセンス・商標・公開時期・公式製品定格・回路・検証ゲートは変更なし。
+
+## 所有者判断 O-11（2026-12-14）
+[PRODUCT_VISION.md](docs/PRODUCT_VISION.md) v0.10に本人回答「共通規格・開発プラットフォームにまで発展させたい」を記録。[PLATFORM_STRATEGY.md](docs/PLATFORM_STRATEGY.md)、ADR-012を新設し、公式基板と共通規格の区別を検討事項として整理。現行定格、設計データ、ライセンス、Private設定、安全ゲートは変更なし。次の対話は初期製品の価格目標。

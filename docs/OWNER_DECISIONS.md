@@ -1,6 +1,6 @@
 # 所有者判断 / Owner decisions
 
-最終更新: 2026-12-14。質問 O-01〜05 は本人の回答で解決済み。O-06 は本人が追加した重要な開発前提。O-07〜10 は後続対話で本人確認済み。ここに記録する方針は、電気設計の合格や製造承認ではない。DCU-REQ-001/DCU-HW-001 v0.1 は当時の原本として変更せず保存する。現行の思想は本書と [CORE_PRINCIPLES.md](CORE_PRINCIPLES.md)、[ADR-009](adr/ADR-009-owner-vision-human-redesign.md) を参照する。
+最終更新: 2026-12-14。質問 O-01〜05 は本人の回答で解決済み。O-06 は本人が追加した重要な開発前提。O-07〜11 は後続対話で本人確認済み。ここに記録する方針は、電気設計の合格や製造承認ではない。DCU-REQ-001/DCU-HW-001 v0.1 は当時の原本として変更せず保存する。現行の思想は本書と [CORE_PRINCIPLES.md](CORE_PRINCIPLES.md)、[ADR-009](adr/ADR-009-owner-vision-human-redesign.md) を参照する。
 
 | ID | 本人確認済みの方針 | 影響・境界 | 状態 |
 |---|---|---|---|
@@ -14,9 +14,10 @@
 | O-07 | PX4に加えてArduPilot・Betaflight、派生フォーク・独自FWを容易に使える汎用ハードウェア。 | FC-001の対応範囲を拡張。FC-005/ESC-002、G1/G3へ影響。無変更バイナリ互換は未保証。 | CONFIRMED |
 | O-08 | Holybro X500 v2の20A ESC級にも対応する。 | ESC-005、PWR-001〜003、NFR-001〜003、G2/G5/G8へ影響。15Aは旧検証点、20A級を設計目標。定格の条件・実測は未確定。 | CONFIRMED |
 | O-09 | 設計・ソフトウェアの完全公開を目指し、初期Arduinoを参考に公開方法を設計する。 | コミュニティによる改良・移植・自作を容易にする。具体的なライセンス、商標、公開時期は別途確認。現リポジトリの公開操作は行わない。 | CONFIRMED |
-| O-10 | コミュニティの発展によるドローン製作費用の低下、難しい用途・機体サイズの拡大を期待し、DCUを中心に置く。 | 中心性の具体的意味、互換品・派生品の関係は未確認。公式製品の共用基板・一枚統合・対象範囲、定格、ライセンスは変更しない。 | CONFIRMED_VISION |
+| O-10 | コミュニティの発展によるドローン製作費用の低下、難しい用途・機体サイズの拡大を期待し、DCUを中心に置く。 | 中心性はO-11で共通規格・開発基盤への発展を確認。具体的互換条件は未決。公式製品の共用基板・一枚統合・対象範囲、定格、ライセンスは変更しない。 | CONFIRMED_VISION |
+| O-11 | DCUを共通規格・開発プラットフォームにまで発展させたい。 | 長期目標。公式一枚基板を維持しつつ、第三者実装にも利用できる共通仕様を検討する。適合条件・運営・認定は未決。 | CONFIRMED_VISION |
 
-後続回答の原文は [PRODUCT_VISION.md](PRODUCT_VISION.md) 対話3-4・4・4-2、現行要件差分は [REQUIREMENTS_CURRENT.md](REQUIREMENTS_CURRENT.md)、[ADR-010](adr/ADR-010-multi-firmware-20a.md) を参照。
+後続回答の原文は [PRODUCT_VISION.md](PRODUCT_VISION.md) 対話3-4・4・4-2・4-3、現行要件差分は [REQUIREMENTS_CURRENT.md](REQUIREMENTS_CURRENT.md)、[ADR-010](adr/ADR-010-multi-firmware-20a.md) を参照。
 
 ## 本人の回答記録（2026-12-14）
 
