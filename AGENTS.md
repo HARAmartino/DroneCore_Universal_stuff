@@ -24,4 +24,7 @@
 Use skills/README.md for KiCad, STM32 resource review, PX4 development, and hardware safety review. Codex and Claude entry points delegate to shared procedures.
 
 ## 所有者の思想と判断境界
-[docs/CORE_PRINCIPLES.md](docs/CORE_PRINCIPLES.md) と [docs/OWNER_DECISIONS.md](docs/OWNER_DECISIONS.md) を作業開始時に読む。過去の要件書に基づく方針と、ユーザー本人に確認していない価値判断を区別する。製品の目的、必須要件の緩和、コスト/重量/汎用性の重要なトレードオフ、公開/ライセンス、製造・物理試験・飛行の承認は本人に質問し、未回答の間は現行要件を維持する。影響のない可逆な技術作業・調査・資料整備は進める。作業報告では根拠、未決事項、判断が必要な質問を明記する。
+作業前に [docs/CORE_PRINCIPLES.md](docs/CORE_PRINCIPLES.md)、[docs/OWNER_DECISIONS.md](docs/OWNER_DECISIONS.md)、[docs/HUMAN_REDESIGN.md](docs/HUMAN_REDESIGN.md) を読む。O-01〜06 は本人確認済み。同一共用基板・1枚統合を守り、長方形等の外形を検討できる。開発期間が延びても部品数/原価の削減を追求し、信頼性のため既存技術を最大限活用。第三者向け開発基盤・将来の量産を目指す。AIは調査、設計案・実装、検証、通常コミットを進める。思想・必須要件・主要構成・公開/ライセンスの変更は本人に確認。重要設計変更はPRと人間レビュー、物理試験・製造・飛行は人間承認。
+
+## 人間による最終再設計
+AI成果は参考案・仮説・検証資料。人間が要求と一次資料からゼロベースで独立に再設計し、旧AI案を自由に採否できるようにする。設計図面だけでなく、出典・前提・計算・代替案・却下理由・検証ログ・残リスク・再現手順を残す。AI設計を最終製造の正本と呼ばない。旧版と人間の新設計を区別し、新設計を独立に検証する。

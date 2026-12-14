@@ -12,3 +12,5 @@
 - [共通Skills](../skills/README.md) / [検証スクリプト](../scripts/README.md)
 
 - [所有者判断・質問](OWNER_DECISIONS.md)
+
+- [人間によるゼロベース再設計・引き継ぎ](HUMAN_REDESIGN.md) / [所有者方針の決定ADR](adr/ADR-009-owner-vision-human-redesign.md)
