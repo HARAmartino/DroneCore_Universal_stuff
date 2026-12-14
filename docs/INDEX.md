@@ -30,3 +30,5 @@
 - [価格目標・原価戦略](COST_TARGET_STRATEGY.md)
 
 - [初期普及の比較調査](research/EARLY_ADOPTION_BENCHMARK.md) / [無線規格・拡張構想](WIRELESS_INTEROPERABILITY.md)
+
+- [周辺機器エコシステム比較・非干渉の設計検討](research/PERIPHERAL_ECOSYSTEM_BENCHMARK.md)
