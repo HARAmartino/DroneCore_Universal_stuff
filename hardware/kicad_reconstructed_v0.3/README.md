@@ -32,3 +32,7 @@ They are **not a replacement for the lost original detailed circuit connectivity
 - `04_USB_CHARGE_BMS_RECONSTRUCTED.kicad_sch` — USB-C PD / charger / BMS review sheet
 - `DroneCore_Universal_RECONSTRUCTED_v0.3.kicad_pro` — minimal KiCad project metadata
 - `RECOVERY_MANIFEST.md` — recovery status and limitations
+
+## New PCB placement study (v0.3-PL0)
+
+The matching `.kicad_pcb` is a new 70 × 70 mm placement-only board with 64 padless mechanical envelopes. See `PCB_PLACEMENT_README.md` and `PCB_PLACEMENT_v0.3_PL0.csv`. No electrical nets, copper routing, validated footprints, or manufacturing approval.
