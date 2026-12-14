@@ -56,3 +56,6 @@ PX4・ArduPilot・Betaflightおよび派生/独自FWの移植容易性、X500 v2
 
 ## 所有者判断 O-09（2026-12-14）
 本人は完全公開を目指し、初期Arduinoを参考にすることを指定。[公開方針](docs/OPEN_SOURCE_POLICY.md)、[調査](docs/research/EARLY_ARDUINO_OPEN_HARDWARE.md)、[ライセンス台帳](docs/LICENSE_INVENTORY.csv)、ADR-011を追加。CERN-OHL-S-2.0/BSD-3-Clause/CC-BY-SA-4.0等は提案で未適用。現在のPrivate設定、既存原本、回路、検証ゲートを変更せず。公開前に権利・秘密・履歴・検証状態を確認し本人承認を得る。
+
+## 所有者判断 O-10（2026-12-14）
+[PRODUCT_VISION.md](docs/PRODUCT_VISION.md) v0.9にコミュニティによる低価格化・高度用途・未対応サイズへの発展、DCUの中心性という本人の原文を保存。公開方針・所有者判断・設計原則・AGENTSに反映。次の問いは公式基板と互換/派生基板の関係。具体ライセンス・商標・公開時期・公式製品定格・回路・検証ゲートは変更なし。
