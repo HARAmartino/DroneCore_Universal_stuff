@@ -38,3 +38,6 @@
 
 ## 製品ビジョン対話3-2
 [PRODUCT_VISION.md](docs/PRODUCT_VISION.md) v0.4 と [USER_EXPERIENCE.md](docs/USER_EXPERIENCE.md) v0.2 を更新。基本的な機体は専門知識ゼロ・AIなしでもWeb検索と少量の調整で動かせるという本人の補足を優先。AI支援は任意。次の対話は『とりあえず動く』の機能範囲。具体的な実装・定格・安全承認は変更なし。
+
+## 初心者体験の比較調査
+[Raspberry Pi・Arduino・PX4の公式資料比較](docs/research/BEGINNER_EXPERIENCE_BENCHMARK.md) を保存。基本環境・作例・拡張の境界は提案段階、本人未承認。電気設計・安全ゲート変更なし。
