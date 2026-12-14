@@ -18,3 +18,5 @@
 - [製品ビジョン（対話中）](PRODUCT_VISION.md)
 
 - [ユーザー体験・AIセットアップ構想（対話中）](USER_EXPERIENCE.md)
+
+- [公開ドローン作例・適合候補の調査](research/OPEN_DRONE_REFERENCE_BUILDS.md)

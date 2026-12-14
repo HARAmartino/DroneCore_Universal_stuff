@@ -41,3 +41,6 @@
 
 ## 初心者体験の比較調査
 [Raspberry Pi・Arduino・PX4の公式資料比較](docs/research/BEGINNER_EXPERIENCE_BENCHMARK.md) を保存。基本環境・作例・拡張の境界は提案段階、本人未承認。電気設計・安全ゲート変更なし。
+
+## 公開ドローン作例の調査
+[比較調査](docs/research/OPEN_DRONE_REFERENCE_BUILDS.md) を保存。既存の組立ガイドと公開フレームを活用する本人希望を記録。X500/F450はOSSソフト採用の商用機体、devFrameはオープンハードウェア候補。具体採用と互換性は未検証。電気設計・安全ゲート変更なし。

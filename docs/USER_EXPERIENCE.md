@@ -31,3 +31,6 @@ AIによる自動化は設定・診断等の支援と、物理的な通電・回
 
 ## 比較調査（未承認）
 [Raspberry Pi・Arduino・PX4の初心者体験比較](research/BEGINNER_EXPERIENCE_BENCHMARK.md) を参照。基本環境・検証済み作例・拡張開発を分ける仮案。本人の追加回答を待って標準機能の範囲を決める。
+
+## 既存公開機体の活用（対話中）
+本人は既存OSSドローンのWeb資料と市販対応部品を活用し、知識ゼロでも組み立てられることを希望。[公開機体比較](research/OPEN_DRONE_REFERENCE_BUILDS.md) を参照。機体採用・互換・再配布は未確定。
