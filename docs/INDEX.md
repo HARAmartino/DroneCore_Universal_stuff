@@ -26,3 +26,5 @@
 - [完全公開・ライセンス方針](OPEN_SOURCE_POLICY.md) / [初期Arduino調査](research/EARLY_ARDUINO_OPEN_HARDWARE.md) / [ライセンス調査台帳](LICENSE_INVENTORY.csv) / [ADR-011](adr/ADR-011-open-hardware.md)
 
 - [共通規格・開発プラットフォーム構想](PLATFORM_STRATEGY.md) / [ADR-012](adr/ADR-012-platform-vision.md)
+
+- [価格目標・原価戦略](COST_TARGET_STRATEGY.md)
