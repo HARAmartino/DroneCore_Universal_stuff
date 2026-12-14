@@ -62,3 +62,7 @@ PX4/ArduPilot/Betaflightの既存ツールとコミュニティ資産を維持�
 - Betaflight MSP: https://betaflight.com/docs/development/MSP-Protocol-Reference-Dev
 - Betaflight MSP companion computer control: https://betaflight.com/docs/wiki/guides/current/MSP-Companion-Computer-Control
 上記は上流の機能説明でありDCU上の実装・適合の証明ではない。
+
+## 周辺機器利用の容易さと非干渉（対話6-4〜6-5）
+画像処理はDCU側では実行せず、カメラから外部処理側にデータを送り、対応FWを介して最終的な飛行制御要求を処理する初期思想を再確認。カメラと処理装置の直接接続も含む。一般利用者がこの構成を容易に使え、DCUが用途固有の処理を妨げないことが本人希望。
+[周辺機器エコシステム調査](research/PERIPHERAL_ECOSYSTEM_BENCHMARK.md)に既存方式比較、接続/版/電力/復旧資料、第三者作例、非実機での読み取り検証案を記録。特定SDKや専用アプリ、独自規格、自社周辺機器を初期必須とはしない案。具体的実装・認識方式・指令機能・端子数・定格・安全検証は未確定。
