@@ -35,3 +35,6 @@
 
 ## 製品ビジョン対話3-1
 [PRODUCT_VISION.md](docs/PRODUCT_VISION.md) v0.3 と [USER_EXPERIENCE.md](docs/USER_EXPERIENCE.md) を更新・新設。基板単体中心、普及電池規格、市販部品と自作フレーム、小規模ローカルLLMでも容易なセットアップ、スマートフォン基本操作。Arduino互換はアイデアとして記録。推進用モーターと補助サーボは区別して確認する。AI支援の方式・物理試験・電気設計は未確定。次の対話はAIに伝える情報と利用者の役割。
+
+## 製品ビジョン対話3-2
+[PRODUCT_VISION.md](docs/PRODUCT_VISION.md) v0.4 と [USER_EXPERIENCE.md](docs/USER_EXPERIENCE.md) v0.2 を更新。基本的な機体は専門知識ゼロ・AIなしでもWeb検索と少量の調整で動かせるという本人の補足を優先。AI支援は任意。次の対話は『とりあえず動く』の機能範囲。具体的な実装・定格・安全承認は変更なし。
