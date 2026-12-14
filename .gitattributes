@@ -2,7 +2,8 @@
 *.md text eol=lf
 *.py text eol=lf
 *.sh text eol=lf
-*.csv text eol=lf
+# Preserve original CSV byte identity (including BOM and CRLF).
+*.csv -text
 *.json text eol=lf
 *.yml text eol=lf
 *.kicad_sch text eol=lf
