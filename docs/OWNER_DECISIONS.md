@@ -20,8 +20,9 @@
 | O-13 | 基板単体の販売価格は100〜150 USD程度、可能なら30 USD程度（対話5-5訂正）。 | 旧10〜15 USDは撤回し履歴のみ保持。価格の厳密な上限、達成時期、税送料、原価・採算性は未確定。安全・必須機能は維持。 | CONFIRMED_TARGET |
 | O-14 | Bluetooth、Wi-Fi、ローカル5Gやその他普及した無線規格へ可能な限り対応する。規格による外付け部品も許容。 | NET-001〜005を維持し拡張性を評価。内蔵/外付け、具体規格、地域適合、各FWでの用途は未確定。 | CONFIRMED_TARGET |
 | O-15 | 初期ターゲットは学生とライトな電子工作愛好家。ドローン開発者・研究者は後期の対象。 | 技術検証協力者と販売対象を区別する。具体的な市場・利用場面・年齢層・販売方法は未確定。 | CONFIRMED |
+| O-16 | 用途・形状・部品・拡張機構を利用者自身が考え、DCUをコアとして単体ではできないことにも挑戦できるようにする。 | 創造性と拡張性を重視する製品思想。画像処理は例。具体的I/F・演算装置・互換性・追加機能の定格は未確定。 | CONFIRMED_VISION |
 
-後続回答の原文は [PRODUCT_VISION.md](PRODUCT_VISION.md) 対話3-4・4・4-2・4-3・5・5-2・5-3・5-4・5-5、現行要件差分は [REQUIREMENTS_CURRENT.md](REQUIREMENTS_CURRENT.md)、[ADR-010](adr/ADR-010-multi-firmware-20a.md) を参照。
+後続回答の原文は [PRODUCT_VISION.md](PRODUCT_VISION.md) 対話3-4・4・4-2・4-3・5・5-2・5-3・5-4・5-5・6・6-2、現行要件差分は [REQUIREMENTS_CURRENT.md](REQUIREMENTS_CURRENT.md)、[ADR-010](adr/ADR-010-multi-firmware-20a.md) を参照。
 
 ## 本人の回答記録（2026-12-14）
 
