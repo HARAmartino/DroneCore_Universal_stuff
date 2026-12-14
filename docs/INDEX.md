@@ -16,3 +16,5 @@
 - [人間によるゼロベース再設計・引き継ぎ](HUMAN_REDESIGN.md) / [所有者方針の決定ADR](adr/ADR-009-owner-vision-human-redesign.md)
 
 - [製品ビジョン（対話中）](PRODUCT_VISION.md)
+
+- [ユーザー体験・AIセットアップ構想（対話中）](USER_EXPERIENCE.md)
