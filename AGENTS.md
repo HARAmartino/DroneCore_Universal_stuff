@@ -19,3 +19,6 @@
 
 ## Finish
 差分、実行したコマンドと結果、未実施、残課題、次の作業を PROGRESS.md と必要な台帳/計画へ。成果物の実体を格納し、manifestを更新して再取得確認する。未合格ゲートを合格にしない。
+
+## Reusable procedures
+Use skills/README.md for KiCad, STM32 resource review, PX4 development, and hardware safety review. Codex and Claude entry points delegate to shared procedures.
