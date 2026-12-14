@@ -2,7 +2,7 @@
 2026-12-14 / O-14 本人確認済みの目標、以下の分担はAI提案。実装・適合・部品採用未確定。
 
 ## 既存要求との関係
-NET-001 Wi-Fi IP通信 MUST、NET-002 Wi-Fi/BLE共用 SHOULD、NET-003 外付けローカル5G SHOULD、NET-004 通信断時機上安全 MUST、NET-005 独立RC/非常入力 SHOULDを維持する。Bluetooth Classicを含むか、追加規格の優先度は検討。15 USDの許容価格目標・一枚統合を維持する。
+NET-001 Wi-Fi IP通信 MUST、NET-002 Wi-Fi/BLE共用 SHOULD、NET-003 外付けローカル5G SHOULD、NET-004 通信断時機上安全 MUST、NET-005 独立RC/非常入力 SHOULDを維持する。Bluetooth Classicを含むか、追加規格の優先度は検討。現行100〜150 USD程度・可能なら30 USD程度の価格目標（対話5-5訂正）と一枚統合を維持する。
 
 | 規格/方式 | 用途候補 | 実装候補 |
 |---|---|---|
