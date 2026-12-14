@@ -17,9 +17,9 @@
 | O-10 | コミュニティの発展によるドローン製作費用の低下、難しい用途・機体サイズの拡大を期待し、DCUを中心に置く。 | 中心性はO-11で共通規格・開発基盤への発展を確認。具体的互換条件は未決。公式製品の共用基板・一枚統合・対象範囲、定格、ライセンスは変更しない。 | CONFIRMED_VISION |
 | O-11 | DCUを共通規格・開発プラットフォームにまで発展させたい。 | 長期目標。公式一枚基板を維持しつつ、第三者実装にも利用できる共通仕様を検討する。適合条件・運営・認定は未決。 | CONFIRMED_VISION |
 | O-12 | 初回製作に関する価格の回答は5万円。 | 機体全体の予算と暫定解釈。基板単体はO-13。費用範囲は未確定。 | SCOPE_PENDING |
-| O-13 | 基板単体の理想購入価格は10 USD。 | 完成した統合基板の販売価格目標として検討。初回販売/長期量産の区別、税・送料、原価・採算性は未確定。既存必須機能・安全は変更しない。 | CONFIRMED_TARGET |
+| O-13 | 基板単体の理想購入価格は10 USD。15 USDまで妥協する（対話5-3）。 | 完成した統合基板の理想10 USD・許容上限15 USDとして検討。初回販売/長期量産の区別、税・送料、原価・採算性は未確定。既存必須機能・安全は変更しない。 | CONFIRMED_TARGET |
 
-後続回答の原文は [PRODUCT_VISION.md](PRODUCT_VISION.md) 対話3-4・4・4-2・4-3・5・5-2、現行要件差分は [REQUIREMENTS_CURRENT.md](REQUIREMENTS_CURRENT.md)、[ADR-010](adr/ADR-010-multi-firmware-20a.md) を参照。
+後続回答の原文は [PRODUCT_VISION.md](PRODUCT_VISION.md) 対話3-4・4・4-2・4-3・5・5-2・5-3、現行要件差分は [REQUIREMENTS_CURRENT.md](REQUIREMENTS_CURRENT.md)、[ADR-010](adr/ADR-010-multi-firmware-20a.md) を参照。
 
 ## 本人の回答記録（2026-12-14）
 
