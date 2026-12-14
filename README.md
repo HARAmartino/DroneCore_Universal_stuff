@@ -26,4 +26,4 @@ See the documents in this repository for detailed HOLD items and validation requ
 
 The currently committed review package includes requirements, hardware basic design, BOM, STM32H743 pin assignments, ADC/DMA candidate data, BEMF measurement mapping, ESC failsafe mapping, and AF-check data.
 
-**The actual KiCad schematic/project source files (`.kicad_sch`, `.kicad_pro`, `.kicad_pcb`) are not currently present in the active workspace, so they have not been committed yet.** They must be restored from the earlier v0.2/v0.3 KiCad artifact before this repository can be considered a complete hardware-design archive.
+**A reconstructed KiCad review package is now committed under `hardware/kicad_reconstructed_v0.3/`.** The original generated v0.2/v0.3 KiCad ZIP bytes could not be recovered from the conversation backing store, so this reconstructed package is explicitly marked as non-original and review-only. No `.kicad_pcb` layout has been recovered or recreated.
