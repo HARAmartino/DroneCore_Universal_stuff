@@ -86,3 +86,8 @@ PX4・ArduPilot・Betaflightおよび派生/独自FWの移植容易性、X500 v2
 
 ## 対話6-3（2026-12-14）
 本人の制御基盤というイメージと説明希望を[製品ビジョン](docs/PRODUCT_VISION.md) v0.18に保存。UXに公式FW資料と制御基盤/外部用途処理の境界案を追記。支援範囲は未承認、回路・価格・ゲート変更なし。
+
+## 対話6-4〜6-5 / 周辺機器エコシステム調査（2026-12-14）
+本人の「一般利用者が簡単に接続」「DCUは画像処理を扱わない」「邪魔をしない」「初期思想と同じ」との発言を[製品ビジョン](docs/PRODUCT_VISION.md) v0.19に原文記録。初期処理分担の再確認であり、新アーキテクチャではない。UX・共通規格構想・索引・AGENTSを同期。
+[比較調査](docs/research/PERIPHERAL_ECOSYSTEM_BENCHMARK.md)を追加。Raspberry Pi/Arduino/PX4/ArduPilot/Betaflightの公開公式資料12点を参照し、公開I/F・既存ツール・第三者作例・ソフトウェアのみの検証案を整理。研究資料のblobをmanifestに追記。具体的な共通SDK/専用アプリ/追加端子・自動認識・定格・機器選定は未決、採用なし。設計原本・回路・BOM・価格・G1〜G8・製造/通電/飛行HOLDは変更なし。
+次: G1資源割当・複数FW/20A級調査を継続しつつ、既存FWでの外部状態取得の非実機作例と接続資料を具体化する。今回はGitHub経由で読み書きし、ローカルで `python scripts/validate_repository.py` は実行できていない。コミット後のpush CI結果はActionsで確認。実機・SITL・ビルド・ERC/DRCは未実施。
