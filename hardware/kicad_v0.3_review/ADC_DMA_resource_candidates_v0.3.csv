@@ -1,4 +1,4 @@
-physical_pin,pad,analog_net,motor,type,ADC_group_candidate,PWM_timebase,ADC_channel,regular_or_injected,sampling_edge,DMA_DMAMUX,validation
+﻿physical_pin,pad,analog_net,motor,type,ADC_group_candidate,PWM_timebase,ADC_channel,regular_or_injected,sampling_edge,DMA_DMAMUX,validation
 19,PF3,M1_BEMF_A,1,BEMF phase voltage,ADC3,TIM1,TBD (check ST pin XML & CubeMX),TBD; one trigger selector per ADC regular group,TBD: quiet interval after PWM blanking,TBD (not verified),HOLD: sampling scheduling and conversion timing not verified
 20,PF4,M1_BEMF_B,1,BEMF phase voltage,ADC3,TIM1,TBD (check ST pin XML & CubeMX),TBD; one trigger selector per ADC regular group,TBD: quiet interval after PWM blanking,TBD (not verified),HOLD: sampling scheduling and conversion timing not verified
 21,PF5,M1_BEMF_C,1,BEMF phase voltage,ADC3,TIM1,TBD (check ST pin XML & CubeMX),TBD; one trigger selector per ADC regular group,TBD: quiet interval after PWM blanking,TBD (not verified),HOLD: sampling scheduling and conversion timing not verified

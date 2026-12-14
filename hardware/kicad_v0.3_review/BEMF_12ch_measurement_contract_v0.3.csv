@@ -1,4 +1,4 @@
-motor,phase,power_phase_net,divider_mid_net,adc_net,r_top,r_bottom,c_filter,r_series,clamp
+﻿motor,phase,power_phase_net,divider_mid_net,adc_net,r_top,r_bottom,c_filter,r_series,clamp
 1,A,M1_PHASE_A,M1_BEMF_DIV_A,M1_BEMF_A,TBD,TBD,TBD,TBD,UNIMPLEMENTED
 1,B,M1_PHASE_B,M1_BEMF_DIV_B,M1_BEMF_B,TBD,TBD,TBD,TBD,UNIMPLEMENTED
 1,C,M1_PHASE_C,M1_BEMF_DIV_C,M1_BEMF_C,TBD,TBD,TBD,TBD,UNIMPLEMENTED

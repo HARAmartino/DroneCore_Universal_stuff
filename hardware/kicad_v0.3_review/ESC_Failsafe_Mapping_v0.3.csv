@@ -1,4 +1,4 @@
-Motor,Signal_type,MCU_raw,Driver_safe,Safe_permit_low_expected,Required_evidence
+﻿Motor,Signal_type,MCU_raw,Driver_safe,Safe_permit_low_expected,Required_evidence
 1,INHx_PWM,M1_PWM_A,M1_PWM_SAFE_A,LOW (functional intention only),Datasheet logic; hardware gate-level timing <40us; independent power and fault tests
 1,INHx_PWM,M1_PWM_B,M1_PWM_SAFE_B,LOW (functional intention only),Datasheet logic; hardware gate-level timing <40us; independent power and fault tests
 1,INHx_PWM,M1_PWM_C,M1_PWM_SAFE_C,LOW (functional intention only),Datasheet logic; hardware gate-level timing <40us; independent power and fault tests

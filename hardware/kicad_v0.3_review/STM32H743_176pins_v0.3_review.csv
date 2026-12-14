@@ -1,4 +1,4 @@
-PinNo,MCU_Pin,Net_or_role,Domain,Validation_status,Notes
+﻿PinNo,MCU_Pin,Net_or_role,Domain,Validation_status,Notes
 1,PE2,M1_PHASE_EN_C,ESC-phase enable,GPIO candidate; active-high driver phase permission; independent failsafe circuit HOLD,DRV8323H 3xPWM: INLx=0 means half-bridge Hi-Z; must be forcibly low in safety state
 2,PE3,M2_PHASE_EN_A,ESC-phase enable,GPIO candidate; active-high driver phase permission; independent failsafe circuit HOLD,DRV8323H 3xPWM: INLx=0 means half-bridge Hi-Z; must be forcibly low in safety state
 3,PE4,M2_PHASE_EN_B,ESC-phase enable,GPIO candidate; active-high driver phase permission; independent failsafe circuit HOLD,DRV8323H 3xPWM: INLx=0 means half-bridge Hi-Z; must be forcibly low in safety state
