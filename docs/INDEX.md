@@ -10,3 +10,5 @@
 旧版と後続候補を混同しない。v0.3も最終仕様ではない。
 
 - [共通Skills](../skills/README.md) / [検証スクリプト](../scripts/README.md)
+
+- [所有者判断・質問](OWNER_DECISIONS.md)
