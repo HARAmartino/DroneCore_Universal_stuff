@@ -1,0 +1,13 @@
+# 作業引き継ぎ
+更新: 2026-12-14。開始時のGit基準: 94eb1a41e058584952af35d3b7aa2171e6dfaf4d。
+
+要件/基本設計 v0.1、ピン/AF/ADC/BEMF/安全表 v0.3、再構成KiCad文書シート、v0.3-PL0 PCB仮配置を管理中。
+原ZIPは未回収。PCBは64仮外形、パッド/配線なし。KiCad読込・ERC/DRC・実機は未確認。G1～G8未合格。
+ハーネス導入時に原資料との内容照合を実施: docs/DroneCore_Universal_設計要件定義書_v0.1.md=一致 / design_data/DroneCore_Universal_H743_176pin_assignment_v0.1.csv=一致 / design_data/DroneCore_Universal_概算BOM_v0.1.csv=一致。改行/BOM差を除く内容比較。
+
+次の作業:
+1. [G1資源割当](docs/exec-plans/active/G1_RESOURCE_ALLOCATION.md): ADC/TIM/DMA/IRQ、PX4所有権とトリガー競合を再現可能な形で検証。
+2. 独立故障停止、BEMF、ESC電気設計のレビュー。
+3. USB充電・電池保護詳細設計。
+
+静的CIの結果は実行履歴で確認。製造・通電・飛行はHOLD。

@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "source": "docs/DroneCore_Universal_設計要件定義書_v0.1.md",
+  "release": {
+    "manufacturing": "HOLD",
+    "energization": "HOLD",
+    "flight": "HOLD"
+  },
+  "gates": [
+    {
+      "id": "G1",
+      "title": "資源割当",
+      "criteria": "ピン表・設定・競合/タイミング表",
+      "status": "not_passed",
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "G2",
+      "title": "4ESC制御",
+      "criteria": "1→4基の波形、負荷、CPU・割込測定",
+      "status": "not_passed",
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "G3",
+      "title": "PX4統合",
+      "criteria": "並行運転ログ、最悪遅延",
+      "status": "not_passed",
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "G4",
+      "title": "充電・電池",
+      "criteria": "充電、断線、異常、温度、停止試験",
+      "status": "not_passed",
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "G5",
+      "title": "熱/電流適合",
+      "criteria": "代表負荷の電流・熱・推力測定",
+      "status": "not_passed",
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "G6",
+      "title": "PCB/RF/EMI",
+      "criteria": "実装、重量、温度、ノイズ、正式ERC/DRC",
+      "status": "not_passed",
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "G7",
+      "title": "通信・映像",
+      "criteria": "帯域、遅延、断線・復帰試験",
+      "status": "not_passed",
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "G8",
+      "title": "フェイルセーフ",
+      "criteria": "故障注入手順・条件・異常ログ・レビュー",
+      "status": "not_passed",
+      "evidence": [],
+      "approval": null
+    }
+  ]
+}

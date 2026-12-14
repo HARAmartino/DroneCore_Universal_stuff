@@ -1,0 +1,10 @@
+# 設計資料索引
+- [設計要件定義書](DroneCore_Universal_設計要件定義書_v0.1.md) / [基本設計書](DroneCore_Universal_電子基板ハードウェア基本設計書_v0.1.md)
+- [設計原則](CORE_PRINCIPLES.md) / [設計方針](DESIGN.md)
+- [安全](SAFETY.md) / [信頼性](RELIABILITY.md) / [セキュリティ](SECURITY.md)
+- [品質](QUALITY_SCORE.md) / [技術的負債](TECH_DEBT.md) / [要件追跡](REQUIREMENTS_TRACEABILITY.csv) / [ADR索引](DECISIONS.md)
+- [参照資料](references/INDEX.md) / [現在のG1計画](exec-plans/active/G1_RESOURCE_ALLOCATION.md)
+- [v0.3データ](../hardware/kicad_v0.3_review/) / [再構成KiCad](../hardware/kicad_reconstructed_v0.3/README.md) / [v0.1データ](../design_data/)
+- [ゲート](../project/validation_gates.json) / [機能](../project/feature_list.json) / [成果物](../project/artifact_manifest.json)
+
+旧版と後続候補を混同しない。v0.3も最終仕様ではない。

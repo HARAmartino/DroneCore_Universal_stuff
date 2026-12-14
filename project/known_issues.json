@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "issues": [
+    {
+      "id": "H-01",
+      "title": "ADC/TIM/DMA/IRQ競合",
+      "gates": [
+        "G1"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "H-02",
+      "title": "PX4＋4ESC共存未実証",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "H-03",
+      "title": "DRV8323H/FET/熱未確定",
+      "gates": [
+        "G2",
+        "G5"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "H-04",
+      "title": "独立停止/充電インターロック未実装",
+      "gates": [
+        "G8"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "H-05",
+      "title": "BEMF入力保護未実装",
+      "gates": [
+        "G2"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "H-06",
+      "title": "セル配線/識別未確定",
+      "gates": [
+        "G4"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "H-07",
+      "title": "PD CC/ESD未確定",
+      "gates": [
+        "G4"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "H-08",
+      "title": "充電詳細未確定",
+      "gates": [
+        "G4"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "H-09",
+      "title": "逆接/サージ/放電保護未確定",
+      "gates": [
+        "G5",
+        "G8"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "H-10",
+      "title": "低圧電源未確定",
+      "gates": [
+        "G5"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "H-11",
+      "title": "USB VBUS検出未確定",
+      "gates": [
+        "G1",
+        "G4"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "H-12",
+      "title": "正式回路・フットプリント・配線未作成",
+      "gates": [
+        "G6"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "H-13",
+      "title": "旧ZIP・資料未回収",
+      "gates": [
+        "G1",
+        "G6"
+      ],
+      "status": "open"
+    }
+  ]
+}

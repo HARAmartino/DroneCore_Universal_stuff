@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "scope": "design sources only; excludes harness and self",
+  "hash_algorithm": "git blob SHA-1",
+  "artifacts": [
+    {
+      "path": "design_data/DroneCore_Universal_H743_176pin_assignment_v0.1.csv",
+      "git_blob_sha1": "3df21dce8e388d0cf7b6b23f4dac4c41a1ee8610",
+      "status": "baseline_review"
+    },
+    {
+      "path": "design_data/DroneCore_Universal_概算BOM_v0.1.csv",
+      "git_blob_sha1": "de71c866e1b8675cb14da28852021ae54b7b2214",
+      "status": "baseline_review"
+    },
+    {
+      "path": "docs/DroneCore_Universal_設計要件定義書_v0.1.md",
+      "git_blob_sha1": "25d657ffe9fc8be092429c59bdd808e10c006470",
+      "status": "baseline_review"
+    },
+    {
+      "path": "docs/DroneCore_Universal_電子基板ハードウェア基本設計書_v0.1.md",
+      "git_blob_sha1": "7abce6becfc08cd19edf241160afc64696e8766e",
+      "status": "baseline_review"
+    },
+    {
+      "path": "hardware/kicad_reconstructed_v0.3/01_MCU_176pins_RECONSTRUCTED.kicad_sch",
+      "git_blob_sha1": "405e02e265bef6800b1e469f8f01ecfc0682f214",
+      "status": "reconstructed_review_only"
+    },
+    {
+      "path": "hardware/kicad_reconstructed_v0.3/02_ESC_4x_RECONSTRUCTED.kicad_sch",
+      "git_blob_sha1": "7fd2c1c8cb34d0e5c8efbd1ba6d9898aae0db9e9",
+      "status": "reconstructed_review_only"
+    },
+    {
+      "path": "hardware/kicad_reconstructed_v0.3/03_POWER_RECONSTRUCTED.kicad_sch",
+      "git_blob_sha1": "0250c33d2f823994dd4e1bf3d105c0cd74d1e336",
+      "status": "reconstructed_review_only"
+    },
+    {
+      "path": "hardware/kicad_reconstructed_v0.3/04_USB_CHARGE_BMS_RECONSTRUCTED.kicad_sch",
+      "git_blob_sha1": "0e54113144f8bf57691d6cdb558a5cfde0df5638",
+      "status": "reconstructed_review_only"
+    },
+    {
+      "path": "hardware/kicad_reconstructed_v0.3/DroneCore_Universal_RECONSTRUCTED_v0.3.kicad_pcb",
+      "git_blob_sha1": "5cf7f14a096e473c23fd25ec6431287f25d21131",
+      "status": "reconstructed_review_only"
+    },
+    {
+      "path": "hardware/kicad_reconstructed_v0.3/DroneCore_Universal_RECONSTRUCTED_v0.3.kicad_pro",
+      "git_blob_sha1": "e5181a816ae61c071cec364d038bbdc41321d18c",
+      "status": "reconstructed_review_only"
+    },
+    {
+      "path": "hardware/kicad_reconstructed_v0.3/DroneCore_Universal_RECONSTRUCTED_v0.3.kicad_sch",
+      "git_blob_sha1": "94181c6c8a81a958a247278140489e14508c64ff",
+      "status": "reconstructed_review_only"
+    },
+    {
+      "path": "hardware/kicad_reconstructed_v0.3/PCB_PLACEMENT_README.md",
+      "git_blob_sha1": "8fa5929476fd95da39b5b35f4e52c7100a3b0b92",
+      "status": "reconstructed_review_only"
+    },
+    {
+      "path": "hardware/kicad_reconstructed_v0.3/PCB_PLACEMENT_v0.3_PL0.csv",
+      "git_blob_sha1": "a6b5ed95c7aba1fe3bdac53003f8402552b8023f",
+      "status": "reconstructed_review_only"
+    },
+    {
+      "path": "hardware/kicad_reconstructed_v0.3/README.md",
+      "git_blob_sha1": "9bc044128af1434d59048c6b5e5cf138c9614944",
+      "status": "reconstructed_review_only"
+    },
+    {
+      "path": "hardware/kicad_reconstructed_v0.3/RECOVERY_MANIFEST.md",
+      "git_blob_sha1": "da38406a9f8b304d5eca8ad0d1ee28750bbb8362",
+      "status": "reconstructed_review_only"
+    },
+    {
+      "path": "hardware/kicad_v0.3_review/ADC_DMA_resource_candidates_v0.3.csv",
+      "git_blob_sha1": "3d91fb3dd1279aab4c3a01d48396c53ce76b8554",
+      "status": "candidate_review"
+    },
+    {
+      "path": "hardware/kicad_v0.3_review/BEMF_12ch_measurement_contract_v0.3.csv",
+      "git_blob_sha1": "bcf675e9f4bbc4bfc812c775335bc426ac31b3da",
+      "status": "candidate_review"
+    },
+    {
+      "path": "hardware/kicad_v0.3_review/ESC_Failsafe_Mapping_v0.3.csv",
+      "git_blob_sha1": "4c37612e0d10163c1bbaab2788cee0bcd3bda1c7",
+      "status": "candidate_review"
+    },
+    {
+      "path": "hardware/kicad_v0.3_review/PIN_AF_checked_39.csv",
+      "git_blob_sha1": "2076e549c7d7aaab210066339d2f7213d04fe848",
+      "status": "candidate_review"
+    },
+    {
+      "path": "hardware/kicad_v0.3_review/STM32H743_176pins_v0.3_review.csv",
+      "git_blob_sha1": "2161b9512667fc8a8f90fae2b5a8290e28ebeaa0",
+      "status": "candidate_review"
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "features": [
+    {
+      "id": "F01",
+      "title": "要件/基本設計",
+      "status": "review",
+      "gates": [
+        "G1"
+      ],
+      "design": [
+        "docs/DroneCore_Universal_設計要件定義書_v0.1.md",
+        "docs/DroneCore_Universal_電子基板ハードウェア基本設計書_v0.1.md"
+      ],
+      "passes": false,
+      "evidence": []
+    },
+    {
+      "id": "F02",
+      "title": "H743資源",
+      "status": "candidate",
+      "gates": [
+        "G1"
+      ],
+      "design": [
+        "hardware/kicad_v0.3_review/STM32H743_176pins_v0.3_review.csv"
+      ],
+      "passes": false,
+      "evidence": []
+    },
+    {
+      "id": "F03",
+      "title": "4ESC",
+      "status": "not_implemented",
+      "gates": [
+        "G2",
+        "G8"
+      ],
+      "design": [
+        "hardware/kicad_v0.3_review/ESC_Failsafe_Mapping_v0.3.csv"
+      ],
+      "passes": false,
+      "evidence": []
+    },
+    {
+      "id": "F04",
+      "title": "PX4統合",
+      "status": "not_implemented",
+      "gates": [
+        "G3"
+      ],
+      "design": [
+        "firmware/README.md"
+      ],
+      "passes": false,
+      "evidence": []
+    },
+    {
+      "id": "F05",
+      "title": "充電/BMS",
+      "status": "candidate",
+      "gates": [
+        "G4",
+        "G8"
+      ],
+      "design": [
+        "docs/DroneCore_Universal_電子基板ハードウェア基本設計書_v0.1.md"
+      ],
+      "passes": false,
+      "evidence": []
+    },
+    {
+      "id": "F06",
+      "title": "PCB",
+      "status": "placement_only",
+      "gates": [
+        "G6"
+      ],
+      "design": [
+        "hardware/kicad_reconstructed_v0.3/PCB_PLACEMENT_README.md"
+      ],
+      "passes": false,
+      "evidence": []
+    },
+    {
+      "id": "F07",
+      "title": "熱/電流",
+      "status": "not_verified",
+      "gates": [
+        "G5"
+      ],
+      "design": [
+        "docs/DroneCore_Universal_電子基板ハードウェア基本設計書_v0.1.md"
+      ],
+      "passes": false,
+      "evidence": []
+    },
+    {
+      "id": "F08",
+      "title": "外部PC/無線",
+      "status": "not_implemented",
+      "gates": [
+        "G7"
+      ],
+      "design": [
+        "docs/DroneCore_Universal_設計要件定義書_v0.1.md"
+      ],
+      "passes": false,
+      "evidence": []
+    },
+    {
+      "id": "F09",
+      "title": "独立安全回路",
+      "status": "not_implemented",
+      "gates": [
+        "G8"
+      ],
+      "design": [
+        "docs/SAFETY.md"
+      ],
+      "passes": false,
+      "evidence": []
+    }
+  ]
+}
