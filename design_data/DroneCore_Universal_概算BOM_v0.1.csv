@@ -1,0 +1,26 @@
+<PARSED TEXT FOR SHEET: 1 / 1 TABS
+TAB NAME: DroneCore_Universal_概算BOM_v0.1.csv>index,RefDes,Candidate_Part,Manufacturer,Description,Qty,UnitPrice_Low_JPY,UnitPrice_High_JPY,Price_Source_Type,Remarks
+0,U1,STM32H743IIT6,ST,MCU LQFP176,1,2942,2942,販売表示,PX4+ESC共有、FMUv6C実績
+1,U2,ESP32-C5-WROOM-1,Espressif,Wi-Fi 2.4/5GHz module,1,600,1500,予算,アンテナkeepout・認証
+2,U3-U4,ICM-42688-P,TDK InvenSense,IMU x2,2,700,1200,予算,SPI独立バス
+3,U5,BMP388 or DPS310,Bosch/Infineon,Barometer,1,300,1000,予算,熱遮蔽
+4,U6-U9,DRV8323HRTAT,TI,3-phase gate driver w/CSA HW mode,4,500,900,予算,3PWM+12 Hi-Z GPIO
+5,Q_ESC1-Q_ESC24,60V MOSFET low Rds(on),TBD,Power switches (6 per ESC),24,50,200,予算,駆動損失とQgで最終選定
+6,R_ESC1-R_ESC4,Current shunts,TBD,Motor phase/bus sensing,4,30,150,予算,定格と測定精度確認
+7,U10,TPS25730A,TI,USB PD sink 20V/3A,1,400,1000,予算,TPS25730より新しい候補、正式採用未
+8,U11,BQ25756E,TI,4-switch buck-boost charge controller,1,700,1500,予算,3S-6S CC/CV
+9,U12,BQ76942PFBR,TI,3S-10S cell monitor and balancer,1,804,804,販売表示,バランス電流要検証
+10,Q_CHG1-Q_CHG4,Charger buck boost MOSFET,TBD,4-switch synchronous power stage,4,70,200,予算,耐圧と損失
+11,L_CHG,Power inductor 60W,TBD,Buck boost inductor,1,300,1100,予算,重量/飽和電流が重要
+12,Q_PROT,Back-to-back charge-path FET etc,TBD,Charge only disconnect switches,2,100,300,予算,放電主電流FETと共有しない
+13,U13,LM76003 or equivalent,TI,Battery -> 5V DC/DC 3A,1,350,1000,予算,入力サージとTVS要設計
+14,U14,TPS62827 or equivalent,TI,5V -> 3V3 DC/DC 2A,1,150,450,予算,無線ピーク対応
+15,U15,Low noise LDO,TBD,3V3 analog power,1,70,250,予算,IMU/ADC電源
+16,U16,FDCAN transceiver,TBD,CAN external transceiver,1,100,300,予算,保護・終端
+17,U17,SPI NOR 32MB,TBD,Flight log external storage,1,300,900,予算,PX4 driver implementation required
+18,U18,Independent watchdog/safety latch,TBD,ESC EN hardware interlock,1,100,500,予算,USB present + MCU hang + fault
+19,R_SHUNT_MAIN,High current battery shunt+amp,TBD,Overall discharge current measurement,1,200,650,予算,60A条件時の熱損失
+20,PASSIVE,"Bulk/ceramic caps, TVS, resistors, thermistors",TBD,"EMI, power, sensing, battery balance",1,2200,6500,予算,充電・ESC双方の大容量コンデンサ
+21,CONN,"USB-C, 4x motor, battery, balance, CAN, UART etc",TBD,"Connectors, socket, lock",1,1800,5000,予算,定格とフレーム干渉
+22,PCB,70x70mm 8-layer PCB,TBD,Bare PCB excl assembly,1,1800,8500,予算,"2oz outer copper, price depends on quantity"
+23,ASSY,"SMT assembly, programming, test",TBD,Assembly per-board allowance,1,2500,15000,予算,少量NRE/fixture excluded
