@@ -28,3 +28,5 @@
 - [共通規格・開発プラットフォーム構想](PLATFORM_STRATEGY.md) / [ADR-012](adr/ADR-012-platform-vision.md)
 
 - [価格目標・原価戦略](COST_TARGET_STRATEGY.md)
+
+- [初期普及の比較調査](research/EARLY_ADOPTION_BENCHMARK.md) / [無線規格・拡張構想](WIRELESS_INTEROPERABILITY.md)

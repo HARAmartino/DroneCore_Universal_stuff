@@ -50,3 +50,6 @@ AI成果は参考案・仮説・検証資料。人間が要求と一次資料か
 
 ## 価格目標（O-13）
 完成した公式基板の理想販売価格10 USD・許容する価格目標の上限15 USDを設計検討に反映する。[docs/COST_TARGET_STRATEGY.md](docs/COST_TARGET_STRATEGY.md)参照。旧BOMは歴史資料で、現行原価・量産価格ではない。数量別の調達/実装/検査/歩留まり/物流・販売費を区別する。安全と必須要件を無断で削除せず、達成不能なら根拠と代替策を提示する。達成時期は本人確認待ち。
+
+## 無線規格の拡張（O-14）
+[docs/WIRELESS_INTEROPERABILITY.md](docs/WIRELESS_INTEROPERABILITY.md)参照。既存NET-001〜005を維持しBluetooth/Wi-Fi/ローカル5G等と外付け拡張を評価。規格・端子・内蔵部品・各FWの適合は検証前に確定扱いしない。無線の利便性を理由に独立安全や地域規制を省略しない。
