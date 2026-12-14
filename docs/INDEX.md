@@ -22,3 +22,5 @@
 - [公開ドローン作例・適合候補の調査](research/OPEN_DRONE_REFERENCE_BUILDS.md)
 
 - [現行要件差分](REQUIREMENTS_CURRENT.md) / [複数FW・20A級検討計画](exec-plans/active/MULTI_FIRMWARE_20A.md) / [ADR-010](adr/ADR-010-multi-firmware-20a.md)
+
+- [完全公開・ライセンス方針](OPEN_SOURCE_POLICY.md) / [初期Arduino調査](research/EARLY_ARDUINO_OPEN_HARDWARE.md) / [ライセンス調査台帳](LICENSE_INVENTORY.csv) / [ADR-011](adr/ADR-011-open-hardware.md)

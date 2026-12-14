@@ -1,0 +1,8 @@
+component,scope,license_or_candidate,status,source,notes
+DCU hardware,own design,CERN-OHL-S-2.0,proposed,https://ohwr.org/cernohl/,W/P comparison and owner review required
+DCU independent software,own independent code,BSD-3-Clause,proposed,https://opensource.org/license/bsd-3-clause,dependency compatibility review required
+DCU documentation,own documentation,CC-BY-SA-4.0,proposed,https://creativecommons.org/licenses/by-sa/4.0/,third party content excluded pending review
+PX4,upstream flight stack,BSD-3-Clause,upstream_declared,https://docs.px4.io/main/en/contribute/licenses,target version not pinned
+ArduPilot,upstream flight stack,GPL-3.0-or-later,upstream_declared,https://github.com/ArduPilot/ardupilot/blob/master/README.md,target version not pinned
+Betaflight,upstream flight stack,GPL-3.0 family,upstream_declared,https://github.com/betaflight/betaflight,target version and per-file terms not pinned
+Arduino compatibility,possible dependencies,UNDETERMINED,research_pending,https://support.arduino.cc/hc/en-us/articles/4415094490770-Licensing-for-products-based-on-Arduino,core and libraries to be individually checked

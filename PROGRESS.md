@@ -53,3 +53,6 @@
 
 ## 所有者判断 O-07/08（2026-12-14）
 PX4・ArduPilot・Betaflightおよび派生/独自FWの移植容易性、X500 v2の20A ESC級対応を本人が指定。[現行要件差分](docs/REQUIREMENTS_CURRENT.md)、[ADR-010](docs/adr/ADR-010-multi-firmware-20a.md)、[検討計画](docs/exec-plans/active/MULTI_FIRMWARE_20A.md) を新設。旧設計原本・BOM・ピン表・ゲート状態を維持。次は各FWとESC制御境界、電力/熱/寸法/コストへの影響の机上比較。回路変更・ビルド・実機検証なし。
+
+## 所有者判断 O-09（2026-12-14）
+本人は完全公開を目指し、初期Arduinoを参考にすることを指定。[公開方針](docs/OPEN_SOURCE_POLICY.md)、[調査](docs/research/EARLY_ARDUINO_OPEN_HARDWARE.md)、[ライセンス台帳](docs/LICENSE_INVENTORY.csv)、ADR-011を追加。CERN-OHL-S-2.0/BSD-3-Clause/CC-BY-SA-4.0等は提案で未適用。現在のPrivate設定、既存原本、回路、検証ゲートを変更せず。公開前に権利・秘密・履歴・検証状態を確認し本人承認を得る。
