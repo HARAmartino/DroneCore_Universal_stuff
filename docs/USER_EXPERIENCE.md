@@ -52,3 +52,13 @@ PX4/ArduPilot/Betaflightの既存ツールとコミュニティ資産を維持�
 
 ## 創作と機能拡張（O-16、対話6-2）
 利用者が用途、機体形状、部品、拡張機構を自分で考える楽しさを重視する。DCUを中心に追加部品を接続して画像処理等の可能性を広げることが本人希望。基本飛行の複雑さを減らし、用途固有の創作へ集中できるようにする案を検討する。既存機体の再現は入門経路であり利用者の創作を制限しない。外部機器連携、公開I/F、対応する既存ライブラリ、作例、適合条件と故障時の挙動を評価。特定の拡張機器・自動設定方式は未確定。
+
+## 制御基盤と用途固有機能の境界（対話6-3、検討案）
+本人はドローンがドローンとして動くための制御基盤をイメージしていると説明し、具体的な拡張支援の説明を求めた。DCUは既存FWの機上飛行制御・状態取得・安全を担い、外部機器の接続仕様、対応する既存プロトコル、導入例を提供する案。利用者は用途、画像処理等のアルゴリズム、追加装置を選択・実装する。外部機器の異常時にも機上安全制御を維持。独自共通SDKを必須とせず各FWの既存方式と機能差を尊重する。具体的な電源・I/F・対応版・自動化・開発支援範囲は未決。
+
+参考（2026-12-14、公開公式資料）：
+- PX4 Basic Concepts: https://docs.px4.io/main/en/getting_started/px4_basic_concepts
+- ArduPilot Companion Computers: https://ardupilot.org/plane/docs/common-companion-computers.html
+- Betaflight MSP: https://betaflight.com/docs/development/MSP-Protocol-Reference-Dev
+- Betaflight MSP companion computer control: https://betaflight.com/docs/wiki/guides/current/MSP-Companion-Computer-Control
+上記は上流の機能説明でありDCU上の実装・適合の証明ではない。
