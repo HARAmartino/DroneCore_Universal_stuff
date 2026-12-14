@@ -62,3 +62,6 @@ PX4・ArduPilot・Betaflightおよび派生/独自FWの移植容易性、X500 v2
 
 ## 所有者判断 O-11（2026-12-14）
 [PRODUCT_VISION.md](docs/PRODUCT_VISION.md) v0.10に本人回答「共通規格・開発プラットフォームにまで発展させたい」を記録。[PLATFORM_STRATEGY.md](docs/PLATFORM_STRATEGY.md)、ADR-012を新設し、公式基板と共通規格の区別を検討事項として整理。現行定格、設計データ、ライセンス、Private設定、安全ゲートは変更なし。次の対話は初期製品の価格目標。
+
+## 価格の対話 O-12（2026-12-14）
+[PRODUCT_VISION.md](docs/PRODUCT_VISION.md) v0.11に本人回答「5万円」を記録。機体全体の初回製作費と暫定解釈し、対象範囲・基板単体価格は確認待ち。原価・既存設計・ゲートは変更なし。
