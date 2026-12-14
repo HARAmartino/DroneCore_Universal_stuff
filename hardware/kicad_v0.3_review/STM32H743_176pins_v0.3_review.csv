@@ -1,0 +1,177 @@
+PinNo,MCU_Pin,Net_or_role,Domain,Validation_status,Notes
+1,PE2,M1_PHASE_EN_C,ESC-phase enable,GPIO candidate; active-high driver phase permission; independent failsafe circuit HOLD,DRV8323H 3xPWM: INLx=0 means half-bridge Hi-Z; must be forcibly low in safety state
+2,PE3,M2_PHASE_EN_A,ESC-phase enable,GPIO candidate; active-high driver phase permission; independent failsafe circuit HOLD,DRV8323H 3xPWM: INLx=0 means half-bridge Hi-Z; must be forcibly low in safety state
+3,PE4,M2_PHASE_EN_B,ESC-phase enable,GPIO candidate; active-high driver phase permission; independent failsafe circuit HOLD,DRV8323H 3xPWM: INLx=0 means half-bridge Hi-Z; must be forcibly low in safety state
+4,PE5,M2_PHASE_EN_C,ESC-phase enable,GPIO candidate; active-high driver phase permission; independent failsafe circuit HOLD,DRV8323H 3xPWM: INLx=0 means half-bridge Hi-Z; must be forcibly low in safety state
+5,PE6,M3_PHASE_EN_A,ESC-phase enable,GPIO candidate; active-high driver phase permission; independent failsafe circuit HOLD,DRV8323H 3xPWM: INLx=0 means half-bridge Hi-Z; must be forcibly low in safety state
+6,VBAT,VBAT_RTC/VDD適正接続,電源/専用,ST接続条件に従い回路検証,電源ピンは全数接続。未使用扱い禁止
+7,PI8,ESP_EN,補助GPIO,GPIO候補、電気レベル未確定,
+8,PC13,IMU_SAFETY/USER_BTN,補助GPIO,GPIO候補、電気レベル未確定,
+9,PC14,LSE_IN,起動/クロック,データシート参照/回路最終確認,
+10,PC15,LSE_OUT,起動/クロック,データシート参照/回路最終確認,
+11,PI9,ESP_BOOT,補助GPIO,GPIO候補、電気レベル未確定,
+12,PI10,ESP_STATUS,補助GPIO,GPIO候補、電気レベル未確定,
+13,PI11,M4_PHASE_EN_C,ESC-phase enable,GPIO candidate; active-high driver phase permission; independent failsafe circuit HOLD,DRV8323H 3xPWM: INLx=0 means half-bridge Hi-Z; must be forcibly low in safety state
+14,VSS,GND,電源/専用,ST接続条件に従い回路検証,電源ピンは全数接続。未使用扱い禁止
+15,VDD,3V3_DIG,電源/専用,ST接続条件に従い回路検証,電源ピンは全数接続。未使用扱い禁止
+16,PF0,予備GPIO/未実装,予備,用途未割当,未使用端子の処置は回路図/ERCで決定
+17,PF1,予備GPIO/未実装,予備,用途未割当,未使用端子の処置は回路図/ERCで決定
+18,PF2,予備GPIO/未実装,予備,用途未割当,未使用端子の処置は回路図/ERCで決定
+19,PF3,M1_BEMF_A,ESC-ADC,ADCチャネル/変換時間の再確認必須,分圧・RC・サージ保護を経由
+20,PF4,M1_BEMF_B,ESC-ADC,ADCチャネル/変換時間の再確認必須,分圧・RC・サージ保護を経由
+21,PF5,M1_BEMF_C,ESC-ADC,ADCチャネル/変換時間の再確認必須,分圧・RC・サージ保護を経由
+22,VSS,GND,電源/専用,ST接続条件に従い回路検証,電源ピンは全数接続。未使用扱い禁止
+23,VDD,3V3_DIG,電源/専用,ST接続条件に従い回路検証,電源ピンは全数接続。未使用扱い禁止
+24,PF6,M2_BEMF_A,ESC-ADC,ADCチャネル/変換時間の再確認必須,分圧・RC・サージ保護を経由
+25,PF7,M2_BEMF_B,ESC-ADC,ADCチャネル/変換時間の再確認必須,分圧・RC・サージ保護を経由
+26,PF8,M2_BEMF_C,ESC-ADC,ADCチャネル/変換時間の再確認必須,分圧・RC・サージ保護を経由
+27,PF9,M1_ISENSE,ESC-ADC,ADC入力候補、同期未確認,ゲートドライバCSA出力/シャント電流
+28,PF10,M2_ISENSE,ESC-ADC,ADC入力候補、同期未確認,ゲートドライバCSA出力/シャント電流
+29,PH0,HSE_OSC_IN,起動/クロック,データシート参照/回路最終確認,
+30,PH1,HSE_OSC_OUT,起動/クロック,データシート参照/回路最終確認,
+31,NRST,外付けRESET/デバッグ,起動/クロック,データシート参照/回路最終確認,
+32,PC0,M3_BEMF_A,ESC-ADC,ADCチャネル/変換時間の再確認必須,分圧・RC・サージ保護を経由
+33,PC1,M3_BEMF_B,ESC-ADC,ADCチャネル/変換時間の再確認必須,分圧・RC・サージ保護を経由
+34,PC2_C,M3_ISENSE,ESC-ADC,ADC入力候補、同期未確認,ゲートドライバCSA出力/シャント電流
+35,PC3_C,M4_ISENSE,ESC-ADC,ADC入力候補、同期未確認,ゲートドライバCSA出力/シャント電流
+36,VDD,3V3_DIG,電源/専用,ST接続条件に従い回路検証,電源ピンは全数接続。未使用扱い禁止
+37,VSSA,AGND,電源/専用,ST接続条件に従い回路検証,電源ピンは全数接続。未使用扱い禁止
+38,VREF+,3V3_ANA_REF,電源/専用,ST接続条件に従い回路検証,電源ピンは全数接続。未使用扱い禁止
+39,VDDA,3V3_ANA,電源/専用,ST接続条件に従い回路検証,電源ピンは全数接続。未使用扱い禁止
+40,PA0,M3_BEMF_C,ESC-ADC,ADCチャネル/変換時間の再確認必須,分圧・RC・サージ保護を経由
+41,PA1,M4_BEMF_C,ESC-ADC,ADCチャネル/変換時間の再確認必須,分圧・RC・サージ保護を経由
+42,PA2,VBAT_SENSE,電源計測,ADC候補,分圧・保護あり
+43,PH2,予備GPIO/未実装,予備,用途未割当,未使用端子の処置は回路図/ERCで決定
+44,PH3,予備GPIO/未実装,予備,用途未割当,未使用端子の処置は回路図/ERCで決定
+45,PH4,I2C2_SCL Power,I2C,AF候補、Pullup/容量検証,; verify MCU peripheral allocation under CubeMX
+46,PH5,I2C2_SDA Power,I2C,AF候補、Pullup/容量検証,; verify MCU peripheral allocation under CubeMX
+47,PA3,IBAT_SENSE,電源計測,ADC候補,総放電電流アンプ出力
+48,VSS,GND,電源/専用,ST接続条件に従い回路検証,電源ピンは全数接続。未使用扱い禁止
+49,VDD,3V3_DIG,電源/専用,ST接続条件に従い回路検証,電源ピンは全数接続。未使用扱い禁止
+50,PA4,予備GPIO/未実装,予備,用途未割当,未使用端子の処置は回路図/ERCで決定
+51,PA5,SPI1_SCK IMU1,IMU,SPI/EXTI/CS AF要再確認,
+52,PA6,SPI1_MISO IMU1,IMU,SPI/EXTI/CS AF要再確認,
+53,PA7,SPI1_MOSI IMU1,IMU,SPI/EXTI/CS AF要再確認,
+54,PC4,M4_BEMF_A,ESC-ADC,ADCチャネル/変換時間の再確認必須,分圧・RC・サージ保護を経由
+55,PC5,M4_BEMF_B,ESC-ADC,ADCチャネル/変換時間の再確認必須,分圧・RC・サージ保護を経由
+56,PB0,M3_PWM_C,ESC-PWM,AF候補をST資料照合、DMA実証未,; verify MCU peripheral allocation under CubeMX
+57,PB1,予備GPIO/未実装,予備,用途未割当,未使用端子の処置は回路図/ERCで決定
+58,PB2,BOOT1予備/固定設定,起動/クロック,データシート参照/回路最終確認,
+59,PF11,予備GPIO/未実装,予備,用途未割当,未使用端子の処置は回路図/ERCで決定
+60,PF12,予備GPIO/未実装,予備,用途未割当,未使用端子の処置は回路図/ERCで決定
+61,VSS,GND,電源/専用,ST接続条件に従い回路検証,電源ピンは全数接続。未使用扱い禁止
+62,VDD,3V3_DIG,電源/専用,ST接続条件に従い回路検証,電源ピンは全数接続。未使用扱い禁止
+63,PF13,予備GPIO/未実装,予備,用途未割当,未使用端子の処置は回路図/ERCで決定
+64,PF14,予備GPIO/未実装,予備,用途未割当,未使用端子の処置は回路図/ERCで決定
+65,PF15,予備GPIO/未実装,予備,用途未割当,未使用端子の処置は回路図/ERCで決定
+66,PG0,M1_FAULT_N,ESC-保護,GPIO/EXTI候補,独立したハードFAULTラッチにも接続
+67,PG1,M2_FAULT_N,ESC-保護,GPIO/EXTI候補,独立したハードFAULTラッチにも接続
+68,PE7,M3_PHASE_EN_B,ESC-phase enable,GPIO candidate; active-high driver phase permission; independent failsafe circuit HOLD,DRV8323H 3xPWM: INLx=0 means half-bridge Hi-Z; must be forcibly low in safety state
+69,PE8,M3_PHASE_EN_C,ESC-phase enable,GPIO candidate; active-high driver phase permission; independent failsafe circuit HOLD,DRV8323H 3xPWM: INLx=0 means half-bridge Hi-Z; must be forcibly low in safety state
+70,PE9,M4_PHASE_EN_A,ESC-phase enable,GPIO candidate; active-high driver phase permission; independent failsafe circuit HOLD,DRV8323H 3xPWM: INLx=0 means half-bridge Hi-Z; must be forcibly low in safety state
+71,VSS,GND,電源/専用,ST接続条件に従い回路検証,電源ピンは全数接続。未使用扱い禁止
+72,VDD,3V3_DIG,電源/専用,ST接続条件に従い回路検証,電源ピンは全数接続。未使用扱い禁止
+73,PE10,M4_PHASE_EN_B,ESC-phase enable,GPIO candidate; active-high driver phase permission; independent failsafe circuit HOLD,DRV8323H 3xPWM: INLx=0 means half-bridge Hi-Z; must be forcibly low in safety state
+74,PE11,M1_PWM_B,ESC-PWM,AF/GPIO via ST official XML verified; ADC/DMA/PX4 integration not verified,"v0.2 conflict resolution, ST STM32_open_pin_data, 2026-11-15"
+75,PE12,IMU1_DRDY,IMU,SPI/EXTI/CS AF要再確認,
+76,PE13,IMU2_DRDY,IMU,SPI/EXTI/CS AF要再確認,
+77,PE14,予備GPIO/未実装,予備,用途未割当,未使用端子の処置は回路図/ERCで決定
+78,PE15,予備GPIO/未実装,予備,用途未割当,未使用端子の処置は回路図/ERCで決定
+79,PB10,USART3_TX GNSS,GNSS,AF候補、CubeMX確定待ち,; verify MCU peripheral allocation under CubeMX
+80,PB11,USART3_RX GNSS,GNSS,AF候補、CubeMX確定待ち,; verify MCU peripheral allocation under CubeMX
+81,VCAP,内部レギュレータ用コンデンサ,電源/専用,ST接続条件に従い回路検証,電源ピンは全数接続。未使用扱い禁止
+82,VDD,3V3_DIG,電源/専用,ST接続条件に従い回路検証,電源ピンは全数接続。未使用扱い禁止
+83,PH6,予備GPIO/未実装,予備,用途未割当,未使用端子の処置は回路図/ERCで決定
+84,PH7,予備GPIO/未実装,予備,用途未割当,未使用端子の処置は回路図/ERCで決定
+85,PH8,予備GPIO/未実装,予備,用途未割当,未使用端子の処置は回路図/ERCで決定
+86,PH9,予備GPIO/未実装,予備,用途未割当,未使用端子の処置は回路図/ERCで決定
+87,PH10,予備GPIO/未実装,予備,用途未割当,未使用端子の処置は回路図/ERCで決定
+88,PH11,予備GPIO/未実装,予備,用途未割当,未使用端子の処置は回路図/ERCで決定
+89,PH12,予備GPIO/未実装,予備,用途未割当,未使用端子の処置は回路図/ERCで決定
+90,VSS,GND,電源/専用,ST接続条件に従い回路検証,電源ピンは全数接続。未使用扱い禁止
+91,VDD,3V3_DIG,電源/専用,ST接続条件に従い回路検証,電源ピンは全数接続。未使用扱い禁止
+92,PB12,予備GPIO/未実装,予備,用途未割当,未使用端子の処置は回路図/ERCで決定
+93,PB13,SPI2_SCK IMU2,IMU,SPI/EXTI/CS AF要再確認,
+94,PB14,SPI2_MISO IMU2,IMU,SPI/EXTI/CS AF要再確認,
+95,PB15,SPI2_MOSI IMU2,IMU,SPI/EXTI/CS AF要再確認,
+96,PD8,M1_EN_REQ,ESC-保護,GPIO候補,各DRVのnSLEEPを外部安全論理とAND
+97,PD9,M2_EN_REQ,ESC-保護,GPIO候補,各DRVのnSLEEPを外部安全論理とAND
+98,PD10,M3_EN_REQ,ESC-保護,GPIO候補,各DRVのnSLEEPを外部安全論理とAND
+99,PD11,M4_EN_REQ,ESC-保護,GPIO候補,各DRVのnSLEEPを外部安全論理とAND
+100,PD12,M4_PWM_A,ESC-PWM,AF候補をST資料照合、DMA実証未,; verify MCU peripheral allocation under CubeMX
+101,PD13,M4_PWM_B,ESC-PWM,AF候補をST資料照合、DMA実証未,; verify MCU peripheral allocation under CubeMX
+102,VSS,GND,電源/専用,ST接続条件に従い回路検証,電源ピンは全数接続。未使用扱い禁止
+103,VDD,3V3_DIG,電源/専用,ST接続条件に従い回路検証,電源ピンは全数接続。未使用扱い禁止
+104,PD14,M4_PWM_C,ESC-PWM,AF候補をST資料照合、DMA実証未,; verify MCU peripheral allocation under CubeMX
+105,PD15,予備GPIO/未実装,予備,用途未割当,未使用端子の処置は回路図/ERCで決定
+106,PG2,M3_FAULT_N,ESC-保護,GPIO/EXTI候補,独立したハードFAULTラッチにも接続
+107,PG3,M4_FAULT_N,ESC-保護,GPIO/EXTI候補,独立したハードFAULTラッチにも接続
+108,PG4,ARM_REQ,安全,GPIO候補,単独ではゲート許可しない
+109,PG5,USB_VBUS_PRESENT,充電状態,GPIO候補,PA9のUSB_VBUS代替扱いはUSBデバイス仕様で要検証
+110,PG6,PD_CONTRACT_OK,充電状態,GPIO候補,
+111,PG7,CHARGER_nINT,充電状態,GPIO候補,
+112,PG8,BMS_nALERT,充電状態,GPIO候補,
+113,VSS,GND,電源/専用,ST接続条件に従い回路検証,電源ピンは全数接続。未使用扱い禁止
+114,VDD33USB,3V3_USB,電源/専用,ST接続条件に従い回路検証,電源ピンは全数接続。未使用扱い禁止
+115,PC6,M2_PWM_A,ESC-PWM,AF候補をST資料照合、DMA実証未,; verify MCU peripheral allocation under CubeMX
+116,PC7,M2_PWM_B,ESC-PWM,AF候補をST資料照合、DMA実証未,; verify MCU peripheral allocation under CubeMX
+117,PC8,M2_PWM_C,ESC-PWM,AF候補をST資料照合、DMA実証未,; verify MCU peripheral allocation under CubeMX
+118,PC9,予備GPIO/未実装,予備,用途未割当,未使用端子の処置は回路図/ERCで決定
+119,PA8,M1_PWM_A,ESC-PWM,AF候補をST資料照合、DMA実証未,; verify MCU peripheral allocation under CubeMX
+120,PA9,USB_FS_VBUS,USB,AF/GPIO via ST official XML verified; ADC/DMA/PX4 integration not verified,"v0.2 conflict resolution, ST STM32_open_pin_data, 2026-11-15"
+121,PA10,M1_PWM_C,ESC-PWM,AF候補をST資料照合、DMA実証未,; verify MCU peripheral allocation under CubeMX
+122,PA11,USB_FS_DM,USB,AF候補、CubeMX確定待ち,; verify MCU peripheral allocation under CubeMX
+123,PA12,USB_FS_DP,USB,AF候補、CubeMX確定待ち,; verify MCU peripheral allocation under CubeMX
+124,PA13,SWDIO,デバッグ,AF候補、CubeMX確定待ち,; verify MCU peripheral allocation under CubeMX
+125,VCAP,内部レギュレータ用コンデンサ,電源/専用,ST接続条件に従い回路検証,電源ピンは全数接続。未使用扱い禁止
+126,VSS,GND,電源/専用,ST接続条件に従い回路検証,電源ピンは全数接続。未使用扱い禁止
+127,VDD,3V3_DIG,電源/専用,ST接続条件に従い回路検証,電源ピンは全数接続。未使用扱い禁止
+128,PH13,予備GPIO/未実装,予備,用途未割当,未使用端子の処置は回路図/ERCで決定
+129,PH14,予備GPIO/未実装,予備,用途未割当,未使用端子の処置は回路図/ERCで決定
+130,PH15,予備GPIO/未実装,予備,用途未割当,未使用端子の処置は回路図/ERCで決定
+131,PI0,予備GPIO/未実装,予備,用途未割当,未使用端子の処置は回路図/ERCで決定
+132,PI1,予備GPIO/未実装,予備,用途未割当,未使用端子の処置は回路図/ERCで決定
+133,PI2,BUZZER_DRV,補助GPIO,GPIO候補、電気レベル未確定,
+134,PI3,USER_SAFE_SWITCH,補助GPIO,GPIO候補、電気レベル未確定,
+135,VSS,GND,電源/専用,ST接続条件に従い回路検証,電源ピンは全数接続。未使用扱い禁止
+136,VDD,3V3_DIG,電源/専用,ST接続条件に従い回路検証,電源ピンは全数接続。未使用扱い禁止
+137,PA14,SWCLK,デバッグ,AF候補、CubeMX確定待ち,; verify MCU peripheral allocation under CubeMX
+138,PA15,LOG_NOR_CS,ログ,SPI3 AF/外部NORドライバー検証,
+139,PC10,SPI3_SCK LOG,ログ,SPI3 AF/外部NORドライバー検証,
+140,PC11,SPI3_MISO LOG,ログ,SPI3 AF/外部NORドライバー検証,
+141,PC12,SPI3_MOSI LOG,ログ,SPI3 AF/外部NORドライバー検証,
+142,PD0,FDCAN1_RX,CAN,AF候補、CubeMX確定待ち,; verify MCU peripheral allocation under CubeMX
+143,PD1,FDCAN1_TX,CAN,AF候補、CubeMX確定待ち,; verify MCU peripheral allocation under CubeMX
+144,PD2,予備GPIO/未実装,予備,用途未割当,未使用端子の処置は回路図/ERCで決定
+145,PD3,予備GPIO/未実装,予備,用途未割当,未使用端子の処置は回路図/ERCで決定
+146,PD4,予備GPIO/未実装,予備,用途未割当,未使用端子の処置は回路図/ERCで決定
+147,PD5,USART2_TX ESP,Wi-Fi,AF候補、CubeMX確定待ち,; verify MCU peripheral allocation under CubeMX
+148,VSS,GND,電源/専用,ST接続条件に従い回路検証,電源ピンは全数接続。未使用扱い禁止
+149,VDD,3V3_DIG,電源/専用,ST接続条件に従い回路検証,電源ピンは全数接続。未使用扱い禁止
+150,PD6,USART2_RX ESP,Wi-Fi,AF候補、CubeMX確定待ち,; verify MCU peripheral allocation under CubeMX
+151,PD7,予備GPIO/未実装,予備,用途未割当,未使用端子の処置は回路図/ERCで決定
+152,PG9,USART6_RX AUX,拡張通信,AF候補、CubeMX確定待ち,; verify MCU peripheral allocation under CubeMX
+153,PG10,IMU1_CS,IMU,SPI/EXTI/CS AF要再確認,
+154,PG11,IMU2_CS,IMU,SPI/EXTI/CS AF要再確認,
+155,PG12,LED_STATUS,補助GPIO,GPIO候補、電気レベル未確定,
+156,PG13,LED_FAULT,補助GPIO,GPIO候補、電気レベル未確定,
+157,PG14,USART6_TX AUX,拡張通信,AF候補、CubeMX確定待ち,; verify MCU peripheral allocation under CubeMX
+158,VSS,GND,電源/専用,ST接続条件に従い回路検証,電源ピンは全数接続。未使用扱い禁止
+159,VDD,3V3_DIG,電源/専用,ST接続条件に従い回路検証,電源ピンは全数接続。未使用扱い禁止
+160,PG15,SAFETY_HEARTBEAT,ESC-hardware watchdog,GPIO provisionally allocated; external window watchdog implementation HOLD,Do not treat software heartbeat as hardware watchdog; implement separate power/fault monitoring
+161,PB3,SWO,起動/クロック,データシート参照/回路最終確認,
+162,PB4,M3_PWM_A,ESC-PWM,AF候補をST資料照合、DMA実証未,; verify MCU peripheral allocation under CubeMX
+163,PB5,M3_PWM_B,ESC-PWM,AF候補をST資料照合、DMA実証未,; verify MCU peripheral allocation under CubeMX
+164,PB6,USART1_TX RC,RC,AF候補、CubeMX確定待ち,; verify MCU peripheral allocation under CubeMX
+165,PB7,USART1_RX RC,RC,AF候補、CubeMX確定待ち,; verify MCU peripheral allocation under CubeMX
+166,BOOT0,BOOT0 ストラップ,起動/クロック,データシート参照/回路最終確認,
+167,PB8,I2C1_SCL Sensor,I2C,AF候補、Pullup/容量検証,; verify MCU peripheral allocation under CubeMX
+168,PB9,I2C1_SDA Sensor,I2C,AF候補、Pullup/容量検証,; verify MCU peripheral allocation under CubeMX
+169,PE0,M1_PHASE_EN_A,ESC-phase enable,GPIO candidate; active-high driver phase permission; independent failsafe circuit HOLD,DRV8323H 3xPWM: INLx=0 means half-bridge Hi-Z; must be forcibly low in safety state
+170,PE1,M1_PHASE_EN_B,ESC-phase enable,GPIO candidate; active-high driver phase permission; independent failsafe circuit HOLD,DRV8323H 3xPWM: INLx=0 means half-bridge Hi-Z; must be forcibly low in safety state
+171,PDR_ON,PDR_ON規定レベル,電源/専用,ST接続条件に従い回路検証,電源ピンは全数接続。未使用扱い禁止
+172,VDD,3V3_DIG,電源/専用,ST接続条件に従い回路検証,電源ピンは全数接続。未使用扱い禁止
+173,PI4,予備GPIO/未実装,予備,用途未割当,未使用端子の処置は回路図/ERCで決定
+174,PI5,予備GPIO/未実装,予備,用途未割当,未使用端子の処置は回路図/ERCで決定
+175,PI6,予備GPIO/未実装,予備,用途未割当,未使用端子の処置は回路図/ERCで決定
+176,PI7,予備GPIO/未実装,予備,用途未割当,未使用端子の処置は回路図/ERCで決定
