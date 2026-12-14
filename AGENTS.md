@@ -22,3 +22,6 @@
 
 ## Reusable procedures
 Use skills/README.md for KiCad, STM32 resource review, PX4 development, and hardware safety review. Codex and Claude entry points delegate to shared procedures.
+
+## 所有者の思想と判断境界
+[docs/CORE_PRINCIPLES.md](docs/CORE_PRINCIPLES.md) と [docs/OWNER_DECISIONS.md](docs/OWNER_DECISIONS.md) を作業開始時に読む。過去の要件書に基づく方針と、ユーザー本人に確認していない価値判断を区別する。製品の目的、必須要件の緩和、コスト/重量/汎用性の重要なトレードオフ、公開/ライセンス、製造・物理試験・飛行の承認は本人に質問し、未回答の間は現行要件を維持する。影響のない可逆な技術作業・調査・資料整備は進める。作業報告では根拠、未決事項、判断が必要な質問を明記する。
