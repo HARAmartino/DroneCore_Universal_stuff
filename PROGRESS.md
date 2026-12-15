@@ -144,3 +144,7 @@ PX4・ArduPilot・Betaflightおよび派生/独自FWの移植容易性、X500 v2
 
 ## CP-05 MCU資源・パッケージ調査 r01（2026-12-16）
 [ChatGPT（GPT-6.2）報告](docs/research/ChatGPT_GPT-6.2_CP-05_MCU_RESOURCES_2026-12-16.md)・[103信号比較CSV](design_data/cp05_legacy_signal_package_audit_v0.1.csv)を追加。ST公式 pin data commit 45c0459（CubeMX6.19.0 subset）を固定、6H7とG474のXMLを取得。旧v0.3 176行の番号/名前は正規化後全一致、使用I/O103（局所48/共通55）・予備37、旧39AF/18ADC群の存在を照合。100ピンH743は旧契約そのままでは不足、144ピンは再配置が条件、BGA140 I/O、H745ZI99/H747II114。H747と旧176の同番号同名は6/176。G474RE52 I/Oに旧48局所+4通信仮定で余裕0。PA0/PA1はXMLでADC1のみ正入力記載。3FWの既存タイマー/ADC/DMA設定を参照し競合検証に引継ぎ。正式DS/RM/errata・再配置・全資源所有権・時間予算・ビルドは未完、PDFスクリーンショット取得失敗。CP-05部分実施、G1チェック未変更。固定2成果をmanifest登録。旧要求、BOM、ピン表、R-001 TASK/比較台帳、回路、安全状態は変更なし。ローカルrepo検証なし、今回CIは最終コミットで確認。次: CP-06とCP-05/01/04残件。製造・通電・飛行HOLD。
+
+
+## CP-06 FC・ESCファームウェア再利用調査 r01（2026-12-16）
+[ChatGPT（GPT-6.2）報告](docs/research/ChatGPT_GPT-6.2_CP-06_FIRMWARE_REUSE_2026-12-16.md)・[上流参照台帳](design_data/cp06_upstream_source_inventory_v0.1.csv)を作成。29取得ファイルのrepo/ref/path/blobを記録。PX4 v1.16.0のTIM8 HRT/1920K Flash領域、ArduPilot Copter-4.6.3の128KB予約、Betaflight 4.5.2の本体/リンカー・config機構（18e0321とのビルド未確認）、3FWのICM42688P・DShot・ログ媒体例を照合。AM32 v2.22 G071とBluejay v0.21.0 EFM8を固定refで比較、Bluejayライセンスファイル未取得、NuttX/ChibiOS gitlinkはツールエラー。各ルートライセンス・配布条件の未確認範囲を記録。Flash領域≠実使用量、RAM/CPU負荷・ビルド・全機能/安全適合はunknown。CP-06部分実施、次はCP-07先行資料調査とCP-04/05/06残件。固定2成果をmanifest登録、前回CI #151 success、今回CIは最終コミットで確認。ローカルrepo検証・実機なし。R-001 TASK/比較台帳、旧資料・回路・要求・安全ゲート・Private設定は変更なし。製造・通電・飛行HOLD。
