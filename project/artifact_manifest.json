@@ -327,6 +327,16 @@
       "path": "design_data/cp08_assembly_fee_sensitivity_v0.1.csv",
       "git_blob_sha1": "51a23f389ea31a77af6a66f841c3e9099b826b48",
       "status": "research_review_only"
+    },
+    {
+      "path": "docs/research/ChatGPT_GPT-6.2_CP-04_07_08_POWER_COST_BOUNDARY_2026-12-16.md",
+      "git_blob_sha1": "728f45e84298d6b4d68e0f9e2870888191f880b7",
+      "status": "research_review_only"
+    },
+    {
+      "path": "design_data/cp08_power_cost_boundary_v0.1.csv",
+      "git_blob_sha1": "8d6228641d69428f3ade5dfa52b681eeecacbd0f",
+      "status": "research_review_only"
     }
   ]
 }
