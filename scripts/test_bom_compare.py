@@ -178,6 +178,39 @@ class ComparisonTests(unittest.TestCase):
             self.assertIsNone(s["mass_g_per_board"]["known_subtotal"])
             self.assertIsNone(s["power_w_per_board_at_declared_boundary"]["known_subtotal"])
 
+    def test_cp07_charging_partial_cost(self):
+        p = ROOT / "design_data/cp07_charging_partial_cost_v0.1.csv"
+        scenarios = summarize(read_rows(p, FIELDS))["scenarios"]
+        self.assertEqual(len(scenarios), 2)
+        expected = {"100": Decimal("1418.280"), "1000": Decimal("1266.140")}
+        for s in scenarios:
+            self.assertEqual(s["basis"], "research")
+            self.assertEqual(s["cost_scope"], "charging_monitoring_parts_only")
+            cost = s["cost_currency_per_board"]
+            self.assertEqual(list(map(Decimal, cost["known_subtotal"])),
+                             [expected[s["batch_boards"]]] * 2)
+            self.assertEqual(cost["unknown_lines"], ["POWER", "PROTECT", "PORT", "SAFETY"])
+            self.assertIsNone(cost["total_for_listed_rows"])
+            self.assertIsNone(s["mass_g_per_board"]["known_subtotal"])
+            self.assertIsNone(s["power_w_per_board_at_declared_boundary"]["known_subtotal"])
+
+    def test_cp07_power_sensitivity_arithmetic(self):
+        p = ROOT / "design_data/cp07_charge_power_sensitivity_v0.1.csv"
+        with p.open(encoding="utf-8", newline="") as f:
+            rows = list(csv.DictReader(f))
+        self.assertEqual(len(rows), 9)
+        self.assertEqual(len({r["scenario_id"] for r in rows}), 9)
+        for r in rows:
+            self.assertEqual(r["basis"], "hypothetical_not_measurement")
+            pin, aux, eta, bat, loss, nonbat = map(Decimal, (
+                r["pd_input_w_assumed"], r["aux_input_w_assumed"],
+                r["charging_path_efficiency_assumed"], r["battery_terminal_power_w_model"],
+                r["charging_path_loss_w_model"], r["total_nonbattery_power_w_model"]))
+            self.assertEqual(bat, (pin - aux) * eta)
+            self.assertEqual(loss, (pin - aux) * (1 - eta))
+            self.assertEqual(nonbat, aux + loss)
+            self.assertEqual(pin, bat + nonbat)
+
     def test_csv_quoted_item(self):
         buf = io.StringIO()
         write_rows([row()], buf)
