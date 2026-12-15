@@ -112,6 +112,16 @@
       "path": "docs/research/LONG_TERM_IMPACT_BENCHMARK.md",
       "git_blob_sha1": "93a989ad0f037346dab8859a689d40d79d601d10",
       "status": "research_review_only"
+    },
+    {
+      "path": "docs/DroneCore_Universal_設計要件定義書_v0.2_DRAFT.md",
+      "git_blob_sha1": "2c56d401918615315d2e76d18b07ba7481ace42f",
+      "status": "requirements_draft_review_only"
+    },
+    {
+      "path": "docs/research/BUILD_BARRIER_ANALYSIS.md",
+      "git_blob_sha1": "3dbfb77944960878a5a61608f283b3f854510cf5",
+      "status": "research_review_only"
     }
   ]
 }
