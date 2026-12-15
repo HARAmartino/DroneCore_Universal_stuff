@@ -140,3 +140,7 @@ PX4・ArduPilot・Betaflightおよび派生/独自FWの移植容易性、X500 v2
 
 ## CP-04 共通部品・機能統合調査 r01（2026-12-16）
 [ChatGPT（GPT-6.2）報告](docs/research/ChatGPT_GPT-6.2_CP-04_COMMON_COMPONENTS_2026-12-16.md)・[22候補台帳](design_data/common_component_candidates_v0.1.csv)・[センサー部分原価CSV](design_data/common_sensor_cost_scenarios_v0.1.csv)を作成。TI/TDK/Bosch/Espressif/JST等の公開製品情報・参照設計概要を調査、PDF/回路詳細は未解析。1〜4S統合充電ICは6S候補を満たさず主力直接置換を保留。C5-MINI本体面積、3.3V CAN、IMU2個維持の3構成を比較。DigiKey過去表示4品番の価格/在庫を記録し、3センサー品番の100/1000枚仮定をCP-03形式20行・6シナリオに投入、支持部品費/重量/電力はunknown。価格は約4〜5か月前のキャッシュで3センサー在庫0の表示、現在庫・正式見積ではない。Python追加回帰テスト実装、既存検査・manifest更新。CP-04部分実施、旧BMP388/DPS310比較・他候補の同条件価格/重量/電力・供給・端子定格・FW/安全適合は残件。CP-05/06へつなぐ。旧BOM・R-001 TASK/報告/比較台帳・回路・要件・ゲート・Private設定は変更なし。ローカルrepo検証なし、CIは最終コミットで確認。製造・通電・飛行HOLD。
+
+
+## CP-05 MCU資源・パッケージ調査 r01（2026-12-16）
+[ChatGPT（GPT-6.2）報告](docs/research/ChatGPT_GPT-6.2_CP-05_MCU_RESOURCES_2026-12-16.md)・[103信号比較CSV](design_data/cp05_legacy_signal_package_audit_v0.1.csv)を追加。ST公式 pin data commit 45c0459（CubeMX6.19.0 subset）を固定、6H7とG474のXMLを取得。旧v0.3 176行の番号/名前は正規化後全一致、使用I/O103（局所48/共通55）・予備37、旧39AF/18ADC群の存在を照合。100ピンH743は旧契約そのままでは不足、144ピンは再配置が条件、BGA140 I/O、H745ZI99/H747II114。H747と旧176の同番号同名は6/176。G474RE52 I/Oに旧48局所+4通信仮定で余裕0。PA0/PA1はXMLでADC1のみ正入力記載。3FWの既存タイマー/ADC/DMA設定を参照し競合検証に引継ぎ。正式DS/RM/errata・再配置・全資源所有権・時間予算・ビルドは未完、PDFスクリーンショット取得失敗。CP-05部分実施、G1チェック未変更。固定2成果をmanifest登録。旧要求、BOM、ピン表、R-001 TASK/比較台帳、回路、安全状態は変更なし。ローカルrepo検証なし、今回CIは最終コミットで確認。次: CP-06とCP-05/01/04残件。製造・通電・飛行HOLD。
