@@ -10,3 +10,6 @@ python3 scripts/validate_repository.py --only pinout
 変更した設計ファイルを stage し、manifest の対象追加を明示した上で `python3 scripts/refresh_manifest.py` を実行して差分をレビュー。manifest はGit indexのblob SHAを記録する。改行属性による差を考慮し、未stageの設計変更を拒否する。
 現行のG1～G8およびHOLDは基準状態として固定。合格への変更は人間による承認と証拠・検証規則の別途レビューが必要。
 KiCad検査は括弧、ファイル、仮外形CSVの整合のみ。CLI読込・ERC/DRCは未実施。電気ネットが存在しない文書シートに対するERC/DRCを合格証拠として使わない。
+
+## CP-03: 構成別BOM比較（参考専用）
+`python3 scripts/bom_compare.py summarize docs/research/templates/BOM_COMPARISON_INPUT.csv` で合成例を実行。`python3 scripts/validate_repository.py --only bom_comparison` で旧BOM回帰・合成テストを実行（通常の静的検証にも追加）。入力・未知値・費用/電力の境界・旧BOM変換は [比較形式](../docs/research/BOM_COMPARISON_FORMAT.md) を参照。実機・設計・価格の保証ではない。
