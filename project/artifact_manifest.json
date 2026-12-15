@@ -167,6 +167,26 @@
       "path": "design_data/legacy_bom_function_map_v0.1.csv",
       "git_blob_sha1": "0761ba3e99fd569c0d55c1b3d4d2f14be494bbbf",
       "status": "research_review_only"
+    },
+    {
+      "path": "scripts/bom_compare.py",
+      "git_blob_sha1": "feb5e18e1f00b0a9ba73136c3ce45950aefc65cd",
+      "status": "research_review_only"
+    },
+    {
+      "path": "scripts/test_bom_compare.py",
+      "git_blob_sha1": "2ce8bf3852072d574d1814b4b83d58891332b1e1",
+      "status": "research_review_only"
+    },
+    {
+      "path": "docs/research/templates/BOM_COMPARISON_INPUT.csv",
+      "git_blob_sha1": "3df037e9ac05aa04dfa21081d5fb10a6946a0119",
+      "status": "research_review_only"
+    },
+    {
+      "path": "docs/research/BOM_COMPARISON_FORMAT.md",
+      "git_blob_sha1": "deec3c2a730b3490e5d8a6d16af7b7839f913dfb",
+      "status": "research_review_only"
     }
   ]
 }
