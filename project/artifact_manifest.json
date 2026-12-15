@@ -122,6 +122,26 @@
       "path": "docs/research/BUILD_BARRIER_ANALYSIS.md",
       "git_blob_sha1": "3dbfb77944960878a5a61608f283b3f854510cf5",
       "status": "research_review_only"
+    },
+    {
+      "path": "docs/research/MULTI_AGENT_WORKFLOW.md",
+      "git_blob_sha1": "3a5cb6e1b35557d6b3c06b17536777d64fc659f6",
+      "status": "research_review_only"
+    },
+    {
+      "path": "docs/research/templates/AGENT_REPORT.md",
+      "git_blob_sha1": "f171d6cf924fe8816244641a1f4cba23842bfc7a",
+      "status": "research_review_only"
+    },
+    {
+      "path": "docs/research/templates/AGENT_COMPARISON.md",
+      "git_blob_sha1": "bd770fdcec417b546f0a95353833673a3d68d9f8",
+      "status": "research_review_only"
+    },
+    {
+      "path": "docs/research/agent_studies/R-001/TASK.md",
+      "git_blob_sha1": "951ca674bf380fc5a214d74ed94ed636f5ffe743",
+      "status": "research_review_only"
     }
   ]
 }
