@@ -32,3 +32,5 @@
 - [初期普及の比較調査](research/EARLY_ADOPTION_BENCHMARK.md) / [無線規格・拡張構想](WIRELESS_INTEROPERABILITY.md)
 
 - [周辺機器エコシステム比較・非干渉の設計検討](research/PERIPHERAL_ECOSYSTEM_BENCHMARK.md)
+
+- [長期的な社会・産業への影響の比較](research/LONG_TERM_IMPACT_BENCHMARK.md)
