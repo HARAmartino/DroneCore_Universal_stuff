@@ -175,7 +175,7 @@
     },
     {
       "path": "scripts/test_bom_compare.py",
-      "git_blob_sha1": "d6be94a822158a2d6aca8e0db1c3f8ae0965be4e",
+      "git_blob_sha1": "9411aa095a641ee11b6f2ca7239086b0ad51aea8",
       "status": "research_review_only"
     },
     {
@@ -236,6 +236,21 @@
     {
       "path": "design_data/cp07_charge_power_sensitivity_v0.1.csv",
       "git_blob_sha1": "d5dd2e40cbdca5c9a869e93c5e9aec8f4310feaf",
+      "status": "research_review_only"
+    },
+    {
+      "path": "docs/research/ChatGPT_GPT-6.2_CP-08_INTEGRATED_COMPARISON_2026-12-16.md",
+      "git_blob_sha1": "6749943730d0a5edcda6c06db29e3f7d8933aae7",
+      "status": "research_review_only"
+    },
+    {
+      "path": "design_data/cp08_integrated_partial_bom_v0.1.csv",
+      "git_blob_sha1": "0e6d3897d83ddbebfe6ac3bc295af69812600c8a",
+      "status": "research_review_only"
+    },
+    {
+      "path": "design_data/cp08_sale_price_sensitivity_v0.1.csv",
+      "git_blob_sha1": "6fddab282f1714f353a1676d2d3dbb648612e045",
       "status": "research_review_only"
     }
   ]
