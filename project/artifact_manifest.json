@@ -262,6 +262,31 @@
       "path": "design_data/cp09_airframe_compatibility_v0.1.csv",
       "git_blob_sha1": "8b0eb0491e826a9361c7db9c7b2e05c0e1a9884e",
       "status": "research_review_only"
+    },
+    {
+      "path": "project/research_intake.json",
+      "git_blob_sha1": "61727dfb8612be3661bd1a073c1ffafce2014adb",
+      "status": "research_review_only"
+    },
+    {
+      "path": "project/research_open_items.json",
+      "git_blob_sha1": "7223cf171d42ceae715b65fbab3a1528150f25f7",
+      "status": "research_review_only"
+    },
+    {
+      "path": "scripts/research_audit.py",
+      "git_blob_sha1": "b5dc670d07e332a5512da94d3b2a4d148a0ef6cf",
+      "status": "research_review_only"
+    },
+    {
+      "path": "scripts/test_research_audit.py",
+      "git_blob_sha1": "ef94f5f43edc1fec4c2a29a7e326f2e0f02c2ab2",
+      "status": "research_review_only"
+    },
+    {
+      "path": "docs/research/RESEARCH_AUDIT_GUIDE.md",
+      "git_blob_sha1": "41e54306c3a01745df69a1c69d7e7fd37d916bd2",
+      "status": "research_review_only"
     }
   ]
 }
