@@ -164,3 +164,7 @@ PX4・ArduPilot・Betaflightおよび派生/独自FWの移植容易性、X500 v2
 
 ## CP-10 調査受付・未決事項の検証ハーネス（2026-12-16）
 [ガイド](docs/research/RESEARCH_AUDIT_GUIDE.md)、[受領JSON](project/research_intake.json)、[未決JSON](project/research_open_items.json)、[CLI](scripts/research_audit.py)、[テスト](scripts/test_research_audit.py)を追加しmanifest登録。R-001初回1・追補2、申告上独立1モデル、single_reportを構造確認。CP-01〜09主要残件12項目、既存open H-01〜13の13件を要求・ゲート・CP・根拠・必要証拠へリンク。task/版/基準・報告blob/index・メタデータ・親/役割・比較表/独立数・参照/状態を検査し、異常入力を拒否する14テスト（実データ回帰含む）を追加。既存validatorに追加分類research_audit。CI #191（e00fec8、job 152695229468）実ログで14新規/16 BOM/8既存テストと静的検証合格を確認。提出commitの存在/原文までは自動照合せず形式と記載一致のみ、独立性・出典真偽・要求対応の意味・全矛盾は人間レビュー。新規外部調査、ローカル全repo検証、ビルド、実機なし。CP-10初回ハーネス完了、次CP-11環境確認と残件。元R-001 TASK/報告/比較、旧BOM、要求、ゲート、Private設定変更なし。製造・通電・飛行HOLD。最終CIは別途確認。
+
+
+## CP-11 基準ビルド可否・ELF証拠採取 r01（2026-12-16）
+[報告](docs/research/ChatGPT_GPT-6.2_CP-11_BUILD_FEASIBILITY_2026-12-16.md)、[ELF CLI](scripts/elf_evidence.py)、[テスト](scripts/test_elf_evidence.py)を追加しmanifest登録。実環境: Python3.13.5、Git2.47.3、host GCC14.2.0/readelf2.44。ARM GCC/size、Docker/PodmanはPATHなし。git ls-remoteはgithub.com名前解決失敗。固定上流6ファイルと公式ガイドで4FWの入口・依存差を確認。一般ホストELFのコンパイル/readelf/size実行（x86-64、FWではない）。CLIはLOAD情報とハッシュをJSON化、Flash/RAM使用・実行余裕はnull。既存validatorにelf_evidence追加。CI #201（9339bb9、job 152701982650）実ログで新規6・調査14・BOM16・既存8の44テストと静的検証合格。実FWビルド/SITL・全依存固定・DCU移植・ローカル全repo検証・実機なし。CP-11部分実施、RISK-02 open、CP-12/13待機。次はCP-01/04〜09の独立残件。要求・R-001・安全状態は変更なし。製造/通電/飛行HOLD。最終CI別途確認。
