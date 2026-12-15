@@ -58,3 +58,5 @@
 - [CP-09 ChatGPT（GPT-6.2）既存機体・初心者UX r01](research/ChatGPT_GPT-6.2_CP-09_AIRFRAME_UX_2026-12-16.md) / [機体別差分台帳](../design_data/cp09_airframe_compatibility_v0.1.csv)。元機体6件、非実機UX課題8件、採用・適合・実地評価は未確認。
 
 - [CP-10 調査受付・未決事項の検証ガイド](research/RESEARCH_AUDIT_GUIDE.md) / [受領台帳](../project/research_intake.json) / [未決事項台帳](../project/research_open_items.json)。構造検査のみ、技術合格ではない。
+
+- [CP-11 ChatGPT（GPT-6.2）基準ビルド可否 r01](research/ChatGPT_GPT-6.2_CP-11_BUILD_FEASIBILITY_2026-12-16.md) / [ELF証拠採取](../scripts/elf_evidence.py)。環境制約・固定版の入口・ホストELF確認。FWビルド/SITLは未実施。
