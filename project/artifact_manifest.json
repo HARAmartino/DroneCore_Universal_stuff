@@ -287,6 +287,21 @@
       "path": "docs/research/RESEARCH_AUDIT_GUIDE.md",
       "git_blob_sha1": "41e54306c3a01745df69a1c69d7e7fd37d916bd2",
       "status": "research_review_only"
+    },
+    {
+      "path": "docs/research/ChatGPT_GPT-6.2_CP-11_BUILD_FEASIBILITY_2026-12-16.md",
+      "git_blob_sha1": "2b4d2c84800efa1aa96c92a35a41e2ee98cae571",
+      "status": "research_review_only"
+    },
+    {
+      "path": "scripts/elf_evidence.py",
+      "git_blob_sha1": "fd12563d3e231d8a7c35e5f76c2e459eae8d3b50",
+      "status": "research_review_only"
+    },
+    {
+      "path": "scripts/test_elf_evidence.py",
+      "git_blob_sha1": "5074ee85b74fec395a5ebacd48aa2f428cf01a49",
+      "status": "research_review_only"
     }
   ]
 }
