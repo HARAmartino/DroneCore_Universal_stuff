@@ -39,7 +39,7 @@
 
 - [複数エージェント調査運用](research/MULTI_AGENT_WORKFLOW.md) / [報告テンプレート](research/templates/AGENT_REPORT.md) / [比較テンプレート](research/templates/AGENT_COMPARISON.md) / [R-001 共通課題](research/agent_studies/R-001/TASK.md) / [R-001 比較台帳](research/agent_studies/R-001/COMPARISON.md) / [導入計画](exec-plans/active/MULTI_AGENT_RESEARCH_SETUP.md)。独立初回報告1件＋同一モデルの補足2件を受領（部分報告）。統合比較は未実施。独立調査役は共通課題のみを参照。
 
-- [ChatGPT担当の先行・並行作業計画](exec-plans/active/CHATGPT_PARALLEL_WORK.md) — CP-01〜13、他モデル待ちと独立して進められる作業・依存・成果物・完了条件。CP-01/04/05部分実施・CP-02/03完了。CP-06および残件へ。
+- [ChatGPT担当の先行・並行作業計画](exec-plans/active/CHATGPT_PARALLEL_WORK.md) — CP-01〜13、他モデル待ちと独立して進められる作業・依存・成果物・完了条件。CP-01/04/05/06部分実施・CP-02/03完了。CP-07先行調査および残件へ。
 
 - [CP-01 根拠監査・訂正追補（GPT-6.2 r03）](research/agent_studies/R-001/reports/ChatGPT__GPT-6.2__2026-12-16-r03.md) / [CP-02 機能ブロック台帳](research/FUNCTION_BLOCK_INVENTORY.md) / [旧BOM対応CSV](../design_data/legacy_bom_function_map_v0.1.csv)。旧原価の棚卸しであり現行見積・採用仕様ではない。
 
@@ -48,3 +48,5 @@
 - [CP-04 ChatGPT（GPT-6.2）共通部品調査 r01](research/ChatGPT_GPT-6.2_CP-04_COMMON_COMPONENTS_2026-12-16.md) / [22候補台帳](../design_data/common_component_candidates_v0.1.csv) / [センサー部分原価6シナリオ](../design_data/common_sensor_cost_scenarios_v0.1.csv)。未採用・過去価格表示による仮定、重量/電力/供給等は未確認。
 
 - [CP-05 ChatGPT（GPT-6.2）MCU資源調査 r01](research/ChatGPT_GPT-6.2_CP-05_MCU_RESOURCES_2026-12-16.md) / [旧103信号のパッケージ照合CSV](../design_data/cp05_legacy_signal_package_audit_v0.1.csv)。固定ST XMLによる存在確認、採用・G1合格ではない。
+
+- [CP-06 ChatGPT（GPT-6.2）FW再利用調査 r01](research/ChatGPT_GPT-6.2_CP-06_FIRMWARE_REUSE_2026-12-16.md) / [上流参照台帳（29ファイル）](../design_data/cp06_upstream_source_inventory_v0.1.csv)。固定refの根拠、実ビルド・適合・採用は未確認。
