@@ -136,3 +136,7 @@ PX4・ArduPilot・Betaflightおよび派生/独自FWの移植容易性、X500 v2
 
 ## CP-03 原価・重量・電力の比較基盤（2026-12-16）
 [比較形式](docs/research/BOM_COMPARISON_FORMAT.md)、[Python CLI](scripts/bom_compare.py)、[回帰/合成テスト](scripts/test_bom_compare.py)、[合成CSV](docs/research/templates/BOM_COMPARISON_INPUT.csv)を作成。27列、数量/通貨/日付/価格階段/根拠、per_unit/per_batch、カテゴリ/ブロック別、unknown/na、coverage重複検出、電力境界・動作条件を管理。未知値は部分和のみ、完全性は列挙行限定。旧24行を回帰し、部品費16516〜38196円・旧合計20816〜61696円、質量/電力各23行unknown・ASSY naを確認。合成100/1000枚、NRE按分、異常入力等をテスト。静的validatorに追加チェックを接続、既存チェック・安全条件は維持。CI #126でバッチ費の小数末尾表示の文字列比較により1件失敗、数値比較と直接除算へ修正。#129（082c815、job 152645867334）の実ログで新規11/既存8テスト合格、静的検証成功。固定4成果をmanifestへ登録。ローカルrepo検証未実施、最終CIは別途確認。入力形式・分類はAI参考案で現行価格/重量/電力の新規調査・正式見積・回路/実機・他モデル実データ投入なし。CP-03完了、CP-04 ready。次: 共通部品の一次資料調査・候補比較。R-001 TASK/報告、旧BOM、要件、G1〜G8/HOLDは変更なし。
+
+
+## CP-04 共通部品・機能統合調査 r01（2026-12-16）
+[ChatGPT（GPT-6.2）報告](docs/research/ChatGPT_GPT-6.2_CP-04_COMMON_COMPONENTS_2026-12-16.md)・[22候補台帳](design_data/common_component_candidates_v0.1.csv)・[センサー部分原価CSV](design_data/common_sensor_cost_scenarios_v0.1.csv)を作成。TI/TDK/Bosch/Espressif/JST等の公開製品情報・参照設計概要を調査、PDF/回路詳細は未解析。1〜4S統合充電ICは6S候補を満たさず主力直接置換を保留。C5-MINI本体面積、3.3V CAN、IMU2個維持の3構成を比較。DigiKey過去表示4品番の価格/在庫を記録し、3センサー品番の100/1000枚仮定をCP-03形式20行・6シナリオに投入、支持部品費/重量/電力はunknown。価格は約4〜5か月前のキャッシュで3センサー在庫0の表示、現在庫・正式見積ではない。Python追加回帰テスト実装、既存検査・manifest更新。CP-04部分実施、旧BMP388/DPS310比較・他候補の同条件価格/重量/電力・供給・端子定格・FW/安全適合は残件。CP-05/06へつなぐ。旧BOM・R-001 TASK/報告/比較台帳・回路・要件・ゲート・Private設定は変更なし。ローカルrepo検証なし、CIは最終コミットで確認。製造・通電・飛行HOLD。
