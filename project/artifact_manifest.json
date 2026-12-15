@@ -147,6 +147,11 @@
       "path": "docs/research/agent_studies/R-001/reports/ChatGPT__GPT-6.2__2026-12-15-r01.md",
       "git_blob_sha1": "d993114847f78a01d2bb3d789b22260cedb548f8",
       "status": "research_review_only"
+    },
+    {
+      "path": "docs/research/agent_studies/R-001/reports/ChatGPT__GPT-6.2__2026-12-15-r02.md",
+      "git_blob_sha1": "dd032747a3b1353bdcb7f6e6f1513be3c384527e",
+      "status": "research_review_only"
     }
   ]
 }
