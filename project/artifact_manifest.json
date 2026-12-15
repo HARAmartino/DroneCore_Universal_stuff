@@ -175,7 +175,7 @@
     },
     {
       "path": "scripts/test_bom_compare.py",
-      "git_blob_sha1": "2ce8bf3852072d574d1814b4b83d58891332b1e1",
+      "git_blob_sha1": "044772ae9092c592dc3e416b701b2cc945556759",
       "status": "research_review_only"
     },
     {
@@ -186,6 +186,21 @@
     {
       "path": "docs/research/BOM_COMPARISON_FORMAT.md",
       "git_blob_sha1": "deec3c2a730b3490e5d8a6d16af7b7839f913dfb",
+      "status": "research_review_only"
+    },
+    {
+      "path": "docs/research/ChatGPT_GPT-6.2_CP-04_COMMON_COMPONENTS_2026-12-16.md",
+      "git_blob_sha1": "9d0405f21ff61b702578451bfa8db1aab62d149f",
+      "status": "research_review_only"
+    },
+    {
+      "path": "design_data/common_component_candidates_v0.1.csv",
+      "git_blob_sha1": "f9aa16875996ea9212771ecad3f4dbd972b2cb15",
+      "status": "research_review_only"
+    },
+    {
+      "path": "design_data/common_sensor_cost_scenarios_v0.1.csv",
+      "git_blob_sha1": "9bfd33385fa907c042081ba45bd94fd5ccc6c247",
       "status": "research_review_only"
     }
   ]
