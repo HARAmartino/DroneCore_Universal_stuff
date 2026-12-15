@@ -13,3 +13,6 @@ KiCad検査は括弧、ファイル、仮外形CSVの整合のみ。CLI読込・
 
 ## CP-03: 構成別BOM比較（参考専用）
 `python3 scripts/bom_compare.py summarize docs/research/templates/BOM_COMPARISON_INPUT.csv` で合成例を実行。`python3 scripts/validate_repository.py --only bom_comparison` で旧BOM回帰・合成テストを実行（通常の静的検証にも追加）。入力・未知値・費用/電力の境界・旧BOM変換は [比較形式](../docs/research/BOM_COMPARISON_FORMAT.md) を参照。実機・設計・価格の保証ではない。
+
+## CP-10: 調査受付と未決事項
+`python3 scripts/research_audit.py --json` で受領・残件一覧、`python3 scripts/validate_repository.py --only research_audit` で追加検査。通常の静的検証にも接続。調整役の更新手順と検査の限界は [ガイド](../docs/research/RESEARCH_AUDIT_GUIDE.md)。
