@@ -168,3 +168,10 @@ PX4・ArduPilot・Betaflightおよび派生/独自FWの移植容易性、X500 v2
 
 ## CP-11 基準ビルド可否・ELF証拠採取 r01（2026-12-16）
 [報告](docs/research/ChatGPT_GPT-6.2_CP-11_BUILD_FEASIBILITY_2026-12-16.md)、[ELF CLI](scripts/elf_evidence.py)、[テスト](scripts/test_elf_evidence.py)を追加しmanifest登録。実環境: Python3.13.5、Git2.47.3、host GCC14.2.0/readelf2.44。ARM GCC/size、Docker/PodmanはPATHなし。git ls-remoteはgithub.com名前解決失敗。固定上流6ファイルと公式ガイドで4FWの入口・依存差を確認。一般ホストELFのコンパイル/readelf/size実行（x86-64、FWではない）。CLIはLOAD情報とハッシュをJSON化、Flash/RAM使用・実行余裕はnull。既存validatorにelf_evidence追加。CI #201（9339bb9、job 152701982650）実ログで新規6・調査14・BOM16・既存8の44テストと静的検証合格。実FWビルド/SITL・全依存固定・DCU移植・ローカル全repo検証・実機なし。CP-11部分実施、RISK-02 open、CP-12/13待機。次はCP-01/04〜09の独立残件。要求・R-001・安全状態は変更なし。製造/通電/飛行HOLD。最終CI別途確認。
+
+
+## CP-04/08 第2巡原価調査 r02 追記（2026-12-16）
+[報告](docs/research/ChatGPT_GPT-6.2_CP-04_08_COST_ROUND2_2026-12-16.md)・7品番価格台帳・統合BOM v0.2・108価格感度・12実装費感度を登録済み。8f1ed90のCI #216（job 152708686197）実ログで47テストと静的検証合格を確認。価格・実装費は参考、完成原価未確定。
+
+## CP-04/07/08 電力系価格境界 r03（2026-12-16）
+[報告](docs/research/ChatGPT_GPT-6.2_CP-04_07_08_POWER_COST_BOUNDARY_2026-12-16.md)・[未確認費用台帳](design_data/cp08_power_cost_boundary_v0.1.csv)を追加。Holybroの公開販売情報を取得（ESC検索結果のみ、直接取得失敗、PDB本文取得）。市販品の参考販売価格と旧予算を現行原価から分離。旧ESC予算3320〜9000円は歴史資料。13分類・18未確認行を統合BOM v0.2の8シナリオにJS照合、重複なし。v0.2・既存要求・R-001・安全状態変更なし。正式見積・部品選定・ローカル全repo検証・実機なし。RISK-03/05/09 open。製造・通電・飛行HOLD。最終CI別途確認。
