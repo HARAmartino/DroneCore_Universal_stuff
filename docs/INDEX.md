@@ -34,3 +34,5 @@
 - [周辺機器エコシステム比較・非干渉の設計検討](research/PERIPHERAL_ECOSYSTEM_BENCHMARK.md)
 
 - [長期的な社会・産業への影響の比較](research/LONG_TERM_IMPACT_BENCHMARK.md)
+
+- [設計要件定義書 v0.2 統合レビュー草案](DroneCore_Universal_設計要件定義書_v0.2_DRAFT.md) / [制作障壁分析](research/BUILD_BARRIER_ANALYSIS.md) / [統合計画](exec-plans/active/REQUIREMENTS_V02.md)。草案は未承認、旧原本と現行差分が現行の根拠。
