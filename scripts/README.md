@@ -16,3 +16,6 @@ KiCad検査は括弧、ファイル、仮外形CSVの整合のみ。CLI読込・
 
 ## CP-10: 調査受付と未決事項
 `python3 scripts/research_audit.py --json` で受領・残件一覧、`python3 scripts/validate_repository.py --only research_audit` で追加検査。通常の静的検証にも接続。調整役の更新手順と検査の限界は [ガイド](../docs/research/RESEARCH_AUDIT_GUIDE.md)。
+
+## CP-11: ELF根拠採取（読み取り専用）
+`python3 scripts/elf_evidence.py /path/to/reference.elf` はGNU readelfでLOAD領域等をJSON化。Flash/RAM使用量と実行時余裕はnull。 `python3 scripts/validate_repository.py --only elf_evidence` で合成・ホストELFテスト。ARM FWビルドや実機合格とは別。 [環境調査](../docs/research/ChatGPT_GPT-6.2_CP-11_BUILD_FEASIBILITY_2026-12-16.md)。
