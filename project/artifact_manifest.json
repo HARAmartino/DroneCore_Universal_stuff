@@ -107,6 +107,11 @@
       "path": "docs/research/PERIPHERAL_ECOSYSTEM_BENCHMARK.md",
       "git_blob_sha1": "97ae0c3cd114872b1bfdada9c90585fe50181091",
       "status": "research_review_only"
+    },
+    {
+      "path": "docs/research/LONG_TERM_IMPACT_BENCHMARK.md",
+      "git_blob_sha1": "93a989ad0f037346dab8859a689d40d79d601d10",
+      "status": "research_review_only"
     }
   ]
 }
