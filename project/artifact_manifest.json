@@ -152,6 +152,21 @@
       "path": "docs/research/agent_studies/R-001/reports/ChatGPT__GPT-6.2__2026-12-15-r02.md",
       "git_blob_sha1": "dd032747a3b1353bdcb7f6e6f1513be3c384527e",
       "status": "research_review_only"
+    },
+    {
+      "path": "docs/research/agent_studies/R-001/reports/ChatGPT__GPT-6.2__2026-12-16-r03.md",
+      "git_blob_sha1": "a7837441b3e3cf6843f44d789499a9dc372fcb6c",
+      "status": "research_review_only"
+    },
+    {
+      "path": "docs/research/FUNCTION_BLOCK_INVENTORY.md",
+      "git_blob_sha1": "200176297a052d132cc7e9e7fbb040113222cb50",
+      "status": "research_review_only"
+    },
+    {
+      "path": "design_data/legacy_bom_function_map_v0.1.csv",
+      "git_blob_sha1": "0761ba3e99fd569c0d55c1b3d4d2f14be494bbbf",
+      "status": "research_review_only"
     }
   ]
 }
