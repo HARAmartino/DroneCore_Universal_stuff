@@ -173,8 +173,8 @@ def summarize_scenario(rows):
                 require(alloc == "per_unit" and isinstance(batch, int) and integer(tier) <= batch * qty,
                         f"{key}: price tier exceeds order or is inapplicable")
             require(alloc != "per_batch" or tier == "na", f"{key}: batch fee tier must be na")
-            factor = Decimal(qty) if alloc == "per_unit" else Decimal(1) / Decimal(batch)
-            c = (low * factor, high * factor)
+            c = ((low * qty, high * qty) if alloc == "per_unit"
+                 else (low / Decimal(batch), high / Decimal(batch)))
         else:
             require(low == high and low in MISSING and kind == low and tier in MISSING
                     and date in MISSING, f"{key}: inconsistent unknown/na price")
