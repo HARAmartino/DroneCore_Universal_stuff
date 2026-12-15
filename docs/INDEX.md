@@ -38,3 +38,5 @@
 - [設計要件定義書 v0.2 統合レビュー草案](DroneCore_Universal_設計要件定義書_v0.2_DRAFT.md) / [制作障壁分析](research/BUILD_BARRIER_ANALYSIS.md) / [統合計画](exec-plans/active/REQUIREMENTS_V02.md)。草案は未承認、旧原本と現行差分が現行の根拠。
 
 - [複数エージェント調査運用](research/MULTI_AGENT_WORKFLOW.md) / [報告テンプレート](research/templates/AGENT_REPORT.md) / [比較テンプレート](research/templates/AGENT_COMPARISON.md) / [R-001 共通課題](research/agent_studies/R-001/TASK.md) / [R-001 比較台帳](research/agent_studies/R-001/COMPARISON.md) / [導入計画](exec-plans/active/MULTI_AGENT_RESEARCH_SETUP.md)。独立初回報告1件＋同一モデルの補足1件を受領（部分報告）。統合比較は未実施。独立調査役は共通課題のみを参照。
+
+- [ChatGPT担当の先行・並行作業計画](exec-plans/active/CHATGPT_PARALLEL_WORK.md) — CP-01〜13、他モデル待ちと独立して進められる作業・依存・成果物・完了条件。次回はCP-01/02。
