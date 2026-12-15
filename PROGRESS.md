@@ -160,3 +160,7 @@ PX4・ArduPilot・Betaflightおよび派生/独自FWの移植容易性、X500 v2
 
 ## CP-09 既存機体適合・初心者UX r01（2026-12-16）
 [ChatGPT（GPT-6.2）報告](docs/research/ChatGPT_GPT-6.2_CP-09_AIRFRAME_UX_2026-12-16.md)・[機体別差分台帳](design_data/cp09_airframe_compatibility_v0.1.csv)を追加。公開Web本文/検索結果・固定GitHub refを取得。devFrame 300/450を同一基板の優先調査候補、TBS Source One V6 5inchを小型境界、X500 v2を商用比較、Flix旧版/CrazyflieをUX参考に区別。devFrameの固定README CERN OHL v1.2とローリング文書v2.0の相違、TBS/Flix固定ライセンス取得失敗、RC1と450ガイドの版対応未確認を記録。QGC/Betaflightの公開資料を確認したがDCU・固定FWでのスマホ操作は未確認。AIなしの非実機UX課題8件・評価指標・総費用/工具の区分を提案。全機体のCAD・機械/電気適合・実地UX・総費用は未取得、採用なし。CP-09部分実施、次はCP-10・CP-08/09残件。固定2成果をmanifest登録。前回CI #178 success、今回CIは最終コミット確認。ローカルrepo検証・実機なし。旧BOM・回路・要求・R-001 TASK/比較台帳・安全状態・Private設定は変更なし。製造・通電・飛行HOLD。
+
+
+## CP-10 調査受付・未決事項の検証ハーネス（2026-12-16）
+[ガイド](docs/research/RESEARCH_AUDIT_GUIDE.md)、[受領JSON](project/research_intake.json)、[未決JSON](project/research_open_items.json)、[CLI](scripts/research_audit.py)、[テスト](scripts/test_research_audit.py)を追加しmanifest登録。R-001初回1・追補2、申告上独立1モデル、single_reportを構造確認。CP-01〜09主要残件12項目、既存open H-01〜13の13件を要求・ゲート・CP・根拠・必要証拠へリンク。task/版/基準・報告blob/index・メタデータ・親/役割・比較表/独立数・参照/状態を検査し、異常入力を拒否する14テスト（実データ回帰含む）を追加。既存validatorに追加分類research_audit。CI #191（e00fec8、job 152695229468）実ログで14新規/16 BOM/8既存テストと静的検証合格を確認。提出commitの存在/原文までは自動照合せず形式と記載一致のみ、独立性・出典真偽・要求対応の意味・全矛盾は人間レビュー。新規外部調査、ローカル全repo検証、ビルド、実機なし。CP-10初回ハーネス完了、次CP-11環境確認と残件。元R-001 TASK/報告/比較、旧BOM、要求、ゲート、Private設定変更なし。製造・通電・飛行HOLD。最終CIは別途確認。
