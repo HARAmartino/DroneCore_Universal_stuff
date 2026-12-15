@@ -359,6 +359,32 @@ class ComparisonTests(unittest.TestCase):
                                 for j, t in ((300, 40), (600, 80), (900, 120))
                                 for side in (1, 2)})
 
+    def test_cp08_round2_sale_price_sensitivity(self):
+        inputs = read_rows(ROOT / "design_data/cp08_integrated_partial_bom_v0.2.csv", FIELDS)
+        costs = {s["configuration"]: Decimal(s["cost_currency_per_board"]["known_subtotal"][0])
+                 for s in summarize(inputs)["scenarios"] if s["batch_boards"] == "1000"}
+        paths = [ROOT / f"design_data/cp08_sale_price_sensitivity_v0.{v}.csv" for v in (1, 2)]
+        data = []
+        for path in paths:
+            with path.open(encoding="utf-8", newline="") as f:
+                data.append(list(csv.DictReader(f)))
+        self.assertEqual(len(data[0]), 108)
+        self.assertEqual(len(data[1]), 108)
+        keys = set()
+        for prev, new in zip(*data):
+            fields = {"known_component_subtotal_jpy", "remaining_allowance_jpy_model"}
+            self.assertEqual({k: prev[k] for k in prev if k not in fields},
+                             {k: new[k] for k in new if k not in fields})
+            keys.add(tuple(new[k] for k in ("architecture", "target_sale_usd",
+                     "assumed_jpy_per_usd", "assumed_manufacturing_share")))
+            total = Decimal(new["known_component_subtotal_jpy"])
+            self.assertEqual(total, costs[new["architecture"]])
+            self.assertEqual(total - Decimal(prev["known_component_subtotal_jpy"]),
+                             Decimal("737.967"))
+            self.assertEqual(Decimal(new["remaining_allowance_jpy_model"]),
+                             Decimal(new["manufacturing_allowance_jpy_model"]) - total)
+        self.assertEqual(len(keys), 108)
+
     def test_csv_quoted_item(self):
         buf = io.StringIO()
         write_rows([row()], buf)
