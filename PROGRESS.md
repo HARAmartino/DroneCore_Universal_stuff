@@ -156,3 +156,7 @@ PX4・ArduPilot・Betaflightおよび派生/独自FWの移植容易性、X500 v2
 
 ## CP-08 構成別製品全体比較 r01（2026-12-16）
 [ChatGPT（GPT-6.2）報告](docs/research/ChatGPT_GPT-6.2_CP-08_INTEGRATED_COMPARISON_2026-12-16.md)・[統合暫定BOM](design_data/cp08_integrated_partial_bom_v0.1.csv)・[販売価格感度CSV](design_data/cp08_sale_price_sensitivity_v0.1.csv)を追加。基準548d69eの既存資料のみ再利用（新規外部価格/為替取得なし）。A〜D×100/1000枚、12機能ブロック、244行。1000枚既知部分和A4940.25231/B4786.27000/C5981.01231/D6319.92431円、各24行unknown、100枚は無線価格を含むため数量間の範囲差を明記。仮想レート130/150/170円、製造費配分率60/70/80%、販売価格30/100/150USDの108条件で残予算を計算。30USDは全条件負、100/150USD達成は未証明。MCU本体面積・小型候補・3FW・安全/熱/機体適合を区別。旧BOM価格や旧重量試算を転用せず、全体原価・重量・電力はnull。追加Python回帰テスト2件・manifest同期。CP-08部分実施、次はCP-09/10、CP-04〜08のESC電力段・配電/端子・安全・量産費などの残件。前回CI #169 success、今回CIは最終コミットで確認。ローカルrepo検証・実機・採用・R-001比較・要求・安全状態の変更なし。製造・通電・飛行HOLD。
+
+
+## CP-09 既存機体適合・初心者UX r01（2026-12-16）
+[ChatGPT（GPT-6.2）報告](docs/research/ChatGPT_GPT-6.2_CP-09_AIRFRAME_UX_2026-12-16.md)・[機体別差分台帳](design_data/cp09_airframe_compatibility_v0.1.csv)を追加。公開Web本文/検索結果・固定GitHub refを取得。devFrame 300/450を同一基板の優先調査候補、TBS Source One V6 5inchを小型境界、X500 v2を商用比較、Flix旧版/CrazyflieをUX参考に区別。devFrameの固定README CERN OHL v1.2とローリング文書v2.0の相違、TBS/Flix固定ライセンス取得失敗、RC1と450ガイドの版対応未確認を記録。QGC/Betaflightの公開資料を確認したがDCU・固定FWでのスマホ操作は未確認。AIなしの非実機UX課題8件・評価指標・総費用/工具の区分を提案。全機体のCAD・機械/電気適合・実地UX・総費用は未取得、採用なし。CP-09部分実施、次はCP-10・CP-08/09残件。固定2成果をmanifest登録。前回CI #178 success、今回CIは最終コミット確認。ローカルrepo検証・実機なし。旧BOM・回路・要求・R-001 TASK/比較台帳・安全状態・Private設定は変更なし。製造・通電・飛行HOLD。
