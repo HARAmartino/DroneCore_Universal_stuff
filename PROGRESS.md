@@ -115,3 +115,6 @@ PX4・ArduPilot・Betaflightおよび派生/独自FWの移植容易性、X500 v2
 
 ## 要件統合レビュー v0.2（2026-12-15）
 [統合計画](docs/exec-plans/active/REQUIREMENTS_V02.md)に従い、[障壁分析](docs/research/BUILD_BARRIER_ANALYSIS.md)（22件、上流資料8点、優先度・担当・評価案）と[要件v0.2草案](docs/DroneCore_Universal_設計要件定義書_v0.2_DRAFT.md)（旧50ID、O-01〜21、追加候補10件、設計衝突・未決事項・作業順）を作成。旧原本と再取得した草案をJSで比較し旧要求・旧分類・旧受入50件の一致を確認（SAFは旧個別分類なし）、O-ID21・C-ID10・B-ID22を計数。索引・manifestに追加。具体策・数値受入は未承認。旧原本、現行差分、追跡表、回路・BOM、ゲート・HOLDを変更せず。局所的な文書検査のみでローカルPython静的検証、実地UX、ビルド、ERC/DRC、実機は未実施。次は本人レビューとG1/複数FW・20A級の成立性調査、代表OSS作例に基づく非実機UX評価案。新規必須要件・主要アーキテクチャの承認は別途。今回CIは最終コミットで確認する。
+
+## 複数エージェント比較の運用導入（2026-12-15）
+本人希望: 比較・調査を他エージェントにも依頼し、ChatGPT（モデル名）まとめ等を蓄積して比較しながら進める。格納・進め方の設計を委任され、先に運用を整える。OpenAI Harness engineering、Anthropic Building effective agents / multi-agent research system / long-running harnesses の公式記事4件を確認。[運用書](docs/research/MULTI_AGENT_WORKFLOW.md)、[報告テンプレート](docs/research/templates/AGENT_REPORT.md)、[比較テンプレート](docs/research/templates/AGENT_COMPARISON.md)、[R-001](docs/research/agent_studies/R-001/TASK.md)、[比較台帳](docs/research/agent_studies/R-001/COMPARISON.md)、[導入計画](docs/exec-plans/active/MULTI_AGENT_RESEARCH_SETUP.md)を追加。共通基準SHA・独立報告・モデル識別・出典/条件・不一致・人間判断を管理し、既存計画と索引へ接続。固定資料4点をmanifestに登録。比較台帳pending、技術報告0件、他サービス起動・自動連携・技術比較は未実施。今回のローカルPython検証未実施、CIは最終コミットで確認。次: R-001の独立報告を実際に収集し比較。旧要求・回路・BOM・安全ゲート・Private設定は変更なし。
