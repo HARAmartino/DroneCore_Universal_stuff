@@ -212,6 +212,16 @@
       "path": "design_data/cp05_legacy_signal_package_audit_v0.1.csv",
       "git_blob_sha1": "dbde0eb4f91b95373d9ec3adacda43b51687ca3a",
       "status": "research_review_only"
+    },
+    {
+      "path": "docs/research/ChatGPT_GPT-6.2_CP-06_FIRMWARE_REUSE_2026-12-16.md",
+      "git_blob_sha1": "d72bc2050025ee494690650c51d7c989549eb0dc",
+      "status": "research_review_only"
+    },
+    {
+      "path": "design_data/cp06_upstream_source_inventory_v0.1.csv",
+      "git_blob_sha1": "50df0802371e1fafcae26a9ebe9ed66b3b5d9404",
+      "status": "research_review_only"
     }
   ]
 }
