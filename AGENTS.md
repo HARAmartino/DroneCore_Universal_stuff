@@ -20,6 +20,9 @@
 ## Finish
 差分、実行したコマンドと結果、未実施、残課題、次の作業を PROGRESS.md と必要な台帳/計画へ。成果物の実体を格納し、manifestを更新して再取得確認する。未合格ゲートを合格にしない。
 
+## 複数エージェントでの調査・比較
+技術比較・調査は [共通運用](docs/research/MULTI_AGENT_WORKFLOW.md) に従う。共通課題・設計基準SHAを固定し、独立したモデル別報告を専用パス/ブランチで提出。調整役が根拠・条件・不一致を比較する。既存報告を上書きせず、実際のモデル名・独立性・未検証を明記。主要構成等の人間承認とHOLDは維持する。[初回課題 R-001](docs/research/agent_studies/R-001/TASK.md) 参照。
+
 ## Reusable procedures
 Use skills/README.md for KiCad, STM32 resource review, PX4 development, and hardware safety review. Codex and Claude entry points delegate to shared procedures.
 
