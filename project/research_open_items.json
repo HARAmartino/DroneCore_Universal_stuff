@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "baseline": "80e4440317153715f31f26cf9ee08aa0f9b37dc5",
+  "scope": "research_only_not_gate_evidence",
+  "items": [
+    {
+      "id": "RISK-01",
+      "title": "ADC/TIM/DMA/IRQ所有権・再配置",
+      "requirements": [
+        "FC-005",
+        "ESC-002",
+        "SNS-001"
+      ],
+      "gates": [
+        "G1",
+        "G2"
+      ],
+      "known_issues": [
+        "H-01",
+        "H-05",
+        "H-11"
+      ],
+      "work_packages": [
+        "CP-05",
+        "CP-06"
+      ],
+      "source": "docs/research/ChatGPT_GPT-6.2_CP-05_MCU_RESOURCES_2026-12-16.md",
+      "next_evidence": "固定版DS/RMと資源所有権・実時間評価",
+      "status": "open"
+    },
+    {
+      "id": "RISK-02",
+      "title": "3FW/ESC実行時容量・依存固定",
+      "requirements": [
+        "FC-001",
+        "FC-005",
+        "ESC-002"
+      ],
+      "gates": [
+        "G1",
+        "G2",
+        "G3"
+      ],
+      "known_issues": [
+        "H-02"
+      ],
+      "work_packages": [
+        "CP-06",
+        "CP-11"
+      ],
+      "source": "docs/research/ChatGPT_GPT-6.2_CP-06_FIRMWARE_REUSE_2026-12-16.md",
+      "next_evidence": "固定依存・基準ビルドと実行時予算、各FWの差分",
+      "status": "open"
+    },
+    {
+      "id": "RISK-03",
+      "title": "20A級定格・ESC電力段・配電・端子・熱",
+      "requirements": [
+        "ESC-004",
+        "ESC-005",
+        "ESC-006",
+        "PWR-001",
+        "NFR-001"
+      ],
+      "gates": [
+        "G2",
+        "G5",
+        "G8"
+      ],
+      "known_issues": [
+        "H-03",
+        "H-09"
+      ],
+      "work_packages": [
+        "CP-04",
+        "CP-07",
+        "CP-08"
+      ],
+      "source": "docs/research/ChatGPT_GPT-6.2_CP-07_POWER_CHARGING_2026-12-16.md",
+      "next_evidence": "測定条件の確定・定格根拠・承認済み検証計画",
+      "status": "open"
+    },
+    {
+      "id": "RISK-04",
+      "title": "PD/充電/セル監視と電池互換",
+      "requirements": [
+        "CHG-001",
+        "CHG-002",
+        "CHG-003",
+        "CHG-005",
+        "PWR-002"
+      ],
+      "gates": [
+        "G4",
+        "G8"
+      ],
+      "known_issues": [
+        "H-06",
+        "H-07",
+        "H-08"
+      ],
+      "work_packages": [
+        "CP-04",
+        "CP-07"
+      ],
+      "source": "docs/research/ChatGPT_GPT-6.2_CP-07_POWER_CHARGING_2026-12-16.md",
+      "next_evidence": "参照設計詳細・電池適合・安全レビュー",
+      "status": "open"
+    },
+    {
+      "id": "RISK-05",
+      "title": "独立停止と異常時安全",
+      "requirements": [
+        "CHG-004",
+        "SAF-001",
+        "SAF-002",
+        "SAF-003",
+        "SAF-007"
+      ],
+      "gates": [
+        "G4",
+        "G8"
+      ],
+      "known_issues": [
+        "H-04"
+      ],
+      "work_packages": [
+        "CP-07",
+        "CP-08"
+      ],
+      "source": "docs/research/ChatGPT_GPT-6.2_CP-07_POWER_CHARGING_2026-12-16.md",
+      "next_evidence": "独立性・故障分析・人間承認済み検証",
+      "status": "open"
+    },
+    {
+      "id": "RISK-06",
+      "title": "低圧負荷・電力予算・全重量",
+      "requirements": [
+        "PWR-003",
+        "NFR-001",
+        "SYS-001"
+      ],
+      "gates": [
+        "G5",
+        "G6"
+      ],
+      "known_issues": [
+        "H-10"
+      ],
+      "work_packages": [
+        "CP-04",
+        "CP-07",
+        "CP-08"
+      ],
+      "source": "docs/research/ChatGPT_GPT-6.2_CP-08_INTEGRATED_COMPARISON_2026-12-16.md",
+      "next_evidence": "状態別負荷と変換損失、部品質量・実装寸法の根拠",
+      "status": "open"
+    },
+    {
+      "id": "RISK-07",
+      "title": "正式PCB・製造性・機体搭載条件",
+      "requirements": [
+        "SYS-001",
+        "SYS-002",
+        "SYS-003",
+        "NFR-002"
+      ],
+      "gates": [
+        "G5",
+        "G6"
+      ],
+      "known_issues": [
+        "H-12"
+      ],
+      "work_packages": [
+        "CP-08",
+        "CP-09"
+      ],
+      "source": "docs/research/ChatGPT_GPT-6.2_CP-09_AIRFRAME_UX_2026-12-16.md",
+      "next_evidence": "正式CAD・元機体版・搭載/重心/製造検査条件",
+      "status": "open"
+    },
+    {
+      "id": "RISK-08",
+      "title": "過去原本・出典監査残件",
+      "requirements": [
+        "FC-005",
+        "SYS-004"
+      ],
+      "gates": [
+        "G1",
+        "G6"
+      ],
+      "known_issues": [
+        "H-13"
+      ],
+      "work_packages": [
+        "CP-01"
+      ],
+      "source": "docs/research/agent_studies/R-001/reports/ChatGPT__GPT-6.2__2026-12-16-r03.md",
+      "next_evidence": "未取得資料の回収・主張ごとの一次資料再照合",
+      "status": "open"
+    },
+    {
+      "id": "RISK-09",
+      "title": "全原価・量産調達",
+      "requirements": [
+        "SYS-004",
+        "NFR-006"
+      ],
+      "gates": [
+        "G5",
+        "G6"
+      ],
+      "known_issues": [],
+      "work_packages": [
+        "CP-04",
+        "CP-08"
+      ],
+      "source": "docs/research/ChatGPT_GPT-6.2_CP-08_INTEGRATED_COMPARISON_2026-12-16.md",
+      "next_evidence": "同条件見積・全BOM・実装検査と歩留まり",
+      "status": "open"
+    },
+    {
+      "id": "RISK-10",
+      "title": "無線・ログ・外部I/Fと各FW互換",
+      "requirements": [
+        "NET-001",
+        "NET-004",
+        "SNS-004",
+        "NFR-005"
+      ],
+      "gates": [
+        "G3",
+        "G7",
+        "G8"
+      ],
+      "known_issues": [],
+      "work_packages": [
+        "CP-04",
+        "CP-06",
+        "CP-09"
+      ],
+      "source": "docs/research/ChatGPT_GPT-6.2_CP-06_FIRMWARE_REUSE_2026-12-16.md",
+      "next_evidence": "各版のドライバー・通信・復旧・安全条件",
+      "status": "open"
+    },
+    {
+      "id": "RISK-11",
+      "title": "初心者体験・元機体権利と総費用",
+      "requirements": [
+        "SYS-001",
+        "SYS-003",
+        "FC-001"
+      ],
+      "gates": [
+        "G5",
+        "G6",
+        "G7"
+      ],
+      "known_issues": [],
+      "work_packages": [
+        "CP-09"
+      ],
+      "source": "docs/research/ChatGPT_GPT-6.2_CP-09_AIRFRAME_UX_2026-12-16.md",
+      "next_evidence": "元CAD/BOM/権利・非実機UX評価・費用範囲",
+      "status": "open"
+    },
+    {
+      "id": "RISK-12",
+      "title": "他モデル独立比較・人間判断",
+      "requirements": [
+        "FC-005",
+        "ESC-002",
+        "SYS-004"
+      ],
+      "gates": [
+        "G1",
+        "G2",
+        "G3"
+      ],
+      "known_issues": [],
+      "work_packages": [
+        "CP-12",
+        "CP-13"
+      ],
+      "source": "docs/research/agent_studies/R-001/COMPARISON.md",
+      "next_evidence": "別モデルの独立報告・矛盾照合・本人判断",
+      "status": "open"
+    }
+  ]
+}
