@@ -39,8 +39,10 @@
 
 - [複数エージェント調査運用](research/MULTI_AGENT_WORKFLOW.md) / [報告テンプレート](research/templates/AGENT_REPORT.md) / [比較テンプレート](research/templates/AGENT_COMPARISON.md) / [R-001 共通課題](research/agent_studies/R-001/TASK.md) / [R-001 比較台帳](research/agent_studies/R-001/COMPARISON.md) / [導入計画](exec-plans/active/MULTI_AGENT_RESEARCH_SETUP.md)。独立初回報告1件＋同一モデルの補足2件を受領（部分報告）。統合比較は未実施。独立調査役は共通課題のみを参照。
 
-- [ChatGPT担当の先行・並行作業計画](exec-plans/active/CHATGPT_PARALLEL_WORK.md) — CP-01〜13、他モデル待ちと独立して進められる作業・依存・成果物・完了条件。CP-01部分実施・CP-02/03完了。次回はCP-04。
+- [ChatGPT担当の先行・並行作業計画](exec-plans/active/CHATGPT_PARALLEL_WORK.md) — CP-01〜13、他モデル待ちと独立して進められる作業・依存・成果物・完了条件。CP-01/04部分実施・CP-02/03完了。CP-04残件とCP-05/06へ。
 
 - [CP-01 根拠監査・訂正追補（GPT-6.2 r03）](research/agent_studies/R-001/reports/ChatGPT__GPT-6.2__2026-12-16-r03.md) / [CP-02 機能ブロック台帳](research/FUNCTION_BLOCK_INVENTORY.md) / [旧BOM対応CSV](../design_data/legacy_bom_function_map_v0.1.csv)。旧原価の棚卸しであり現行見積・採用仕様ではない。
 
 - [CP-03 構成別BOM比較形式](research/BOM_COMPARISON_FORMAT.md) / [集計CLI](../scripts/bom_compare.py) / [入力例（合成）](research/templates/BOM_COMPARISON_INPUT.csv) / [テスト](../scripts/test_bom_compare.py)。旧原価・合成例・将来の調査入力を区別。
+
+- [CP-04 ChatGPT（GPT-6.2）共通部品調査 r01](research/ChatGPT_GPT-6.2_CP-04_COMMON_COMPONENTS_2026-12-16.md) / [22候補台帳](../design_data/common_component_candidates_v0.1.csv) / [センサー部分原価6シナリオ](../design_data/common_sensor_cost_scenarios_v0.1.csv)。未採用・過去価格表示による仮定、重量/電力/供給等は未確認。
