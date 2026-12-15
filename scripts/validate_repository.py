@@ -222,9 +222,13 @@ def check_bom_comparison():
     subprocess.run([sys.executable, str(ROOT / "scripts/test_bom_compare.py")], check=True)
     print("BOM comparison: regression/synthetic arithmetic checks only")
 
+def check_research_audit():
+    subprocess.run([sys.executable, str(ROOT / "scripts/research_audit.py")], check=True)
+    subprocess.run([sys.executable, str(ROOT / "scripts/test_research_audit.py")], check=True)
+
 CHECKS = {"repository":check_repository, "pinout":check_pinout,
           "bom":check_bom, "kicad":check_kicad, "requirements":check_requirements,
-          "bom_comparison":check_bom_comparison}
+          "bom_comparison":check_bom_comparison, "research_audit":check_research_audit}
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
