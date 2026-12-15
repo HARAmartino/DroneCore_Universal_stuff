@@ -121,3 +121,6 @@ PX4・ArduPilot・Betaflightおよび派生/独自FWの移植容易性、X500 v2
 
 ## R-001 / ChatGPT（GPT-6.2）初回調査報告（2026-12-15）
 [共通課題](docs/research/agent_studies/R-001/TASK.md)に従い、設計基準 e5b9ea4、課題コミット 289ac13 で[個別報告](docs/research/agent_studies/R-001/reports/ChatGPT__GPT-6.2__2026-12-15-r01.md)を作成（報告コミット 3e893ec6fd2ccdfc695abaac225613f5e6cad5af、partial）。A〜Dの比較、ST製品仕様、3FWの既存H743構成例、固定タグ/ファイルblob（一部）、価格参考・面積算術・未検証事項を記録。価格キャッシュの時点不統一、1000枚価格・重量・消費電力・全体原価・実時間成立性・Betaflight本体固定版の不足を明記。比較台帳はsingle_report。独立調査のため他エージェントへはTASKを渡し、本報告の結論は事前に共有しない。報告をmanifestに登録。回路・BOM・要求・ゲート・Private設定は変更なし。ローカルPython検証、ビルド、CubeMX、ERC/DRC、実機なし。前回運用導入CI #99 success、今回CIは最終コミットで確認。次は他モデル報告受領・根拠比較・不足項目の調査。
+
+## R-001 / GPT-6.2 追加調査（2026-12-15）
+[補足報告](docs/research/agent_studies/R-001/reports/ChatGPT__GPT-6.2__2026-12-15-r02.md)（a4e954b5f77ba84a7e4b220769d615f6ef25e5f3）を追加。r01の価格4品番を公開価格表のキャッシュで再照合、1000枚の仮定価格とパッケージ外形の感度分析を追加。H743の100/144/176ピン・UFBGA、H745ZI、H7A3II等の比較候補を確認。価格は4〜5か月前のキャッシュ、在庫・供給・正式見積・全BOM・実時間成立性は未確認。共通TASK・r01は保全、比較台帳はsingle_report、独立報告数1・同一モデル補足1。manifestへ登録。前回CI #105 success確認。今回のローカルPython検証・ビルド・実機は未実施。次は必要I/Fとパッケージ適合の棚卸し、固定版FWの比較、同条件BOM、他モデルの報告照合。回路・要求・安全ゲート・Private設定は変更なし。
