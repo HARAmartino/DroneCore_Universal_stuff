@@ -211,6 +211,83 @@ class ComparisonTests(unittest.TestCase):
             self.assertEqual(nonbat, aux + loss)
             self.assertEqual(pin, bat + nonbat)
 
+    def test_cp08_integrated_partial_bom(self):
+        p = ROOT / "design_data/cp08_integrated_partial_bom_v0.1.csv"
+        rows = read_rows(p, FIELDS)
+        self.assertEqual(len(rows), 244)
+        report = summarize(rows)
+        expected = {
+            "A-100": "6103.975", "B-100": "5940.670",
+            "C-100": "7224.465", "D-100": "7609.935",
+            "A-1000": "4940.25231", "B-1000": "4786.270",
+            "C-1000": "5981.01231", "D-1000": "6319.92431",
+        }
+        sensors = read_rows(ROOT / "design_data/common_sensor_cost_scenarios_v0.1.csv", FIELDS)
+        charging = read_rows(ROOT / "design_data/cp07_charging_partial_cost_v0.1.csv", FIELDS)
+        self.assertEqual(len(report["scenarios"]), 8)
+        for s in report["scenarios"]:
+            key = s["scenario_id"].removeprefix("integrated-")
+            a, batch = key.split("-")
+            rr = [r for r in rows if r["scenario_id"] == s["scenario_id"]]
+            self.assertEqual(s["basis"], "research")
+            self.assertEqual(s["cost_scope"], "board_manufacturing_before_distribution")
+            self.assertEqual(set(s["cost_by_block"]), {f"FB{i:02}" for i in range(1, 13)})
+            cost = s["cost_currency_per_board"]
+            self.assertEqual(list(map(Decimal, cost["known_subtotal"])),
+                             [Decimal(expected[key])] * 2)
+            self.assertEqual(len(cost["unknown_lines"]), 23 if batch == "100" else 24)
+            self.assertEqual(cost["known_rows"], (7 if batch == "100" else 6)
+                             + (1 if a in {"C", "D"} else 0))
+            self.assertIsNone(cost["total_for_listed_rows"])
+            self.assertFalse(cost["complete_for_listed_rows"])
+            self.assertEqual("WIFI" in cost["unknown_lines"], batch == "1000")
+            for cat in ("pcb", "assembly", "programming", "test", "nre", "fixture",
+                        "other_manufacturing"):
+                self.assertIsNone(s["cost_by_category"][cat]["total_for_listed_rows"])
+            self.assertIsNone(s["mass_g_per_board"]["known_subtotal"])
+            self.assertIsNone(s["power_w_per_board_at_declared_boundary"]["known_subtotal"])
+            # Preserve original unit prices, quantities, dates, and provenance.
+            for original, prefix, scenario in (
+                    (sensors, "SNS-", f"sensor-dual88-{batch}"),
+                    (charging, "CHG-", f"charge-ic-{batch}")):
+                base = [r for r in original if r["scenario_id"] == scenario]
+                actual = [r for r in rr if r["line_id"].startswith(prefix)]
+                self.assertEqual(len(actual), len(base))
+                for r in base:
+                    new = next(v for v in actual if v["line_id"] == prefix + r["line_id"])
+                    for field in FIELDS[8:]:
+                        if field not in {"line_id", "coverage_ids"}:
+                            self.assertEqual(new[field], r[field])
+
+    def test_cp08_sale_price_sensitivity(self):
+        inputs = read_rows(ROOT / "design_data/cp08_integrated_partial_bom_v0.1.csv", FIELDS)
+        costs = {s["configuration"]: Decimal(s["cost_currency_per_board"]["known_subtotal"][0])
+                 for s in summarize(inputs)["scenarios"] if s["batch_boards"] == "1000"}
+        p = ROOT / "design_data/cp08_sale_price_sensitivity_v0.1.csv"
+        with p.open(encoding="utf-8", newline="") as f:
+            rows = list(csv.DictReader(f))
+        self.assertEqual(len(rows), 108)
+        keys = set()
+        for r in rows:
+            a = r["architecture"]
+            self.assertEqual(r["batch_boards"], "1000")
+            self.assertEqual(r["basis"], "hypothetical_not_quote_or_exchange_rate")
+            usd, fx, share, gross, allowance, known, remaining = map(Decimal, (
+                r["target_sale_usd"], r["assumed_jpy_per_usd"],
+                r["assumed_manufacturing_share"], r["gross_sale_jpy_model"],
+                r["manufacturing_allowance_jpy_model"], r["known_component_subtotal_jpy"],
+                r["remaining_allowance_jpy_model"]))
+            keys.add((a, usd, fx, share))
+            self.assertEqual(gross, usd * fx)
+            self.assertEqual(allowance, gross * share)
+            self.assertEqual(known, costs[a])
+            self.assertEqual(remaining, allowance - known)
+            if usd == 30:
+                self.assertLess(remaining, 0)
+        self.assertEqual(keys, {(a, Decimal(u), Decimal(f), Decimal(pct))
+                                for a in "ABCD" for u in (30, 100, 150)
+                                for f in (130, 150, 170) for pct in ("0.60", "0.70", "0.80")})
+
     def test_csv_quoted_item(self):
         buf = io.StringIO()
         write_rows([row()], buf)
