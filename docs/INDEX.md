@@ -39,7 +39,7 @@
 
 - [複数エージェント調査運用](research/MULTI_AGENT_WORKFLOW.md) / [報告テンプレート](research/templates/AGENT_REPORT.md) / [比較テンプレート](research/templates/AGENT_COMPARISON.md) / [R-001 共通課題](research/agent_studies/R-001/TASK.md) / [R-001 比較台帳](research/agent_studies/R-001/COMPARISON.md) / [導入計画](exec-plans/active/MULTI_AGENT_RESEARCH_SETUP.md)。独立初回報告1件＋同一モデルの補足2件を受領（部分報告）。統合比較は未実施。独立調査役は共通課題のみを参照。
 
-- [ChatGPT担当の先行・並行作業計画](exec-plans/active/CHATGPT_PARALLEL_WORK.md) — CP-01〜13、他モデル待ちと独立して進められる作業・依存・成果物・完了条件。CP-01/04/05/06/07/08/09部分実施・CP-02/03完了。CP-10および残件へ。
+- [ChatGPT担当の先行・並行作業計画](exec-plans/active/CHATGPT_PARALLEL_WORK.md) — CP-01〜13、他モデル待ちと独立して進められる作業・依存・成果物・完了条件。CP-01/04/05/06/07/08/09部分実施・CP-02/03完了。CP-10検査追加、CP-11および残件へ。
 
 - [CP-01 根拠監査・訂正追補（GPT-6.2 r03）](research/agent_studies/R-001/reports/ChatGPT__GPT-6.2__2026-12-16-r03.md) / [CP-02 機能ブロック台帳](research/FUNCTION_BLOCK_INVENTORY.md) / [旧BOM対応CSV](../design_data/legacy_bom_function_map_v0.1.csv)。旧原価の棚卸しであり現行見積・採用仕様ではない。
 
@@ -56,3 +56,5 @@
 - [CP-08 ChatGPT（GPT-6.2）製品全体比較 r01](research/ChatGPT_GPT-6.2_CP-08_INTEGRATED_COMPARISON_2026-12-16.md) / [統合暫定BOM](../design_data/cp08_integrated_partial_bom_v0.1.csv) / [販売価格感度](../design_data/cp08_sale_price_sensitivity_v0.1.csv)。8構成・数量シナリオ、全体原価・重量・電力は未確定。価格と為替条件は仮定、採用判断なし。
 
 - [CP-09 ChatGPT（GPT-6.2）既存機体・初心者UX r01](research/ChatGPT_GPT-6.2_CP-09_AIRFRAME_UX_2026-12-16.md) / [機体別差分台帳](../design_data/cp09_airframe_compatibility_v0.1.csv)。元機体6件、非実機UX課題8件、採用・適合・実地評価は未確認。
+
+- [CP-10 調査受付・未決事項の検証ガイド](research/RESEARCH_AUDIT_GUIDE.md) / [受領台帳](../project/research_intake.json) / [未決事項台帳](../project/research_open_items.json)。構造検査のみ、技術合格ではない。
