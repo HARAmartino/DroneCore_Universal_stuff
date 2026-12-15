@@ -202,6 +202,16 @@
       "path": "design_data/common_sensor_cost_scenarios_v0.1.csv",
       "git_blob_sha1": "9bfd33385fa907c042081ba45bd94fd5ccc6c247",
       "status": "research_review_only"
+    },
+    {
+      "path": "docs/research/ChatGPT_GPT-6.2_CP-05_MCU_RESOURCES_2026-12-16.md",
+      "git_blob_sha1": "cae0a75667bd2902a27e7fb3321872d1d18369d1",
+      "status": "research_review_only"
+    },
+    {
+      "path": "design_data/cp05_legacy_signal_package_audit_v0.1.csv",
+      "git_blob_sha1": "dbde0eb4f91b95373d9ec3adacda43b51687ca3a",
+      "status": "research_review_only"
     }
   ]
 }
