@@ -7,6 +7,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from decimal import Decimal
 
 from bom_compare import FIELDS, legacy_rows, read_rows, summarize, write_rows
 
@@ -63,8 +64,10 @@ class ComparisonTests(unittest.TestCase):
     def test_batch_allocation_and_quantity(self):
         a = one([row(), fee()])
         b = one([row(batch_boards="1000"), fee(batch_boards="1000")])
-        self.assertEqual(a["cost_currency_per_board"]["total_for_listed_rows"], ["30.50", "45.00"])
-        self.assertEqual(b["cost_currency_per_board"]["total_for_listed_rows"], ["21.50", "27.00"])
+        self.assertEqual(list(map(Decimal, a["cost_currency_per_board"]["total_for_listed_rows"])),
+                         [Decimal("30.50"), Decimal("45.00")])
+        self.assertEqual(list(map(Decimal, b["cost_currency_per_board"]["total_for_listed_rows"])),
+                         [Decimal("21.50"), Decimal("27.00")])
         self.assertEqual(a["mass_g_per_board"]["total_for_listed_rows"], ["1.0"])
         self.assertEqual(a["power_w_per_board_at_declared_boundary"]["total_for_listed_rows"], ["0.4"])
 
@@ -145,6 +148,16 @@ class ComparisonTests(unittest.TestCase):
             p.write_text("scenario_id,scenario_id\na,b\n", encoding="utf-8")
             with self.assertRaises(ValueError):
                 read_rows(p, FIELDS)
+
+    def test_checked_in_synthetic_template(self):
+        p = ROOT / "docs/research/templates/BOM_COMPARISON_INPUT.csv"
+        scenarios = summarize(read_rows(p, FIELDS))["scenarios"]
+        self.assertEqual([s["basis"] for s in scenarios], ["synthetic", "synthetic"])
+        self.assertEqual([s["batch_boards"] for s in scenarios], ["100", "1000"])
+        self.assertEqual([list(map(Decimal, s["cost_currency_per_board"]["total_for_listed_rows"]))
+                          for s in scenarios],
+                         [[Decimal("30.50"), Decimal("45.00")],
+                          [Decimal("21.50"), Decimal("27.00")]])
 
     def test_csv_quoted_item(self):
         buf = io.StringIO()
