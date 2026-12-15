@@ -218,8 +218,13 @@ def check_requirements():
     require(all(set(i["gates"]) <= GATES for i in issues), "unknown issue gate")
     print(f"requirements: {len(expected)} IDs; G1-G8 all not passed; release HOLD")
 
+def check_bom_comparison():
+    subprocess.run([sys.executable, str(ROOT / "scripts/test_bom_compare.py")], check=True)
+    print("BOM comparison: regression/synthetic arithmetic checks only")
+
 CHECKS = {"repository":check_repository, "pinout":check_pinout,
-          "bom":check_bom, "kicad":check_kicad, "requirements":check_requirements}
+          "bom":check_bom, "kicad":check_kicad, "requirements":check_requirements,
+          "bom_comparison":check_bom_comparison}
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
