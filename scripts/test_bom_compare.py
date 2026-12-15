@@ -159,6 +159,25 @@ class ComparisonTests(unittest.TestCase):
                          [[Decimal("30.50"), Decimal("45.00")],
                           [Decimal("21.50"), Decimal("27.00")]])
 
+    def test_cp04_sensor_research_scenarios(self):
+        p = ROOT / "design_data/common_sensor_cost_scenarios_v0.1.csv"
+        expected = {"dual88-100": "1673.140", "mixed-100": "1405.540",
+                    "dual70-100": "1137.940", "dual88-1000": "1495.345",
+                    "mixed-1000": "1253.125", "dual70-1000": "1010.905"}
+        scenarios = summarize(read_rows(p, FIELDS))["scenarios"]
+        self.assertEqual(len(scenarios), 6)
+        for s in scenarios:
+            k = s["scenario_id"].removeprefix("sensor-")
+            self.assertEqual(s["basis"], "research")
+            self.assertEqual(s["cost_scope"], "sensor_block_only")
+            cost = s["cost_currency_per_board"]
+            self.assertEqual(list(map(Decimal, cost["known_subtotal"])),
+                             [Decimal(expected[k])] * 2)
+            self.assertEqual(cost["unknown_lines"], ["OTHER"])
+            self.assertIsNone(cost["total_for_listed_rows"])
+            self.assertIsNone(s["mass_g_per_board"]["known_subtotal"])
+            self.assertIsNone(s["power_w_per_board_at_declared_boundary"]["known_subtotal"])
+
     def test_csv_quoted_item(self):
         buf = io.StringIO()
         write_rows([row()], buf)
