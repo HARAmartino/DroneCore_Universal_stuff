@@ -22,3 +22,5 @@
 
 ## 複数エージェントでの調査
 2026-12-15: [R-001](../../research/agent_studies/R-001/TASK.md) を共通比較課題とする。独立モデル別報告から [比較台帳](../../research/agent_studies/R-001/COMPARISON.md) を作成・照合し、この計画の調査項目へ反映する。既存のチェック項目や安全状態は変更しない。報告提出前。
+
+2026-12-16: [CP-06初回調査](../../research/ChatGPT_GPT-6.2_CP-06_FIRMWARE_REUSE_2026-12-16.md)と[固定ref台帳](../../../design_data/cp06_upstream_source_inventory_v0.1.csv)を追加。3FWの既存出力/センサー/メモリ領域とESC技術・ルートライセンスを比較。実ビルド、完全依存固定、対象回路、全機能互換、定格安全は未検証。既存チェックボックス・G1〜G8は変更しない。
