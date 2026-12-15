@@ -148,3 +148,7 @@ PX4・ArduPilot・Betaflightおよび派生/独自FWの移植容易性、X500 v2
 
 ## CP-06 FC・ESCファームウェア再利用調査 r01（2026-12-16）
 [ChatGPT（GPT-6.2）報告](docs/research/ChatGPT_GPT-6.2_CP-06_FIRMWARE_REUSE_2026-12-16.md)・[上流参照台帳](design_data/cp06_upstream_source_inventory_v0.1.csv)を作成。29取得ファイルのrepo/ref/path/blobを記録。PX4 v1.16.0のTIM8 HRT/1920K Flash領域、ArduPilot Copter-4.6.3の128KB予約、Betaflight 4.5.2の本体/リンカー・config機構（18e0321とのビルド未確認）、3FWのICM42688P・DShot・ログ媒体例を照合。AM32 v2.22 G071とBluejay v0.21.0 EFM8を固定refで比較、Bluejayライセンスファイル未取得、NuttX/ChibiOS gitlinkはツールエラー。各ルートライセンス・配布条件の未確認範囲を記録。Flash領域≠実使用量、RAM/CPU負荷・ビルド・全機能/安全適合はunknown。CP-06部分実施、次はCP-07先行資料調査とCP-04/05/06残件。固定2成果をmanifest登録、前回CI #151 success、今回CIは最終コミットで確認。ローカルrepo検証・実機なし。R-001 TASK/比較台帳、旧資料・回路・要求・安全ゲート・Private設定は変更なし。製造・通電・飛行HOLD。
+
+
+## CP-07 電源・充電・保護 r01（2026-12-16）
+[ChatGPT（GPT-6.2）報告](docs/research/ChatGPT_GPT-6.2_CP-07_POWER_CHARGING_2026-12-16.md)・[3 IC部分原価](design_data/cp07_charging_partial_cost_v0.1.csv)・[電力感度CSV](design_data/cp07_charge_power_sensitivity_v0.1.csv)を作成。TI PMP41100/PMP41062の試験報告抽出本文で寸法・仕様・測定例を確認（PDF画像取得失敗、回路/BOM詳細未解析）。60W受電と電池側電力の区別、補助負荷2/5/10Wと効率85/90/95%の9仮定、中央例49.5W/充電経路損失5.5Wを算術確認。価格は4〜8か月前の非同時点キャッシュで100/1000枚の3 IC部分和1418.280/1266.140円、4費用項目・全重量/電力unknown。旧FB05/06 2684〜5804円と8〜18g旧推定は現行見積でない。電池適合/独立停止/配電・熱/ユーザー表示のレビュー項目を記録。追加Python回帰テスト2件、manifest同期。CP-07部分実施。次はCP-08の部分比較・CP-09/10、CP-04/05/06/07残件。前回CI #159 success、今回CIは最終コミット確認。ローカルrepo検証・実機・部品採用・回路・要求・R-001基準/比較台帳・安全状態の変更なし。製造・通電・飛行HOLD。
