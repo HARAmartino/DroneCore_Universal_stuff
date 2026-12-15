@@ -175,7 +175,7 @@
     },
     {
       "path": "scripts/test_bom_compare.py",
-      "git_blob_sha1": "9411aa095a641ee11b6f2ca7239086b0ad51aea8",
+      "git_blob_sha1": "e7b170a0276270b5f84c324546521cd6dc4b780d",
       "status": "research_review_only"
     },
     {
@@ -301,6 +301,31 @@
     {
       "path": "scripts/test_elf_evidence.py",
       "git_blob_sha1": "5074ee85b74fec395a5ebacd48aa2f428cf01a49",
+      "status": "research_review_only"
+    },
+    {
+      "path": "docs/research/ChatGPT_GPT-6.2_CP-04_08_COST_ROUND2_2026-12-16.md",
+      "git_blob_sha1": "5a5bd6e69418002f46e8d1fcfa284554176ed894",
+      "status": "research_review_only"
+    },
+    {
+      "path": "design_data/cp04_round2_price_evidence_v0.1.csv",
+      "git_blob_sha1": "95a807cd235bb420e3a36a14bcda9a63050ecbc0",
+      "status": "research_review_only"
+    },
+    {
+      "path": "design_data/cp08_integrated_partial_bom_v0.2.csv",
+      "git_blob_sha1": "63d982523da33aa8826fabaa4cd420f5f4363ce7",
+      "status": "research_review_only"
+    },
+    {
+      "path": "design_data/cp08_sale_price_sensitivity_v0.2.csv",
+      "git_blob_sha1": "b45a5a146a656f18c08e38192f92a338acd9a6b4",
+      "status": "research_review_only"
+    },
+    {
+      "path": "design_data/cp08_assembly_fee_sensitivity_v0.1.csv",
+      "git_blob_sha1": "51a23f389ea31a77af6a66f841c3e9099b826b48",
       "status": "research_review_only"
     }
   ]
