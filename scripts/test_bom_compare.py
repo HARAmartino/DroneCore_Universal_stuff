@@ -288,6 +288,77 @@ class ComparisonTests(unittest.TestCase):
                                 for a in "ABCD" for u in (30, 100, 150)
                                 for f in (130, 150, 170) for pct in ("0.60", "0.70", "0.80")})
 
+    def test_cp08_round2_partial_bom(self):
+        base = read_rows(ROOT / "design_data/cp08_integrated_partial_bom_v0.1.csv", FIELDS)
+        rows = read_rows(ROOT / "design_data/cp08_integrated_partial_bom_v0.2.csv", FIELDS)
+        self.assertEqual(len(rows), 260)
+        expected = {"A-100": "6878.385", "B-100": "6715.080",
+                    "C-100": "7998.875", "D-100": "8384.345",
+                    "A-1000": "5678.21931", "B-1000": "5524.237",
+                    "C-1000": "6718.97931", "D-1000": "7057.89131"}
+        old = {(r["scenario_id"], r["line_id"]): r for r in base}
+        added = {"LV-33", "LV-5"}
+        revised = {"WIFI", "LV-PWR"}
+        price_path = ROOT / "design_data/cp04_round2_price_evidence_v0.1.csv"
+        with price_path.open(encoding="utf-8", newline="") as f:
+            prices = {r["part"]: r for r in csv.DictReader(f)}
+        self.assertEqual(len(prices), 7)
+        for r in rows:
+            sid = r["scenario_id"].replace("integrated-r02-", "integrated-")
+            lid = r["line_id"]
+            if lid not in added | revised:
+                self.assertEqual({k: r[k] for k in FIELDS if k != "scenario_id"},
+                                 {k: old[sid, lid][k] for k in FIELDS if k != "scenario_id"})
+            if lid in {"WIFI", *added}:
+                evidence = prices[r["item"]]
+                batch = r["batch_boards"]
+                self.assertEqual(r["price_low"], evidence["price_" + batch + "_jpy"])
+                self.assertEqual(r["price_high"], r["price_low"])
+                self.assertEqual(r["price_tier_qty"], evidence["tier_for_" + batch])
+        report = summarize(rows)
+        self.assertEqual(len(report["scenarios"]), 8)
+        for s in report["scenarios"]:
+            key = s["scenario_id"].removeprefix("integrated-r02-")
+            cost = s["cost_currency_per_board"]
+            self.assertEqual(set(s["cost_by_block"]), {f"FB{i:02}" for i in range(1, 13)})
+            self.assertEqual(list(map(Decimal, cost["known_subtotal"])),
+                             [Decimal(expected[key])] * 2)
+            self.assertIsNone(cost["total_for_listed_rows"])
+            self.assertIn("LV-PWR", cost["unknown_lines"])
+            self.assertIn("ESC-POWER", cost["unknown_lines"])
+            self.assertIn("PCB", cost["unknown_lines"])
+            self.assertEqual("LV-5" in cost["unknown_lines"], s["batch_boards"] == "1000")
+            self.assertNotIn("WIFI", cost["unknown_lines"])
+            self.assertIsNone(s["mass_g_per_board"]["known_subtotal"])
+            self.assertIsNone(s["power_w_per_board_at_declared_boundary"]["known_subtotal"])
+
+    def test_cp08_assembly_fee_sensitivity(self):
+        path = ROOT / "design_data/cp08_assembly_fee_sensitivity_v0.1.csv"
+        with path.open(encoding="utf-8", newline="") as f:
+            rows = list(csv.DictReader(f))
+        self.assertEqual(len(rows), 12)
+        keys = set()
+        for r in rows:
+            n, joints, types, sides = (int(r[k]) for k in
+                ("batch_boards", "assumed_automated_joints_per_board",
+                 "assumed_feeder_types", "assumed_assembly_sides"))
+            keys.add((n, joints, types, sides))
+            batch = n * joints
+            self.assertEqual(int(r["batch_joints"]), batch)
+            rate = Decimal("0.0016" if batch < 50000 else "0.0013" if batch < 100000 else "0.0011")
+            fixed = Decimal("32.86") * sides
+            feeders = Decimal("1.50") * types
+            self.assertEqual(Decimal(r["rate_usd_per_joint"]), rate)
+            self.assertEqual(Decimal(r["setup_stencil_usd_batch"]), fixed)
+            self.assertEqual(Decimal(r["feeders_usd_batch"]), feeders)
+            self.assertEqual(Decimal(r["placement_usd_per_board"]), rate * joints)
+            self.assertEqual(Decimal(r["selected_fees_usd_per_board"]),
+                             rate * joints + (fixed + feeders) / n)
+            self.assertEqual(r["basis"], "hypothetical_selected_standard_pcba_fees_not_quote")
+        self.assertEqual(keys, {(n, j, t, side) for n in (100, 1000)
+                                for j, t in ((300, 40), (600, 80), (900, 120))
+                                for side in (1, 2)})
+
     def test_csv_quoted_item(self):
         buf = io.StringIO()
         write_rows([row()], buf)
