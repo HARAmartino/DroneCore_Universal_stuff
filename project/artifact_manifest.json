@@ -252,6 +252,16 @@
       "path": "design_data/cp08_sale_price_sensitivity_v0.1.csv",
       "git_blob_sha1": "6fddab282f1714f353a1676d2d3dbb648612e045",
       "status": "research_review_only"
+    },
+    {
+      "path": "docs/research/ChatGPT_GPT-6.2_CP-09_AIRFRAME_UX_2026-12-16.md",
+      "git_blob_sha1": "a562a0eaae023c9fd5febf9ba578d26f38b879f8",
+      "status": "research_review_only"
+    },
+    {
+      "path": "design_data/cp09_airframe_compatibility_v0.1.csv",
+      "git_blob_sha1": "8b0eb0491e826a9361c7db9c7b2e05c0e1a9884e",
+      "status": "research_review_only"
     }
   ]
 }
