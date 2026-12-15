@@ -91,7 +91,7 @@ def legacy_rows(path):
             cost_allocation="per_unit",
             price_kind="legacy_display" if r["price_source_legacy"] == "販売表示" else "legacy_budget",
             price_tier_qty="unknown", price_date="unknown",
-            price_source=f"design_data/legacy_bom_function_map_v0.1.csv#source_row={r['source_row']}",
+            price_source=f"{Path(path).as_posix()}#source_row={r['source_row']}",
             price_low=r["unit_low_jpy_legacy"], price_high=r["unit_high_jpy_legacy"],
             mass_g="na" if service else "unknown",
             mass_source="service_not_board_mass" if service else "unknown",
@@ -136,7 +136,7 @@ def summarize_scenario(rows):
         require(key not in seen, f"{sid}: duplicate line {key}")
         seen.add(key)
         atoms = r["coverage_ids"].split(";")
-        require(all(a.strip() and a not in MISSING for a in atoms) and
+        require(all(re.fullmatch(r"[A-Za-z0-9_.:/-]+", a) and a not in MISSING for a in atoms) and
                 len(atoms) == len(set(atoms)) and not covered.intersection(atoms),
                 f"{sid}: duplicate/overlapping coverage {key}")
         covered.update(atoms)
