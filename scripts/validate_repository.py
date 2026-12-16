@@ -104,7 +104,7 @@ def check_pinout():
     require(names == expected, "ADC signal set mismatch")
     unique((r["physical_pin"] for r in adc), "ADC physical pin")
     for r in adc:
-        p = pins[int(r["physical_pin"])]
+        p = pins[int(r["Physical_Pin"])]
         require((p["MCU_Pin"], p["Net_or_role"]) == (r["pad"], r["analog_net"]),
                 f"ADC pin/net mismatch: {r['analog_net']}")
     bemf = read_csv(V3 / "BEMF_12ch_measurement_contract_v0.3.csv", ["motor", "phase", "adc_net"])
@@ -229,9 +229,13 @@ def check_research_audit():
 def check_elf_evidence():
     subprocess.run([sys.executable, str(ROOT / "scripts/test_elf_evidence.py")], check=True)
 
+def check_manufacturing_cost():
+    subprocess.run([sys.executable, str(ROOT / "scripts/test_manufacturing_cost_evidence.py")], check=True)
+
 CHECKS = {"repository":check_repository, "pinout":check_pinout,
           "bom":check_bom, "kicad":check_kicad, "requirements":check_requirements,
-          "bom_comparison":check_bom_comparison, "research_audit":check_research_audit, "elf_evidence":check_elf_evidence}
+          "bom_comparison":check_bom_comparison, "research_audit":check_research_audit,
+          "elf_evidence":check_elf_evidence, "manufacturing_cost":check_manufacturing_cost}
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

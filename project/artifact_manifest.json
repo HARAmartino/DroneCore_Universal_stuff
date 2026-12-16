@@ -337,6 +337,31 @@
       "path": "design_data/cp08_power_cost_boundary_v0.1.csv",
       "git_blob_sha1": "8d6228641d69428f3ade5dfa52b681eeecacbd0f",
       "status": "research_review_only"
+    },
+    {
+      "path": "docs/research/Kimi_K3.1_CP-04_07_08_MANUFACTURING_COST_2026-12-16.md",
+      "git_blob_sha1": "a28cef672fa8093afff50ae117dc98b3896409da",
+      "status": "research_review_only"
+    },
+    {
+      "path": "design_data/cp08_bare_pcb_cost_sensitivity_v0.1.csv",
+      "git_blob_sha1": "c0d8b3477c1c8f911639f70b96d1714543898c82",
+      "status": "research_review_only"
+    },
+    {
+      "path": "design_data/cp08_assembly_fee_sensitivity_v0.2.csv",
+      "git_blob_sha1": "78835aa23454c9f5056e5b7eaa9805c41145ea88",
+      "status": "research_review_only"
+    },
+    {
+      "path": "design_data/cp08_program_test_fee_sensitivity_v0.1.csv",
+      "git_blob_sha1": "1cce2a0a15be58289ced993f8093fc6a65c33cf2",
+      "status": "research_review_only"
+    },
+    {
+      "path": "scripts/test_manufacturing_cost_evidence.py",
+      "git_blob_sha1": "42b598d3943337d830097ebfa6a12cfd70c04034",
+      "status": "research_review_only"
     }
   ]
 }
