@@ -104,7 +104,7 @@ def check_pinout():
     require(names == expected, "ADC signal set mismatch")
     unique((r["physical_pin"] for r in adc), "ADC physical pin")
     for r in adc:
-        p = pins[int(r["Physical_Pin"])]
+        p = pins[int(r["physical_pin"])]
         require((p["MCU_Pin"], p["Net_or_role"]) == (r["pad"], r["analog_net"]),
                 f"ADC pin/net mismatch: {r['analog_net']}")
     bemf = read_csv(V3 / "BEMF_12ch_measurement_contract_v0.3.csv", ["motor", "phase", "adc_net"])
