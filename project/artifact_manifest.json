@@ -345,17 +345,17 @@
     },
     {
       "path": "design_data/cp08_bare_pcb_cost_sensitivity_v0.1.csv",
-      "git_blob_sha1": "c0d8b3477c1c8f911639f70b96d1714543898c82",
+      "git_blob_sha1": "d590fc4dd07ba767399083f340a36216251c98b6",
       "status": "research_review_only"
     },
     {
       "path": "design_data/cp08_assembly_fee_sensitivity_v0.2.csv",
-      "git_blob_sha1": "78835aa23454c9f5056e5b7eaa9805c41145ea88",
+      "git_blob_sha1": "d5235251e334cfafdb3c2e459074733e7b9d3f3f",
       "status": "research_review_only"
     },
     {
       "path": "design_data/cp08_program_test_fee_sensitivity_v0.1.csv",
-      "git_blob_sha1": "1cce2a0a15be58289ced993f8093fc6a65c33cf2",
+      "git_blob_sha1": "567eb2a298395d35065997943694d31367e29754",
       "status": "research_review_only"
     },
     {
