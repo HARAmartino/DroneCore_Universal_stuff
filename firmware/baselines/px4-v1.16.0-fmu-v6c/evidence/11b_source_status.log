@@ -1,0 +1,12 @@
+PX4
+6ea3539157ca358c70a515878b77077af7d4611d
+PX4 status --short
+PX4 diff --stat
+NuttX
+886acbbdb4f061e5c0ce1a76afbcfa7cb7df9849
+NuttX status --short
+NuttX diff --stat
+DroneCore_Universal_stuff
+2877518d69fe70349951f32d04b399479ee4ddfb
+Design status --short
+Design diff --stat

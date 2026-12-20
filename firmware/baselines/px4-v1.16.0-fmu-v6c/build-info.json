@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-12-20",
+  "review_only": true,
+  "scope": "Unmodified upstream PX4 baseline build for the existing FMUv6C board; not a DCU port or hardware approval",
+  "source": {
+    "repository": "https://github.com/PX4/PX4-Autopilot.git",
+    "version": "v1.16.0",
+    "commit": "6ea3539157ca358c70a515878b77077af7d4611d",
+    "target": "px4_fmu-v6c_default",
+    "source_modified": false,
+    "nuttx": {
+      "repository": "https://github.com/PX4/NuttX.git",
+      "path": "platforms/nuttx/NuttX/nuttx",
+      "commit": "886acbbdb4f061e5c0ce1a76afbcfa7cb7df9849",
+      "source_modified": false
+    },
+    "submodule_inventory": "evidence/submodule_status.txt"
+  },
+  "build_environment": {
+    "host_runtime": "Colima profile dcu-px4, QEMU, linux/amd64",
+    "container_os": "Ubuntu 24.04.5 LTS",
+    "dockerfile": "Dockerfile",
+    "docker_build_context": "PX4-Autopilot/Tools/setup",
+    "image": "dcu-px4:v1.16.0-ubuntu24.04-amd64",
+    "image_id": "sha256:c4cceb8fd5f221b8c8d5b4efb6954a7a97ca727e202370fc12bb664d7f6036d0",
+    "ubuntu_base_digest_observed": "sha256:b70dd3c4c01054b2d52f59986b17a9b070612a0a8eee1bc8a8dde885bd120e18",
+    "arm_gcc": "13.2.1 20231009 (15:13.2.rel1-2)",
+    "arm_gxx": "13.2.1 20231009 (15:13.2.rel1-2)",
+    "binutils": "2.42 (2.42-1ubuntu1+23)",
+    "python": "3.12.3",
+    "cmake": "3.28.3",
+    "ninja": "1.11.1"
+  },
+  "build": {
+    "command": "make px4_fmu-v6c_default",
+    "exit_code": 0,
+    "status": "passed",
+    "success_log": "evidence/06b_fmu_v6c_build.log",
+    "completed_step": "[1237/1237] Creating /src/build/px4_fmu-v6c_default/px4_fmu-v6c_default.px4",
+    "package_build_time": 1797436354
+  },
+  "artifacts": {
+    "artifacts/px4_fmu-v6c_default.elf": {
+      "bytes": 44611160,
+      "sha256": "fe6870bc74dab557184f957cd17795f8800f0ebb91e2a91558d2fe4c197b6641"
+    },
+    "artifacts/px4_fmu-v6c_default.map": {
+      "bytes": 7944276,
+      "sha256": "d7f9dcba4b61211a98bd046db3373630d985c8aeb61d2c645bfc2db5529474f1"
+    },
+    "artifacts/px4_fmu-v6c_default.px4": {
+      "bytes": 1801252,
+      "sha256": "56df031b72b316db99725c4bb99582507836e3034191f71644822c222da8411b"
+    },
+    "artifacts/px4_fmu-v6c_default.bin": {
+      "bytes": 1916364,
+      "sha256": "b3dfd959f65a4f542e5471de0210f5b5bf8ac7d2bd209d417c69d4aaa68a8b06"
+    },
+    "artifacts/px4_io-v2_default.bin": {
+      "bytes": 40160,
+      "sha256": "dd92e04c2b5f1f591f7943df4aaf318dabe6fef027156c92adae6096a0beccb5"
+    }
+  },
+  "package": {
+    "metadata": "evidence/10b_px4_package_metadata.json",
+    "board_id": 56,
+    "magic": "PX4FWv1",
+    "git_identity": "v1.16.0",
+    "image_size": 1916364,
+    "image_maxsize": 1966080
+  },
+  "stored_artifact_verifier": {
+    "command": "python3 firmware/baselines/px4-v1.16.0-fmu-v6c/verify_artifacts.py",
+    "checks": [
+      "SHA256SUMS and build-info artifact sizes and hashes",
+      "ELF evidence size and SHA-256",
+      "PX4 package identity and source commit",
+      "PX4 package image_size and BIN byte length",
+      "base64-decoded and zlib-decompressed PX4 package image and BIN byte identity"
+    ]
+  },
+  "limitations": {
+    "byte_for_byte_rebuild_guaranteed": false,
+    "reason": "Dockerfile uses mutable ubuntu:24.04 and distribution packages are not fully version-pinned; local image ID and observed base digest are evidence, not a portable image supply chain",
+    "dcu_port_completed": false,
+    "firmware_flashed": false,
+    "powered_on": false,
+    "flight_tested": false,
+    "sitl_run": false,
+    "g1_passed": false,
+    "g3_passed": false,
+    "load_segment_sum_is_memory_use": false
+  }
+}

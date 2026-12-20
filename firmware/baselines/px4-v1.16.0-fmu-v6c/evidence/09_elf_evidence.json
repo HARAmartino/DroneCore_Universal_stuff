@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "sha256": "fe6870bc74dab557184f957cd17795f8800f0ebb91e2a91558d2fe4c197b6641",
+  "elf_file_bytes": 44611160,
+  "header": {
+    "class": "ELF32",
+    "type": "EXEC (Executable file)",
+    "machine": "ARM"
+  },
+  "readelf_version": "GNU readelf (GNU Binutils for Ubuntu) 2.42",
+  "load_segments": [
+    {
+      "file_offset": 4096,
+      "virtual_address": 134348800,
+      "physical_address": 134348800,
+      "file_bytes": 1912284,
+      "memory_bytes": 1912284,
+      "flags": "RWE",
+      "alignment": 4096
+    },
+    {
+      "file_offset": 1916928,
+      "virtual_address": 603979776,
+      "physical_address": 136261084,
+      "file_bytes": 4080,
+      "memory_bytes": 4080,
+      "flags": "RW",
+      "alignment": 4096
+    },
+    {
+      "file_offset": 0,
+      "virtual_address": 603983872,
+      "physical_address": 136265164,
+      "file_bytes": 0,
+      "memory_bytes": 57868,
+      "flags": "RW",
+      "alignment": 4096
+    }
+  ],
+  "flash_used_bytes": null,
+  "ram_used_bytes": null,
+  "runtime_headroom_bytes": null,
+  "review_only": true,
+  "warning": "Segments are raw evidence, not sums of flash/RAM use. Map linker regions, LMA/VMA, overlaps, reserved space and runtime stacks separately."
+}

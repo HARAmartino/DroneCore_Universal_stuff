@@ -362,6 +362,206 @@
       "path": "scripts/test_manufacturing_cost_evidence.py",
       "git_blob_sha1": "42b598d3943337d830097ebfa6a12cfd70c04034",
       "status": "research_review_only"
+    },
+    {
+      "path": "firmware/baselines/px4-v1.16.0-fmu-v6c/Dockerfile",
+      "git_blob_sha1": "c201ccba32e6535ddef1a005f6bebfcc497f426a",
+      "status": "build_baseline_review_only"
+    },
+    {
+      "path": "firmware/baselines/px4-v1.16.0-fmu-v6c/README.md",
+      "git_blob_sha1": "b4547dfcf195fbae6ab5dc21181cd72f79fd5014",
+      "status": "build_baseline_review_only"
+    },
+    {
+      "path": "firmware/baselines/px4-v1.16.0-fmu-v6c/SHA256SUMS",
+      "git_blob_sha1": "6753a91a8427f5f29bda6e220a91788abd637145",
+      "status": "build_baseline_review_only"
+    },
+    {
+      "path": "firmware/baselines/px4-v1.16.0-fmu-v6c/artifacts/px4_fmu-v6c_default.bin",
+      "git_blob_sha1": "8558a8d4debedc56f1ce9c4d43c2e25a54fd44e5",
+      "status": "build_output_review_only"
+    },
+    {
+      "path": "firmware/baselines/px4-v1.16.0-fmu-v6c/artifacts/px4_fmu-v6c_default.elf",
+      "git_blob_sha1": "c1537db0c66a657afe6e204d4555e3664b529958",
+      "status": "build_output_review_only"
+    },
+    {
+      "path": "firmware/baselines/px4-v1.16.0-fmu-v6c/artifacts/px4_fmu-v6c_default.map",
+      "git_blob_sha1": "0c3440580ea3252941d1fe54ba291b2641a314b1",
+      "status": "build_output_review_only"
+    },
+    {
+      "path": "firmware/baselines/px4-v1.16.0-fmu-v6c/artifacts/px4_fmu-v6c_default.px4",
+      "git_blob_sha1": "de32c1bd39fa9785d2c943a9aee54037cd288f0c",
+      "status": "build_output_review_only"
+    },
+    {
+      "path": "firmware/baselines/px4-v1.16.0-fmu-v6c/artifacts/px4_io-v2_default.bin",
+      "git_blob_sha1": "145089ae0d7c21936cb60cc5c39501280771cf92",
+      "status": "build_output_review_only"
+    },
+    {
+      "path": "firmware/baselines/px4-v1.16.0-fmu-v6c/build-info.json",
+      "git_blob_sha1": "d9c2f4274a8921238bc5e408ad78e5246b82b3e0",
+      "status": "build_baseline_review_only"
+    },
+    {
+      "path": "firmware/baselines/px4-v1.16.0-fmu-v6c/evidence/01_clone.log",
+      "git_blob_sha1": "51e698235ad843c960226af75f108b6c3b602d2a",
+      "status": "build_evidence_review_only"
+    },
+    {
+      "path": "firmware/baselines/px4-v1.16.0-fmu-v6c/evidence/02_toolchain_setup.log",
+      "git_blob_sha1": "4a2e2efa40e88f21bc7ec05feba38980e2aeb251",
+      "status": "build_evidence_review_only"
+    },
+    {
+      "path": "firmware/baselines/px4-v1.16.0-fmu-v6c/evidence/02_toolchain_setup_retry.log",
+      "git_blob_sha1": "d22609ddac3e06a91567d268022dca6062dcb7b0",
+      "status": "build_evidence_review_only"
+    },
+    {
+      "path": "firmware/baselines/px4-v1.16.0-fmu-v6c/evidence/03_toolchain_setup_amd64.log",
+      "git_blob_sha1": "91b07728494092f85e58463817ead59e5ccafb22",
+      "status": "build_evidence_review_only"
+    },
+    {
+      "path": "firmware/baselines/px4-v1.16.0-fmu-v6c/evidence/04_toolchain_setup_amd64_after_cleanup.log",
+      "git_blob_sha1": "c32a30f5579f9da4b800e11695e5239c7fd17099",
+      "status": "build_evidence_review_only"
+    },
+    {
+      "path": "firmware/baselines/px4-v1.16.0-fmu-v6c/evidence/05_toolchain_setup_amd64.log",
+      "git_blob_sha1": "fd543fb30d232917ef3973416b35f719f131d00f",
+      "status": "build_evidence_review_only"
+    },
+    {
+      "path": "firmware/baselines/px4-v1.16.0-fmu-v6c/evidence/05_toolchain_versions.log",
+      "git_blob_sha1": "12d204ad572ff9b476f61ba5a641a9fb41cec6ff",
+      "status": "build_evidence_review_only"
+    },
+    {
+      "path": "firmware/baselines/px4-v1.16.0-fmu-v6c/evidence/06_fmu_v6c_build.log",
+      "git_blob_sha1": "85c49b63a5c260e8b2d3728bed2e6d0d633415f0",
+      "status": "build_evidence_review_only"
+    },
+    {
+      "path": "firmware/baselines/px4-v1.16.0-fmu-v6c/evidence/06a_nuttx_fetch_tags.log",
+      "git_blob_sha1": "3cc7eed47fdd3d1ceaabe719d4b24d754cbbddf8",
+      "status": "build_evidence_review_only"
+    },
+    {
+      "path": "firmware/baselines/px4-v1.16.0-fmu-v6c/evidence/06b_fmu_v6c_build.log",
+      "git_blob_sha1": "afc2de869e6f650606ff87df6d1dc1fc9b42859c",
+      "status": "build_evidence_review_only"
+    },
+    {
+      "path": "firmware/baselines/px4-v1.16.0-fmu-v6c/evidence/07_artifact_sizes_sha256.txt",
+      "git_blob_sha1": "e79a8f3105addf2e3fd270f396625381569bf33a",
+      "status": "build_evidence_review_only"
+    },
+    {
+      "path": "firmware/baselines/px4-v1.16.0-fmu-v6c/evidence/08_elf_size_readelf.log",
+      "git_blob_sha1": "907b54374ea2e94b11ce2e1eec912a3455fecd8b",
+      "status": "build_evidence_review_only"
+    },
+    {
+      "path": "firmware/baselines/px4-v1.16.0-fmu-v6c/evidence/09_elf_evidence.json",
+      "git_blob_sha1": "454b4084fbb851a10b93ee344d15738bf57b6e76",
+      "status": "build_evidence_review_only"
+    },
+    {
+      "path": "firmware/baselines/px4-v1.16.0-fmu-v6c/evidence/10_px4_package_metadata.json",
+      "git_blob_sha1": "7f1e1bbf9d33e938fd110e7ed9a01e900e2a52b5",
+      "status": "build_evidence_review_only"
+    },
+    {
+      "path": "firmware/baselines/px4-v1.16.0-fmu-v6c/evidence/10b_px4_package_metadata.json",
+      "git_blob_sha1": "c68f4d4ff54ab8dbc17467a5d187e87643b9b87a",
+      "status": "build_evidence_review_only"
+    },
+    {
+      "path": "firmware/baselines/px4-v1.16.0-fmu-v6c/evidence/11_source_status.log",
+      "git_blob_sha1": "981add68e0331862f8bf3027408b7c35ccb73203",
+      "status": "build_evidence_review_only"
+    },
+    {
+      "path": "firmware/baselines/px4-v1.16.0-fmu-v6c/evidence/11b_source_status.log",
+      "git_blob_sha1": "030e009ffc5fe20f68aaba9e72ef0f8168d08764",
+      "status": "build_evidence_review_only"
+    },
+    {
+      "path": "firmware/baselines/px4-v1.16.0-fmu-v6c/evidence/12_final_verification.log",
+      "git_blob_sha1": "cdd944f7834ee00bc507df2c3afba1619dbdf7a8",
+      "status": "build_evidence_review_only"
+    },
+    {
+      "path": "firmware/baselines/px4-v1.16.0-fmu-v6c/evidence/colima_01_install.log",
+      "git_blob_sha1": "4df3c7bdfcda6a1b8d6585d7d18e95d84abb4de8",
+      "status": "build_evidence_review_only"
+    },
+    {
+      "path": "firmware/baselines/px4-v1.16.0-fmu-v6c/evidence/colima_02_start.log",
+      "git_blob_sha1": "2a89fdcb9168e4f29efa92c891b5a6e348fec6f4",
+      "status": "build_evidence_review_only"
+    },
+    {
+      "path": "firmware/baselines/px4-v1.16.0-fmu-v6c/evidence/colima_03_qemu_install.log",
+      "git_blob_sha1": "c89416e0dd9109a0f7a2a5ee84e53e8422cddbbb",
+      "status": "build_evidence_review_only"
+    },
+    {
+      "path": "firmware/baselines/px4-v1.16.0-fmu-v6c/evidence/colima_04_start.log",
+      "git_blob_sha1": "253d71dad3d6cdea05b44a6af88a832ae77ec950",
+      "status": "build_evidence_review_only"
+    },
+    {
+      "path": "firmware/baselines/px4-v1.16.0-fmu-v6c/evidence/colima_05_guestagent_install.log",
+      "git_blob_sha1": "05cde743695199b6ecdf1743343500b764f227aa",
+      "status": "build_evidence_review_only"
+    },
+    {
+      "path": "firmware/baselines/px4-v1.16.0-fmu-v6c/evidence/colima_06_start.log",
+      "git_blob_sha1": "1c507529d4b24e479d706773411d742543979105",
+      "status": "build_evidence_review_only"
+    },
+    {
+      "path": "firmware/baselines/px4-v1.16.0-fmu-v6c/evidence/colima_07_docker_start.log",
+      "git_blob_sha1": "df86d3cea0015c7873de87d9e5874a48a4bb1028",
+      "status": "build_evidence_review_only"
+    },
+    {
+      "path": "firmware/baselines/px4-v1.16.0-fmu-v6c/evidence/colima_08_clean_restart.log",
+      "git_blob_sha1": "06632aa4ceb4794cefbc2982c526b7a7bdb4cd35",
+      "status": "build_evidence_review_only"
+    },
+    {
+      "path": "firmware/baselines/px4-v1.16.0-fmu-v6c/evidence/colima_09_restart_for_verification.log",
+      "git_blob_sha1": "21decf3788a8dade64c42931a767df819d01ed5b",
+      "status": "build_evidence_review_only"
+    },
+    {
+      "path": "firmware/baselines/px4-v1.16.0-fmu-v6c/evidence/source_commit.txt",
+      "git_blob_sha1": "a5e2cfbf14c368b933588af002e8e0e33fd03e57",
+      "status": "build_evidence_review_only"
+    },
+    {
+      "path": "firmware/baselines/px4-v1.16.0-fmu-v6c/evidence/source_status.txt",
+      "git_blob_sha1": "7a37f24d581bc95f34fe1c68c343993f30595988",
+      "status": "build_evidence_review_only"
+    },
+    {
+      "path": "firmware/baselines/px4-v1.16.0-fmu-v6c/evidence/submodule_status.txt",
+      "git_blob_sha1": "c7c3f66d6b6a2f3675368b2d4c4b091519bbcbd9",
+      "status": "build_evidence_review_only"
+    },
+    {
+      "path": "firmware/baselines/px4-v1.16.0-fmu-v6c/verify_artifacts.py",
+      "git_blob_sha1": "16ff1a4f5933fb0f98f83bf5ed5b84026b060fc1",
+      "status": "build_baseline_review_only"
     }
   ]
 }

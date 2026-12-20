@@ -1,0 +1,1 @@
+time="2026-12-16T22:13:54+09:00" level=fatal msg="error in config: cannot use vmType: 'qemu', error: qemu-img not found, run 'brew install qemu' to install"

@@ -59,7 +59,7 @@
 
 - [CP-10 調査受付・未決事項の検証ガイド](research/RESEARCH_AUDIT_GUIDE.md) / [受領台帳](../project/research_intake.json) / [未決事項台帳](../project/research_open_items.json)。構造検査のみ、技術合格ではない。
 
-- [CP-11 ChatGPT（GPT-6.2）基準ビルド可否 r01](research/ChatGPT_GPT-6.2_CP-11_BUILD_FEASIBILITY_2026-12-16.md) / [ELF証拠採取](../scripts/elf_evidence.py)。環境制約・固定版の入口・ホストELF確認。FWビルド/SITLは未実施。
+- [CP-11 ChatGPT（GPT-6.2）基準ビルド可否 r01](research/ChatGPT_GPT-6.2_CP-11_BUILD_FEASIBILITY_2026-12-16.md) / [ELF証拠採取](../scripts/elf_evidence.py) / [CP-11 r02 Kimi PX4 v1.16.0／FMUv6C固定版](../firmware/baselines/px4-v1.16.0-fmu-v6c/README.md)。r02は未改変上流の既存ボード向け非実機ビルド成功、5成果物・証拠・再現手順を保存。DCU移植・SITL・実機検証は未実施。
 
 - [CP-04/08 第2巡原価調査](research/ChatGPT_GPT-6.2_CP-04_08_COST_ROUND2_2026-12-16.md) / [統合BOM v0.2](../design_data/cp08_integrated_partial_bom_v0.2.csv)。部分価格のみ。
 - [CP-04/07/08 電力系価格境界](research/ChatGPT_GPT-6.2_CP-04_07_08_POWER_COST_BOUNDARY_2026-12-16.md) / [未確認費用台帳](../design_data/cp08_power_cost_boundary_v0.1.csv)。市販価格・旧予算・現行原価を分離。

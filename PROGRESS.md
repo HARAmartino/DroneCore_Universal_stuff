@@ -178,3 +178,14 @@ PX4・ArduPilot・Betaflightおよび派生/独自FWの移植容易性、X500 v2
 
 ## CP-04/07/08 製造費の引継ぎ調査 r04（2026-12-16 / Kimi K3.1）
 [Kimi報告](docs/research/Kimi_K3.1_CP-04_07_08_MANUFACTURING_COST_2026-12-16.md)・[裸PCB6条件](design_data/cp08_bare_pcb_cost_sensitivity_v0.1.csv)・[Standard PCBA12条件](design_data/cp08_assembly_fee_sensitivity_v0.2.csv)・[Programming/FCT8条件](design_data/cp08_program_test_fee_sensitivity_v0.1.csv)・[算術テスト](scripts/test_manufacturing_cost_evidence.py)を追加しmanifest登録。JLCPCB公開見積で50×70、70×70、100×70 mm・4層・100/1000枚を比較し、表示費目・面積・固定費・数量の関係を保存。旧実装費v0.1を保全し、更新公開料金表を別版v0.2とした。Programming/FCTは概算固定費と仮定時間の式検証に限定し、裸PCB電気検査・書込み・FCT・飛行機能合格を分離。公開表示値はDCU正式見積・完成原価ではなく、統合BOM v0.2・販売価格感度・費用境界台帳の既知部分和は変更していない。Python 3.12.12で新規3テスト合格。索引・計画・scripts READMEを更新し、validatorの`manufacturing_cost`へ接続。ローカル全repo検証・ERC/DRC・実FWビルド・実機・正式見積・発注は未実施、既存回帰を含む全体静的検証は最終コミットのCIで確認。今回の調査単位は完了、CP-04/07/08全体は部分実施。RISK-03/05/09 open、G1〜G8未合格、製造・通電・飛行HOLD。R-001独立報告数・比較台帳は変更せず、Kimiの独立比較は別工程。
+
+## CP-11 PX4固定版基準ビルド r02（2026-12-20 / Kimi）
+[再現手順書](firmware/baselines/px4-v1.16.0-fmu-v6c/README.md)、工具`Dockerfile`、`build-info.json`、保存物検証器、5成果物、全証拠を追加し、baseline 40ファイルをmanifest登録。PX4 `v1.16.0` commit `6ea3539157ca358c70a515878b77077af7d4611d`、NuttX commit `886acbbdb4f061e5c0ce1a76afbcfa7cb7df9849`、target `px4_fmu-v6c_default`を固定。PX4/NuttXともstatus/diffなし、再帰サブモジュールcommitを保存。
+
+工具はColima `dcu-px4` / QEMU / `linux/amd64`のUbuntu 24.04.5、ARM GCC/G++ 13.2.1、binutils 2.42、Python 3.12.3、CMake 3.28.3、Ninja 1.11.1。Image ID `sha256:c4cceb8fd5f221b8c8d5b4efb6954a7a97ca727e202370fc12bb664d7f6036d0`と観測base digestを記録。初回は浅いNuttX履歴に版タグがなく`IndexError`で失敗。tag取得後はcommit不変のまま`06b_fmu_v6c_build.log`で終了コード0、ELFリンクとPX4生成を確認。`10b`/`11b`はそれぞれ`10`/`11`の補正版で、初回・補正前ログも保全。
+
+保存物はELF 44,611,160 bytes、MAP 7,944,276 bytes、PX4 1,801,252 bytes、FC BIN 1,916,364 bytes、PX4 I/O BIN 40,160 bytes。`verify_artifacts.py`で5件のサイズ/SHA-256、ELF証拠、`board_id=56`・`magic=PX4FWv1`・`git_identity=v1.16.0`・固定`git_hash`、metadata、`image_size`、base64+zlib展開したpackage画像とBINの完全一致を確認。初回の生base64比較で圧縮形式の見落としを検出し、実物に合わせて検査を修正後、最終合格。`python3 scripts/validate_repository.py`も合格（manifest 112件、42テスト中41件合格・ホスト工具不在の1件skip）。証拠原本の末尾空白は整形せず、作成・編集文書のdiff checkは別途確認。
+
+リンカー集計FLASH 1,916,364 B/1920 KiB（97.47%）、AXI_SRAM 61,964 B/512 KiB（11.82%）は既存ボードのこのビルドの静的配置情報。ELF/LOAD単純合算をFlash/RAM実使用量とせず、実行時スタック・ヒープ・最悪負荷は未検証。APT依存は全固定していないため将来のbyte-for-byte一致は保証しない。
+
+今回の引継ぎ単位は完了、CP-11全体はDCU移植・資源所有権・SITL等が残るため部分実施。DCU対応完了・G1/G3合格ではない。実機書込み・通電・飛行は未実施、G1〜G8未合格、製造・通電・飛行HOLD、要求・R-001は変更なし。作業後のColima `dcu-px4`は停止、残存コンテナなし、Docker Desktop設定は変更していない。次はこのbaselineを基準にDCUボード定義とADC/TIM/DMA/IRQ/GPIO所有権を設計・検証。GitHub Actionsの最終結果と浅いcloneからの再取得確認はpush後に実施する。

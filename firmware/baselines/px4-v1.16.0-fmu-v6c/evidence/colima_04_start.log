@@ -1,0 +1,9 @@
+time="2026-12-16T22:15:18+09:00" level=info msg="starting colima [profile=dcu-px4]"
+time="2026-12-16T22:15:18+09:00" level=info msg="runtime: docker"
+time="2026-12-16T22:15:18+09:00" level=info msg="creating and starting ..." context=vm
+time="2026-12-16T22:15:18+09:00" level=info msg="downloading disk image ..." context=vm
+time="2026-12-16T22:15:34+09:00" level=info msg="Terminal is not available, proceeding without opening an editor"
+time="2026-12-16T22:15:34+09:00" level=info msg="field `additionalDisks[0].name`: `colima-dcu-px4` is too long for the ext4 filesystem label; the label will be truncated to `lima-colima-dcu-`. The disk itself is unaffected: Lima does not identify it by label."
+time="2026-12-16T22:15:35+09:00" level=info msg="Starting the instance `colima-dcu-px4` with internal VM driver `qemu`"
+time="2026-12-16T22:15:35+09:00" level=fatal msg="guest agent binary could not be found for Linux-x86_64: file does not exist: attempted [/opt/homebrew/Cellar/lima/2.3.1/share/lima/lima-guestagent.Linux-x86_64.gz /opt/homebrew/Cellar/lima/2.3.1/share/lima/lima-guestagent.Linux-x86_64] (Hint: try installing `lima-additional-guestagents` package)"
+time="2026-12-16T22:15:35+09:00" level=fatal msg="error starting vm: error at 'creating and starting': exit status 1"

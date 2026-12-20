@@ -1,0 +1,26 @@
+==> Downloading bottle manifests
+✔︎ Bottle Manifest lima-additional-guestagents (2.3.1)
+==> Would install 1 formula:
+lima-additional-guestagents 2.3.1 (42.3MB)
+==> Would upgrade 3 dependencies for lima-additional-guestagents:
+ca-certificates  2026-11-05 -> 2026-12-03
+openssl@4        4.1.0      -> 4.1.1
+xz               5.8.4      -> 5.8.5
+==> Fetching downloads for: lima-additional-guestagents
+✔︎ Bottle ca-certificates (2026-12-03)
+✔︎ Bottle xz (5.8.5)
+✔︎ Bottle openssl@4 (4.1.1)
+✔︎ Bottle lima-additional-guestagents (2.3.1)
+==> Installing dependencies for lima-additional-guestagents: ca-certificates, openssl@4 and xz
+==> Upgrading lima-additional-guestagents dependency: ca-certificates (2026-11-05 -> 2026-12-03)
+==> Pouring ca-certificates--2026-12-03.all.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/ca-certificates/2026-12-03: 5 files, 186.2KB
+==> Upgrading lima-additional-guestagents dependency: openssl@4 (4.1.0 -> 4.1.1)
+==> Pouring openssl@4--4.1.1.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/openssl@4/4.1.1: 6,873 files, 24.7MB
+==> Upgrading lima-additional-guestagents dependency: xz (5.8.4 -> 5.8.5)
+==> Pouring xz--5.8.5.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/xz/5.8.5: 96 files, 2.7MB
+==> Installing lima-additional-guestagents
+==> Pouring lima-additional-guestagents--2.3.1.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/lima-additional-guestagents/2.3.1: 11 files, 42.4MB

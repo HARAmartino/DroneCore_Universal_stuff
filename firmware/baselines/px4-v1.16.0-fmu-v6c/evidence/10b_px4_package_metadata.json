@@ -1,0 +1,16 @@
+{
+  "board_id": 56,
+  "magic": "PX4FWv1",
+  "description": "Firmware for the PX4FMUv6C board",
+  "build_time": 1797436354,
+  "summary": "PX4FMUv6C",
+  "version": "0.1",
+  "image_size": 1916364,
+  "image_maxsize": 1966080,
+  "git_identity": "v1.16.0",
+  "board_revision": 0,
+  "git_hash": "6ea3539157ca358c70a515878b77077af7d4611d",
+  "parameter_xml_size": 985956,
+  "mav_autopilot": 12,
+  "airframe_xml_size": 19501
+}

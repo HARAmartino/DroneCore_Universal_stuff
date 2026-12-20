@@ -14,3 +14,8 @@
 # Preserve exact imported source bytes (UTF-8 BOM / CRLF) for manifest verification.
 design_data/*.csv -text
 hardware/kicad_v0.3_review/*.csv -text
+# Preserve the exact CP-11 baseline build outputs.
+firmware/baselines/px4-v1.16.0-fmu-v6c/artifacts/*.elf binary
+firmware/baselines/px4-v1.16.0-fmu-v6c/artifacts/*.map binary
+firmware/baselines/px4-v1.16.0-fmu-v6c/artifacts/*.px4 binary
+firmware/baselines/px4-v1.16.0-fmu-v6c/artifacts/*.bin binary

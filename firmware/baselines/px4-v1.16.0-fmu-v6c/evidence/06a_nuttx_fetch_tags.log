@@ -1,0 +1,297 @@
+From https://github.com/PX4/NuttX
+ * [new tag]               list             -> list
+ * [new tag]               nuttx-1.0        -> nuttx-1.0
+ * [new tag]               nuttx-1.1        -> nuttx-1.1
+ * [new tag]               nuttx-1.2        -> nuttx-1.2
+ * [new tag]               nuttx-10.0.0     -> nuttx-10.0.0
+ * [new tag]               nuttx-10.0.0-RC0 -> nuttx-10.0.0-RC0
+ * [new tag]               nuttx-10.0.1     -> nuttx-10.0.1
+ * [new tag]               nuttx-10.1.0     -> nuttx-10.1.0
+ * [new tag]               nuttx-10.2.0     -> nuttx-10.2.0
+ * [new tag]               nuttx-10.3.0     -> nuttx-10.3.0
+ * [new tag]               nuttx-11.0.0     -> nuttx-11.0.0
+ * [new tag]               nuttx-12.12.0    -> nuttx-12.12.0
+ * [new tag]               nuttx-2.1        -> nuttx-2.1
+ * [new tag]               nuttx-2.2        -> nuttx-2.2
+ * [new tag]               nuttx-2.3        -> nuttx-2.3
+ * [new tag]               nuttx-2.4        -> nuttx-2.4
+ * [new tag]               nuttx-2.5        -> nuttx-2.5
+ * [new tag]               nuttx-2.6        -> nuttx-2.6
+ * [new tag]               nuttx-2.7        -> nuttx-2.7
+ * [new tag]               nuttx-2.8        -> nuttx-2.8
+ * [new tag]               nuttx-3.0        -> nuttx-3.0
+ * [new tag]               nuttx-3.1        -> nuttx-3.1
+ * [new tag]               nuttx-3.10       -> nuttx-3.10
+ * [new tag]               nuttx-3.11       -> nuttx-3.11
+ * [new tag]               nuttx-3.12       -> nuttx-3.12
+ * [new tag]               nuttx-3.13       -> nuttx-3.13
+ * [new tag]               nuttx-3.14       -> nuttx-3.14
+ * [new tag]               nuttx-3.15       -> nuttx-3.15
+ * [new tag]               nuttx-3.16       -> nuttx-3.16
+ * [new tag]               nuttx-3.17       -> nuttx-3.17
+ * [new tag]               nuttx-3.18       -> nuttx-3.18
+ * [new tag]               nuttx-3.19       -> nuttx-3.19
+ * [new tag]               nuttx-3.2        -> nuttx-3.2
+ * [new tag]               nuttx-3.3        -> nuttx-3.3
+ * [new tag]               nuttx-3.4        -> nuttx-3.4
+ * [new tag]               nuttx-3.5        -> nuttx-3.5
+ * [new tag]               nuttx-3.6        -> nuttx-3.6
+ * [new tag]               nuttx-3.6.1      -> nuttx-3.6.1
+ * [new tag]               nuttx-3.7        -> nuttx-3.7
+ * [new tag]               nuttx-3.8        -> nuttx-3.8
+ * [new tag]               nuttx-3.9        -> nuttx-3.9
+ * [new tag]               nuttx-4.0        -> nuttx-4.0
+ * [new tag]               nuttx-4.1        -> nuttx-4.1
+ * [new tag]               nuttx-4.10       -> nuttx-4.10
+ * [new tag]               nuttx-4.11       -> nuttx-4.11
+ * [new tag]               nuttx-4.12       -> nuttx-4.12
+ * [new tag]               nuttx-4.13       -> nuttx-4.13
+ * [new tag]               nuttx-4.14       -> nuttx-4.14
+ * [new tag]               nuttx-4.2        -> nuttx-4.2
+ * [new tag]               nuttx-4.3        -> nuttx-4.3
+ * [new tag]               nuttx-4.4        -> nuttx-4.4
+ * [new tag]               nuttx-4.5        -> nuttx-4.5
+ * [new tag]               nuttx-4.6        -> nuttx-4.6
+ * [new tag]               nuttx-4.7        -> nuttx-4.7
+ * [new tag]               nuttx-4.8        -> nuttx-4.8
+ * [new tag]               nuttx-4.9        -> nuttx-4.9
+ * [new tag]               nuttx-5.0        -> nuttx-5.0
+ * [new tag]               nuttx-5.1        -> nuttx-5.1
+ * [new tag]               nuttx-5.10       -> nuttx-5.10
+ * [new tag]               nuttx-5.11       -> nuttx-5.11
+ * [new tag]               nuttx-5.12       -> nuttx-5.12
+ * [new tag]               nuttx-5.13       -> nuttx-5.13
+ * [new tag]               nuttx-5.14       -> nuttx-5.14
+ * [new tag]               nuttx-5.15       -> nuttx-5.15
+ * [new tag]               nuttx-5.16       -> nuttx-5.16
+ * [new tag]               nuttx-5.17       -> nuttx-5.17
+ * [new tag]               nuttx-5.18       -> nuttx-5.18
+ * [new tag]               nuttx-5.19       -> nuttx-5.19
+ * [new tag]               nuttx-5.2        -> nuttx-5.2
+ * [new tag]               nuttx-5.3        -> nuttx-5.3
+ * [new tag]               nuttx-5.4        -> nuttx-5.4
+ * [new tag]               nuttx-5.5        -> nuttx-5.5
+ * [new tag]               nuttx-5.6        -> nuttx-5.6
+ * [new tag]               nuttx-5.7        -> nuttx-5.7
+ * [new tag]               nuttx-5.8        -> nuttx-5.8
+ * [new tag]               nuttx-5.9        -> nuttx-5.9
+ * [new tag]               nuttx-6.0        -> nuttx-6.0
+ * [new tag]               nuttx-6.1        -> nuttx-6.1
+ * [new tag]               nuttx-6.10       -> nuttx-6.10
+ * [new tag]               nuttx-6.11       -> nuttx-6.11
+ * [new tag]               nuttx-6.12       -> nuttx-6.12
+ * [new tag]               nuttx-6.13       -> nuttx-6.13
+ * [new tag]               nuttx-6.14       -> nuttx-6.14
+ * [new tag]               nuttx-6.15       -> nuttx-6.15
+ * [new tag]               nuttx-6.16       -> nuttx-6.16
+ * [new tag]               nuttx-6.17       -> nuttx-6.17
+ * [new tag]               nuttx-6.18       -> nuttx-6.18
+ * [new tag]               nuttx-6.19       -> nuttx-6.19
+ * [new tag]               nuttx-6.2        -> nuttx-6.2
+ * [new tag]               nuttx-6.20       -> nuttx-6.20
+ * [new tag]               nuttx-6.21       -> nuttx-6.21
+ * [new tag]               nuttx-6.22       -> nuttx-6.22
+ * [new tag]               nuttx-6.23       -> nuttx-6.23
+ * [new tag]               nuttx-6.24       -> nuttx-6.24
+ * [new tag]               nuttx-6.25       -> nuttx-6.25
+ * [new tag]               nuttx-6.26       -> nuttx-6.26
+ * [new tag]               nuttx-6.27       -> nuttx-6.27
+ * [new tag]               nuttx-6.28       -> nuttx-6.28
+ * [new tag]               nuttx-6.29       -> nuttx-6.29
+ * [new tag]               nuttx-6.3        -> nuttx-6.3
+ * [new tag]               nuttx-6.30       -> nuttx-6.30
+ * [new tag]               nuttx-6.31       -> nuttx-6.31
+ * [new tag]               nuttx-6.32       -> nuttx-6.32
+ * [new tag]               nuttx-6.33       -> nuttx-6.33
+ * [new tag]               nuttx-6.4        -> nuttx-6.4
+ * [new tag]               nuttx-6.5        -> nuttx-6.5
+ * [new tag]               nuttx-6.6        -> nuttx-6.6
+ * [new tag]               nuttx-6.7        -> nuttx-6.7
+ * [new tag]               nuttx-6.8        -> nuttx-6.8
+ * [new tag]               nuttx-6.9        -> nuttx-6.9
+ * [new tag]               nuttx-7.1        -> nuttx-7.1
+ * [new tag]               nuttx-7.10       -> nuttx-7.10
+ * [new tag]               nuttx-7.11       -> nuttx-7.11
+ * [new tag]               nuttx-7.12       -> nuttx-7.12
+ * [new tag]               nuttx-7.13       -> nuttx-7.13
+ * [new tag]               nuttx-7.14       -> nuttx-7.14
+ * [new tag]               nuttx-7.15       -> nuttx-7.15
+ * [new tag]               nuttx-7.16       -> nuttx-7.16
+ * [new tag]               nuttx-7.17       -> nuttx-7.17
+ * [new tag]               nuttx-7.18       -> nuttx-7.18
+ * [new tag]               nuttx-7.19       -> nuttx-7.19
+ * [new tag]               nuttx-7.2        -> nuttx-7.2
+ * [new tag]               nuttx-7.20       -> nuttx-7.20
+ * [new tag]               nuttx-7.21       -> nuttx-7.21
+ * [new tag]               nuttx-7.22       -> nuttx-7.22
+ * [new tag]               nuttx-7.23       -> nuttx-7.23
+ * [new tag]               nuttx-7.24       -> nuttx-7.24
+ * [new tag]               nuttx-7.25       -> nuttx-7.25
+ * [new tag]               nuttx-7.26       -> nuttx-7.26
+ * [new tag]               nuttx-7.27       -> nuttx-7.27
+ * [new tag]               nuttx-7.28       -> nuttx-7.28
+ * [new tag]               nuttx-7.29       -> nuttx-7.29
+ * [new tag]               nuttx-7.3        -> nuttx-7.3
+ * [new tag]               nuttx-7.30       -> nuttx-7.30
+ * [new tag]               nuttx-7.31       -> nuttx-7.31
+ * [new tag]               nuttx-7.4        -> nuttx-7.4
+ * [new tag]               nuttx-7.5        -> nuttx-7.5
+ * [new tag]               nuttx-7.6        -> nuttx-7.6
+ * [new tag]               nuttx-7.7        -> nuttx-7.7
+ * [new tag]               nuttx-7.8        -> nuttx-7.8
+ * [new tag]               nuttx-7.9        -> nuttx-7.9
+ * [new tag]               nuttx-8.1        -> nuttx-8.1
+ * [new tag]               nuttx-8.2        -> nuttx-8.2
+ * [new tag]               nuttx-9.0.0      -> nuttx-9.0.0
+ * [new tag]               nuttx-9.1.0      -> nuttx-9.1.0
+ * [new tag]               nuttx-9.1.0-15139-g1c488eb864 -> nuttx-9.1.0-15139-g1c488eb864
+ * [new tag]               nuttx-9.1.1      -> nuttx-9.1.1
+ * [new tag]               upstream_7.18+   -> upstream_7.18+
+ * [new tag]               upstream_7.22+   -> upstream_7.22+
+NUTTX_COMMIT=886acbbdb4f061e5c0ce1a76afbcfa7cb7df9849
+nuttx-1.0
+nuttx-1.1
+nuttx-1.2
+nuttx-2.1
+nuttx-2.2
+nuttx-2.3
+nuttx-2.4
+nuttx-2.5
+nuttx-2.6
+nuttx-2.7
+nuttx-2.8
+nuttx-3.0
+nuttx-3.1
+nuttx-3.2
+nuttx-3.3
+nuttx-3.4
+nuttx-3.5
+nuttx-3.6
+nuttx-3.6.1
+nuttx-3.7
+nuttx-3.8
+nuttx-3.9
+nuttx-3.10
+nuttx-3.11
+nuttx-3.12
+nuttx-3.13
+nuttx-3.14
+nuttx-3.15
+nuttx-3.16
+nuttx-3.17
+nuttx-3.18
+nuttx-3.19
+nuttx-4.0
+nuttx-4.1
+nuttx-4.2
+nuttx-4.3
+nuttx-4.4
+nuttx-4.5
+nuttx-4.6
+nuttx-4.7
+nuttx-4.8
+nuttx-4.9
+nuttx-4.10
+nuttx-4.11
+nuttx-4.12
+nuttx-4.13
+nuttx-4.14
+nuttx-5.0
+nuttx-5.1
+nuttx-5.2
+nuttx-5.3
+nuttx-5.4
+nuttx-5.5
+nuttx-5.6
+nuttx-5.7
+nuttx-5.8
+nuttx-5.9
+nuttx-5.10
+nuttx-5.11
+nuttx-5.12
+nuttx-5.13
+nuttx-5.14
+nuttx-5.15
+nuttx-5.16
+nuttx-5.17
+nuttx-5.18
+nuttx-5.19
+nuttx-6.0
+nuttx-6.1
+nuttx-6.2
+nuttx-6.3
+nuttx-6.4
+nuttx-6.5
+nuttx-6.6
+nuttx-6.7
+nuttx-6.8
+nuttx-6.9
+nuttx-6.10
+nuttx-6.11
+nuttx-6.12
+nuttx-6.13
+nuttx-6.14
+nuttx-6.15
+nuttx-6.16
+nuttx-6.17
+nuttx-6.18
+nuttx-6.19
+nuttx-6.20
+nuttx-6.21
+nuttx-6.22
+nuttx-6.23
+nuttx-6.24
+nuttx-6.25
+nuttx-6.26
+nuttx-6.27
+nuttx-6.28
+nuttx-6.29
+nuttx-6.30
+nuttx-6.31
+nuttx-6.32
+nuttx-6.33
+nuttx-7.1
+nuttx-7.2
+nuttx-7.3
+nuttx-7.4
+nuttx-7.5
+nuttx-7.6
+nuttx-7.7
+nuttx-7.8
+nuttx-7.9
+nuttx-7.10
+nuttx-7.11
+nuttx-7.12
+nuttx-7.13
+nuttx-7.14
+nuttx-7.15
+nuttx-7.16
+nuttx-7.17
+nuttx-7.18
+nuttx-7.19
+nuttx-7.20
+nuttx-7.21
+nuttx-7.22
+nuttx-7.23
+nuttx-7.24
+nuttx-7.25
+nuttx-7.26
+nuttx-7.27
+nuttx-7.28
+nuttx-7.29
+nuttx-7.30
+nuttx-7.31
+nuttx-8.1
+nuttx-8.2
+nuttx-9.0.0
+nuttx-9.1.0-15139-g1c488eb864
+nuttx-9.1.0
+nuttx-9.1.1
+nuttx-10.0.0-RC0
+nuttx-10.0.0
+nuttx-10.0.1
+nuttx-10.1.0
+nuttx-10.2.0
+nuttx-10.3.0
+nuttx-11.0.0
+nuttx-12.12.0

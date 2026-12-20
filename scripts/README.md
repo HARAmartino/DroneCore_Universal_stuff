@@ -20,5 +20,8 @@ KiCad検査は括弧、ファイル、仮外形CSVの整合のみ。CLI読込・
 ## CP-11: ELF根拠採取（読み取り専用）
 `python3 scripts/elf_evidence.py /path/to/reference.elf` はGNU readelfでLOAD領域等をJSON化。Flash/RAM使用量と実行時余裕はnull。 `python3 scripts/validate_repository.py --only elf_evidence` で合成・ホストELFテスト。ARM FWビルドや実機合格とは別。 [環境調査](../docs/research/ChatGPT_GPT-6.2_CP-11_BUILD_FEASIBILITY_2026-12-16.md)。
 
+## CP-11 r02: PX4固定版の保存物照合（非実機）
+`python3 firmware/baselines/px4-v1.16.0-fmu-v6c/verify_artifacts.py` で5成果物のサイズ・SHA-256、ELF証拠、PX4 package metadata、package内base64+zlib画像とBINの一致を標準ライブラリのみで照合。既存FMUv6C向け基準ビルドの保存物検査であり、DCU対応・実機・飛行合格ではない。再現手順は [baseline README](../firmware/baselines/px4-v1.16.0-fmu-v6c/README.md)。
+
 ## CP-04/07/08 r04: 製造費の公開根拠（算術検査）
 `python3 scripts/test_manufacturing_cost_evidence.py` で裸PCB6条件、Standard PCBA12条件、Programming/FCT8条件の費目和・按分を検査。`python3 scripts/validate_repository.py --only manufacturing_cost` でも実行でき、通常の静的検証に接続済み。公開表示値と仮定条件の再現性確認のみで、DCU正式見積・完成原価・実装/検査/飛行の合格ではない。条件と未確認費目は [Kimi引継ぎ調査](../docs/research/Kimi_K3.1_CP-04_07_08_MANUFACTURING_COST_2026-12-16.md) を参照。

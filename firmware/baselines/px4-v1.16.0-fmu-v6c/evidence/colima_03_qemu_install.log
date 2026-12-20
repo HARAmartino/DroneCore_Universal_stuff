@@ -1,0 +1,123 @@
+==> Downloading bottle manifests
+✔︎ Bottle Manifest qemu (11.1.4)
+==> Would install 1 formula:
+qemu 11.1.4 (113.4MB)
+==> Would install 15 dependencies for qemu:
+capstone  5.0.9
+libyaml   0.2.7
+dtc       1.8.1
+gmp       6.3.0
+libidn2   2.3.8
+libtasn1  4.21.0
+nettle    4.0
+p11-kit   0.26.6
+gnutls    3.8.14
+libslirp  4.9.8
+libssh    0.12.2_1
+libusb    1.0.30
+ncurses   6.6
+snappy    1.3.1
+vde       2.3.3
+==> Would upgrade 5 dependencies for qemu:
+glib             2.90.1     -> 2.90.2
+ca-certificates  2026-11-05 -> 2026-12-03
+openssl@4        4.1.0      -> 4.1.1
+xz               5.8.4      -> 5.8.5
+zstd             1.5.7_1    -> 1.6.0
+==> Fetching downloads for: qemu
+✔︎ Bottle Manifest capstone (5.0.9)
+✔︎ Bottle Manifest libyaml (0.2.7)
+✔︎ Bottle Manifest dtc (1.8.1)
+✔︎ Bottle Manifest libidn2 (2.3.8)
+✔︎ Bottle Manifest p11-kit (0.26.6)
+✔︎ Bottle Manifest glib (2.90.2)
+✔︎ Bottle Manifest ca-certificates (2026-12-03)
+✔︎ Bottle Manifest gmp (6.3.0)
+✔︎ Bottle Manifest libtasn1 (4.21.0)
+✔︎ Bottle Manifest gnutls (3.8.14)
+✔︎ Bottle Manifest nettle (4.0)
+✔︎ Bottle Manifest openssl@4 (4.1.1)
+✔︎ Bottle Manifest libslirp (4.9.8)
+✔︎ Bottle Manifest libssh (0.12.2_1)
+✔︎ Bottle Manifest ncurses (6.6)
+✔︎ Bottle Manifest libusb (1.0.30)
+✔︎ Bottle Manifest snappy (1.3.1)
+✔︎ Bottle Manifest xz (5.8.5)
+✔︎ Bottle Manifest zstd (1.6.0)
+✔︎ Bottle ca-certificates (2026-12-03)
+✔︎ Bottle Manifest vde (2.3.3)
+✔︎ Bottle libyaml (0.2.7)
+✔︎ Bottle gmp (6.3.0)
+✔︎ Bottle capstone (5.0.9)
+✔︎ Bottle p11-kit (0.26.6)
+✔︎ Bottle nettle (4.0)
+✔︎ Bottle libssh (0.12.2_1)
+✔︎ Bottle dtc (1.8.1)
+✔︎ Bottle libidn2 (2.3.8)
+✔︎ Bottle zstd (1.6.0)
+✔︎ Bottle xz (5.8.5)
+✔︎ Bottle libslirp (4.9.8)
+✔︎ Bottle gnutls (3.8.14)
+✔︎ Bottle libusb (1.0.30)
+✔︎ Bottle snappy (1.3.1)
+✔︎ Bottle glib (2.90.2)
+✔︎ Bottle vde (2.3.3)
+✔︎ Bottle libtasn1 (4.21.0)
+✔︎ Bottle ncurses (6.6)
+✔︎ Bottle openssl@4 (4.1.1)
+✔︎ Bottle qemu (11.1.4)
+==> Installing dependencies for qemu: capstone, libyaml, dtc, glib, gmp, libidn2, libtasn1, nettle, p11-kit, gnutls, libslirp, libssh, libusb, ncurses, snappy, vde and zstd
+==> Installing qemu dependency: capstone (5.0.9)
+==> Pouring capstone--5.0.9.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/capstone/5.0.9: 31 files, 23.4MB
+==> Installing qemu dependency: libyaml (0.2.7)
+==> Pouring libyaml--0.2.7.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libyaml/0.2.7: 11 files, 360.8KB
+==> Installing qemu dependency: dtc (1.8.1)
+==> Pouring dtc--1.8.1.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/dtc/1.8.1: 19 files, 591.2KB
+==> Upgrading qemu dependency: glib (2.90.1 -> 2.90.2)
+==> Pouring glib--2.90.2.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/glib/2.90.2: 502 files, 40.1MB
+==> Installing qemu dependency: gmp (6.3.0)
+==> Pouring gmp--6.3.0.arm64_golden_gate.bottle.1.tar.gz
+🍺  /opt/homebrew/Cellar/gmp/6.3.0: 22 files, 3.4MB
+==> Installing qemu dependency: libidn2 (2.3.8)
+==> Pouring libidn2--2.3.8.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libidn2/2.3.8: 80 files, 924.2KB
+==> Installing qemu dependency: libtasn1 (4.21.0)
+==> Pouring libtasn1--4.21.0.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libtasn1/4.21.0: 64 files, 657.1KB
+==> Installing qemu dependency: nettle (4.0)
+==> Pouring nettle--4.0.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/nettle/4.0: 93 files, 2.7MB
+==> Installing qemu dependency: p11-kit (0.26.6)
+==> Pouring p11-kit--0.26.6.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/p11-kit/0.26.6: 33 files, 4.9MB
+==> Installing qemu dependency: gnutls (3.8.14)
+==> Pouring gnutls--3.8.14.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/gnutls/3.8.14: 1,293 files, 11.2MB
+==> Installing qemu dependency: libslirp (4.9.8)
+==> Pouring libslirp--4.9.8.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libslirp/4.9.8: 13 files, 435.3KB
+==> Installing qemu dependency: libssh (0.12.2_1)
+==> Pouring libssh--0.12.2_1.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libssh/0.12.2_1: 25 files, 1.7MB
+==> Installing qemu dependency: libusb (1.0.30)
+==> Pouring libusb--1.0.30.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libusb/1.0.30: 23 files, 623.9KB
+==> Installing qemu dependency: ncurses (6.6)
+==> Pouring ncurses--6.6.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/ncurses/6.6: 4,086 files, 10.3MB
+==> Installing qemu dependency: snappy (1.3.1)
+==> Pouring snappy--1.3.1.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/snappy/1.3.1: 20 files, 173.4KB
+==> Installing qemu dependency: vde (2.3.3)
+==> Pouring vde--2.3.3.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/vde/2.3.3: 67 files, 1.2MB
+==> Upgrading qemu dependency: zstd (1.5.7_1 -> 1.6.0)
+==> Pouring zstd--1.6.0.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/zstd/1.6.0: 35 files, 2.7MB
+==> Installing qemu
+==> Pouring qemu--11.1.4.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/qemu/11.1.4: 170 files, 729.3MB

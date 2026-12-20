@@ -1,0 +1,116 @@
+PX4_COMMIT=6ea3539157ca358c70a515878b77077af7d4611d
+ f47ce7b5fbbb3aa43d33d2be1f6cd3746b13d5bf Tools/simulation/flightgear/flightgear_bridge (heads/master)
+ cbdb2fc7dd44331da1dcd04a891ed7f8c27b1ef0 Tools/simulation/flightgear/flightgear_bridge/models/Rascal (cbdb2fc)
+ fdb6dd685f55097230c0eb29aa7e9f5b8d0abf1e Tools/simulation/flightgear/flightgear_bridge/models/TF-G1 (heads/master)
+ 99529413531106836f4303c5389928a4fef04b05 Tools/simulation/flightgear/flightgear_bridge/models/TF-G2 (9952941)
+ 158e429a0110589b1e2adfe868e166271470e144 Tools/simulation/flightgear/flightgear_bridge/models/TF-R1 (heads/master)
+ 70683dc759cbd3ebccfa78429b564f8b1fb5d149 Tools/simulation/gazebo-classic/sitl_gazebo-classic (70683dc)
+ 28ef45c1fcb532b2bfd54c16b059c6a545143b2f Tools/simulation/gazebo-classic/sitl_gazebo-classic/external/OpticalFlow (28ef45c)
+ 9b5b567ae77f93d1ef4d36151529ba2506a46e7a Tools/simulation/gazebo-classic/sitl_gazebo-classic/external/OpticalFlow/external/klt_feature_tracker (heads/master)
+ e05f4312d3f28aa621157610584a4870406cb6d3 Tools/simulation/gz (e05f431)
+ 66b764ada522893c05224950aa6268c809f8e48a Tools/simulation/jmavsim/jMAVSim (66b764a)
+ c08380767b21938391bec676a43b36b837af9ba4 Tools/simulation/jmavsim/jMAVSim/jMAVlib (heads/master)
+ 68de2cc63ded9a0d6641d45e9eb3ed2b43454cba Tools/simulation/jsbsim/jsbsim_bridge (68de2cc)
+ 40571cd808a204f4062128daeb6bb6db8c134c48 Tools/simulation/jsbsim/jsbsim_bridge/models/ATI-Resolution (2019.1)
+ d0d1db1961549e557885002cf9c3cff40cc27be2 Tools/simulation/jsbsim/jsbsim_bridge/models/Rascal (d0d1db1)
+ 85151aaf6ba8b24ce82b387e088452c63f7e2096 boards/modalai/voxl2/libfc-sensor-api (85151aa)
+ e37940d8535f603a16b8f6f21c21edaf584218aa platforms/nuttx/NuttX/apps (heads/px4_firmware_nuttx-10.3.0+)
+ 886acbbdb4f061e5c0ce1a76afbcfa7cb7df9849 platforms/nuttx/NuttX/nuttx (886acbbdb)
+ c488af4e8807de80739aa48efd2ea51614dd8195 src/drivers/actuators/vertiq_io/iq-module-communication-cpp (c488af4)
+ 36a01e428b110ff84c8babe5b65667b5e3037d5e src/drivers/cyphal/legacy_data_types (36a01e4)
+ 5c69d451ab0787a81dcb615692d707f2a286f5e5 src/drivers/cyphal/libcanard (5c69d45)
+ d0bd6516dac8ff61287fe49a9f2c75e7d4dc1b8e src/drivers/cyphal/public_regulated_data_types (d0bd651)
+ 4cea5de87ce7e2a52e5289bd3639fd8eb770eafa src/drivers/gps/devices (4cea5de)
+ 993be80a62ec957c01fb41115b83663959a49f46 src/drivers/uavcan/libdronecan/dsdl (heads/master)
+ 19fdf2e5b383243ccdb1094edae0603cf11469e8 src/drivers/uavcan/libdronecan/libuavcan/dsdl_compiler/pydronecan (19fdf2e)
+ 314887ca403c2fb0a0316add22672102936ed36c src/lib/cdrstream/cyclonedds (314887c)
+ 7790c70717e09c003711f6f65015666c223fc283 src/lib/cdrstream/rosidl (7790c70)
+ 673f5ce29015a9bba3c96792920a10601b5b0718 src/lib/crypto/libtomcrypt (673f5ce)
+ fd73d7630b9d3ed5a79d613ff680a549e9780de7 src/lib/crypto/libtommath (fd73d76)
+ baca5d31259c598540e4d1284bc8d8f793abf83a src/lib/crypto/monocypher (3.1.2)
+ 9ef591c447fe0386d698bf6fb9a6d27e43988ee4 src/lib/events/libevents (9ef591c)
+ 052e6de72f67f1777198bce98f3de62f7f3c16a0 src/lib/heatshrink/heatshrink (heads/main)
+ 5bfd76d80281f6027134e854aafe6cb3dbfbe9e1 src/modules/mavlink/mavlink (5bfd76d)
+ 4960d4d20dcf9fc2981785355567fc5773416bc9 src/modules/mavlink/mavlink/pymavlink (4960d4d)
+ 711aef423edd1820347b866d1e4164832df35d04 src/modules/uxrce_dds_client/Micro-XRCE-DDS-Client (711aef4)
+ f093aa7955bb24dfa3e626de084583711e3bac5c src/modules/zenoh/zenoh-pico (f093aa7)
+-- PX4_GIT_TAG: v1.16.0
+CMake Warning (dev) at CMakeLists.txt:176 (find_package):
+  Policy CMP0148 is not set: The FindPythonInterp and FindPythonLibs modules
+  are removed.  Run "cmake --help-policy CMP0148" for policy details.  Use
+  the cmake_policy command to set the policy and suppress this warning.
+
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Found PythonInterp: /usr/bin/python3 (found suitable version "3.12.3", minimum required is "3") 
+-- PX4 config file: /src/boards/px4/fmu-v6c/default.px4board
+-- PLATFORM nuttx
+-- TOOLCHAIN arm-none-eabi
+-- ARCHITECTURE cortex-m7
+-- ROMFSROOT px4fmu_common
+-- IO px4_io-v2_default
+-- SERIAL_GPS1 /dev/ttyS0
+-- SERIAL_GPS2 /dev/ttyS6
+-- SERIAL_TEL1 /dev/ttyS5
+-- SERIAL_TEL2 /dev/ttyS3
+-- SERIAL_TEL3 /dev/ttyS1
+-- ROOT_PATH /fs/microsd
+-- PARAM_FILE /fs/mtd_params
+-- UAVCAN_INTERFACES 2
+-- UAVCAN_TIMER_OVERRIDE 2
+-- PX4 config: px4_fmu-v6c_default
+-- PX4 platform: nuttx
+-- The CXX compiler identification is GNU 13.2.1
+-- The C compiler identification is GNU 13.2.1
+-- The ASM compiler identification is GNU
+-- Found assembler: /usr/bin/arm-none-eabi-gcc
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/arm-none-eabi-g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/arm-none-eabi-gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Enabling double FP precision hardware instructions
+-- cmake build type: MinSizeRel
+-- ccache enabled (export CCACHE_DISABLE=1 to disable)
+-- drivers/px4io: ROMFS including px4_io-v2_default
+CMake Warning (dev) at src/drivers/uavcan/libdronecan/libuavcan/CMakeLists.txt:24 (find_package):
+  Policy CMP0148 is not set: The FindPythonInterp and FindPythonLibs modules
+  are removed.  Run "cmake --help-policy CMP0148" for policy details.  Use
+  the cmake_policy command to set the policy and suppress this warning.
+
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Found PythonInterp: /usr/bin/python3 (found version "3.12.3") 
+-- Release build type: MinSizeRel
+-- ROMFS: ROMFS/px4fmu_common
+-- ROMFS:  Adding platforms/nuttx/init/stm32h7/rc.board_arch_defaults -> /etc/init.d/rc.board_arch_defaults
+-- ROMFS:  Adding boards/px4/fmu-v6c/init/rc.board_defaults -> /etc/init.d/rc.board_defaults
+-- ROMFS:  Adding boards/px4/fmu-v6c/init/rc.board_sensors -> /etc/init.d/rc.board_sensors
+-- ROMFS:  Adding boards/px4/fmu-v6c/extras/px4_io-v2_default.bin -> /etc/extras/px4_io-v2_default.bin
+-- Found GDB: /usr/bin/gdb-multiarch
+-- Configuring done (137.8s)
+-- Generating done (15.2s)
+-- Build files have been written to: /src/build/px4_fmu-v6c_default
+[1/1243] Generating output_functions.hpp
+[2/1243] Generating git version header
+FAILED: src/lib/version/build_git_version.h /src/build/px4_fmu-v6c_default/src/lib/version/build_git_version.h 
+cd /src && /usr/bin/python3 /src/src/lib/version/px_update_git_header.py /src/build/px4_fmu-v6c_default/src/lib/version/build_git_version.h --validate --git_tag 'v1.16.0'
+Traceback (most recent call last):
+  File "/src/src/lib/version/px_update_git_header.py", line 132, in <module>
+    nuttx_git_tag = re.findall(r'nuttx-[0-9]+\.[0-9]+\.[0-9]+', nuttx_git_tags)[-1].replace("nuttx-", "v")
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^
+IndexError: list index out of range
+[3/1243] Creating airframes.xml
+[4/1243] PX4 UAVCAN dsdl compiler
+/src/src/drivers/uavcan/libdronecan/libuavcan/dsdl_compiler/libuavcan_dsdl_compiler/pyratemp.py:273: SyntaxWarning: invalid escape sequence '\#'
+  """Replace special characters by their escape sequence.
+[5/1243] Generating uORB json files
+[6/1243] Generating uORB topic headers
+[7/1243] Generating uORB topic ucdr headers
+ninja: build stopped: subcommand failed.
+make: *** [Makefile:227: px4_fmu-v6c_default] Error 1

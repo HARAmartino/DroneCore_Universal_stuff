@@ -1,0 +1,5 @@
+PX4_COMMIT=6ea3539157ca358c70a515878b77077af7d4611d
+=== PX4 status ===
+=== PX4 tracked diff ===
+=== Design repository status ===
+fatal: cannot change to '../DroneCore_Universal_stuff': No such file or directory

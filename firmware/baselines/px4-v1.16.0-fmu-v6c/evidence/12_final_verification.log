@@ -1,0 +1,10 @@
+PX4-Autopilot/build/px4_fmu-v6c_default/px4_fmu-v6c_default.elf: OK
+PX4-Autopilot/build/px4_fmu-v6c_default/px4_fmu-v6c_default.map: OK
+PX4-Autopilot/build/px4_fmu-v6c_default/px4_fmu-v6c_default.px4: OK
+PX4-Autopilot/build/px4_fmu-v6c_default/px4_fmu-v6c_default.bin: OK
+PX4-Autopilot/build/px4_fmu-v6c_default/etc/extras/px4_io-v2_default.bin: OK
+ELF_EVIDENCE_SHA256_MATCH=PASS
+PACKAGE_BIN_SIZE_MATCH=PASS (1916364 bytes)
+PACKAGE_GIT_HASH_MATCH=PASS (6ea3539157ca358c70a515878b77077af7d4611d)
+DOCKER_CONTAINERS:
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES

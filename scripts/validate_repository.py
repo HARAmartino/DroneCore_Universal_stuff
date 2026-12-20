@@ -15,6 +15,7 @@ V3 = ROOT / "hardware/kicad_v0.3_review"
 CAD = ROOT / "hardware/kicad_reconstructed_v0.3"
 DATA = ROOT / "design_data"
 REQ = ROOT / "docs/DroneCore_Universal_設計要件定義書_v0.1.md"
+BINARY_SUFFIXES = {".elf", ".map", ".px4", ".bin"}
 PREFIX = r"(?:SYS|FC|ESC|PWR|CHG|SNS|NET|CAM|NFR|SAF)"
 GATES = {f"G{i}" for i in range(1, 9)}
 
@@ -72,8 +73,9 @@ def check_repository():
         path = item["path"]
         p = repo_path(path)
         require(p.stat().st_size > 0, f"empty artifact: {path}")
-        require("No readable content was found in this file" not in p.read_text(encoding="utf-8-sig"),
-                f"unreadable placeholder: {path}")
+        if p.suffix not in BINARY_SUFFIXES:
+            require("No readable content was found in this file" not in p.read_text(encoding="utf-8-sig"),
+                    f"unreadable placeholder: {path}")
         # Use staged git blob identity: .gitattributes may normalize checkout CRLF.
         actual = git("rev-parse", ":" + path)
         require(actual == item["git_blob_sha1"], f"manifest hash mismatch: {path}")
