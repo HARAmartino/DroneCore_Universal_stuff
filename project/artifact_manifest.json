@@ -265,7 +265,7 @@
     },
     {
       "path": "project/research_intake.json",
-      "git_blob_sha1": "61727dfb8612be3661bd1a073c1ffafce2014adb",
+      "git_blob_sha1": "1d36d2cb89571c72ae3c6c02b833983acaede57a",
       "status": "research_review_only"
     },
     {
@@ -275,7 +275,7 @@
     },
     {
       "path": "scripts/research_audit.py",
-      "git_blob_sha1": "b5dc670d07e332a5512da94d3b2a4d148a0ef6cf",
+      "git_blob_sha1": "fb5f944ee714253f20182c6b30d4f686c6dcf2a1",
       "status": "research_review_only"
     },
     {
@@ -587,6 +587,36 @@
       "path": "firmware/dcu/h743-review/source_inventory.csv",
       "git_blob_sha1": "c0bf73fba96ac4006af367ba00b254c3383262bd",
       "status": "resource_audit_review_only"
+    },
+    {
+      "path": "docs/research/agent_studies/R-001/reports/Kimi__K3.1__2026-12-16-r01.md",
+      "git_blob_sha1": "1a214639db6027bcc92393c7fe04f053434d40dd",
+      "status": "research_review_only"
+    },
+    {
+      "path": "docs/research/agent_studies/R-001/reports/Antigravity__Claude-Opus-5.5__2026-12-23-r01.md",
+      "git_blob_sha1": "97d81d7d61685f56ea30070ada453475342ef293",
+      "status": "research_review_only"
+    },
+    {
+      "path": "docs/research/agent_studies/R-001/evidence/Antigravity__Claude-Opus-5.5__2026-12-23-r01/calc_and_sources.md",
+      "git_blob_sha1": "0a66a2b0b4202717669950e0dce6136540b5dcc5",
+      "status": "research_review_only"
+    },
+    {
+      "path": "docs/research/agent_studies/R-001/reports/Antigravity__Gemini__2026-12-23-r01.md",
+      "git_blob_sha1": "6aeec459bc10ae2c8f6cff31ccba1ea600cc7636",
+      "status": "research_review_only"
+    },
+    {
+      "path": "docs/research/agent_studies/R-001/evidence/Antigravity__Gemini__2026-12-23-r01/calculations.md",
+      "git_blob_sha1": "af80c9703a94037f644951d37ca773c87918df31",
+      "status": "research_review_only"
+    },
+    {
+      "path": "docs/research/agent_studies/R-001/reports/SakanaChat__unknown__2026-12-23-r01.md",
+      "git_blob_sha1": "80d63bc75bc9f97afedc4239ff0ae6a5b840e9f0",
+      "status": "research_review_only"
     }
   ]
 }

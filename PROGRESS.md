@@ -197,3 +197,8 @@ PX4・ArduPilot・Betaflightおよび派生/独自FWの移植容易性、X500 v2
 12 PWM/18 ADC/39 AFの一致、PA0/PA1のADC1-only、TIM3/TIM4のDMAMUX1要求23〜28/29〜32、ADC3のDMAMUX1=115/DMAMUX2=17を確認。TIM8-HRT、ADC3-only 10入力、旧M1_PWM_B=PA9と現行PE11の差異、TIM3/TIM4の能力、USB VBUS等8件の競合/未決を明示。DMAストリーム、RAM/Cache、IRQ優先度、ADC群/トリガー/変換時間、HRT、クロック、board ID、USB VID/PIDは未割当またはTBD。`buildable=false`で、実装可能なPX4 portとはしていない。
 
 専用13検査合格。全体`python3 scripts/validate_repository.py`は54件合格・ホスト工具不在の1件skip、manifest 117件で合格。5設計成果をmanifest登録。旧v0.3表、旧要件、回路、BOM、R-001、G1〜G8、製造・通電・飛行HOLDは変更なし。DCUビルド、CubeMX、実機、通電、飛行、ERC/DRC、実時間・安全証明は未実施。次はTIM8/HRT解消、ADC時間予算、DMA/IRQ割当と同時負荷評価。今回の変更はローカル保存・stageまでで、commit/pushは未実施。
+
+## CP-12 R-001 5報告受付登録・統合比較（2026-12-23 / 調整役 Antigravity・Gemini）
+5サービス7報告（ChatGPT GPT-6.2 r01〜r03、Kimi K3.1、Antigravity Claude Opus 5.5、Antigravity Gemini、Sakana Chat）を[受領台帳](project/research_intake.json)と[artifact_manifest.json](project/artifact_manifest.json)（新規6件追加）へ登録し、[COMPARISON.md](docs/research/agent_studies/R-001/COMPARISON.md)を`review_ready`へ更新。`declared_independent_model_count=2`（OpenAI GPT-6.2、Anthropic Claude Opus 5.5；ほか3報告は`disclosed_exposure`または`unknown`のため自動計上外として併記・照合）。既提出報告の原本を保全したままバッククォート付きメタデータ値を受理できるよう`scripts/research_audit.py`へ`unquote_code`を追加し、更新2ファイルのblob SHAをmanifestへ同期。
+
+全5報告で「3FWの標準ESC境界はDShot/PWMであり、FC直接転流（A/B）は3FW個別移植・実時間検証の負担が過大」「独立ハードウェア安全遮断と20A定義は全候補で未確定」「現行フル仕様での30 USD販売は困難」の方向が一致。統合提案は**候補D（同一1枚PCB上 FC H743 + 独立ESC MCU×4、DShot境界）**を第一比較基準候補、Cを次点、A/Bを保留とし、不一致・残件8件（DISC-01〜08）とオーナー判断4項目を整理。技術採用は未承認、RISK-12は`open`維持、G1〜G8未合格、製造・通電・飛行HOLD。ローカルWindows環境で`python`/`py`が起動不可のため`scripts/validate_repository.py`は未実行、push後のGitHub Actions CIで確認する。次はオーナーによる主要アーキテクチャ・20A定義・価格段階の判断（CP-13接続）と、G1/G8/CP-08の技術検証。

@@ -42,10 +42,14 @@ def metadata(path):
     return dict(pairs)
 
 
+def unquote_code(value):
+    return re.sub(r"`([^`]+)`", r"\1", value)
+
+
 def field(meta, prefix):
     matches = [v for k, v in meta.items() if k.startswith(prefix)]
     require(len(matches) == 1 and nonempty(matches[0]), f"missing/ambiguous metadata: {prefix}")
-    return matches[0]
+    return unquote_code(matches[0])
 
 
 def token_start(value, token):
