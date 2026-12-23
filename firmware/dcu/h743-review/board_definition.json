@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "id": "dcu_h743_review",
+  "title": "DroneCore Universal H743 review-only board definition",
+  "status": "REVIEW_ONLY",
+  "buildable": false,
+  "manufacturing_energization_flight": "HOLD",
+  "design_baseline": "bbb20b533ad1fa5b3c0bb25ebd65933708e2b3ff",
+  "mcu": {
+    "part": "STM32H743IIT6",
+    "package": "LQFP176",
+    "nuttx_chip_config": "CONFIG_ARCH_CHIP_STM32H743II",
+    "flash_bytes": 2097152,
+    "clock_tree": null,
+    "clock_status": "TBD; HSE/LSE frequencies and all bus/timer/ADC clocks are unassigned"
+  },
+  "px4": {
+    "version": "v1.16.0",
+    "commit": "6ea3539157ca358c70a515878b77077af7d4611d",
+    "nuttx_commit": "886acbbdb4f061e5c0ce1a76afbcfa7cb7df9849",
+    "reference_target": "px4_fmu-v6c_default",
+    "reference_only": true,
+    "board_id": null,
+    "usb_vid": null,
+    "usb_pid": null,
+    "hrt_timer": null,
+    "hrt_status": "TBD; FMUv6C TIM8/CH3 must not be copied because M2 uses TIM8_CH1..3",
+    "direct_six_step_esc_driver": "required_but_not_implemented",
+    "standard_pwm_or_dshot_is_esc_control_proof": false
+  },
+  "allocation_state": {
+    "gpio_table": "gpio_ownership.csv",
+    "resource_table": "resource_ownership.csv",
+    "dma_streams_assigned": false,
+    "dma_buffer_memory_domains_assigned": false,
+    "dcache_policy_assigned": false,
+    "irq_priorities_assigned": false,
+    "adc_regular_injected_groups_assigned": false,
+    "adc_sampling_schedule_assigned": false,
+    "conversion_time_budget_verified": false,
+    "cubeMX_project_saved": false
+  },
+  "timers": {
+    "TIM1": {
+      "consumer": "M1 three-phase PWM candidate",
+      "capability_class": "advanced-control timer; external independent failsafe remains mandatory",
+      "channels": {
+        "CH1": {"pad": "PA8", "physical_pin": 119, "signal": "M1_PWM_A"},
+        "CH2": {"pad": "PE11", "physical_pin": 74, "signal": "M1_PWM_B"},
+        "CH3": {"pad": "PA10", "physical_pin": 121, "signal": "M1_PWM_C"}
+      },
+      "adc_trigger_selection": "TBD",
+      "dma_stream": null,
+      "irq_priority": null,
+      "status": "AF confirmed; commutation and timing integration HOLD"
+    },
+    "TIM8": {
+      "consumer": "M2 three-phase PWM candidate",
+      "capability_class": "advanced-control timer; external independent failsafe remains mandatory",
+      "channels": {
+        "CH1": {"pad": "PC6", "physical_pin": 115, "signal": "M2_PWM_A"},
+        "CH2": {"pad": "PC7", "physical_pin": 116, "signal": "M2_PWM_B"},
+        "CH3": {"pad": "PC8", "physical_pin": 117, "signal": "M2_PWM_C"}
+      },
+      "adc_trigger_selection": "TBD",
+      "dma_stream": null,
+      "irq_priority": null,
+      "status": "UNRESOLVED_CONFLICT C-01 with FMUv6C HRT TIM8/CH3"
+    },
+    "TIM3": {
+      "consumer": "M3 three-phase PWM candidate",
+      "capability_class": "general-purpose timer; do not assume TIM1/TIM8 complementary PWM or Break equivalence",
+      "channels": {
+        "CH1": {"pad": "PB4", "physical_pin": 162, "signal": "M3_PWM_A"},
+        "CH2": {"pad": "PB5", "physical_pin": 163, "signal": "M3_PWM_B"},
+        "CH3": {"pad": "PB0", "physical_pin": 56, "signal": "M3_PWM_C"}
+      },
+      "adc_trigger_selection": "TBD",
+      "dma_stream": null,
+      "irq_priority": null,
+      "status": "AF confirmed; capability and timing integration HOLD"
+    },
+    "TIM4": {
+      "consumer": "M4 three-phase PWM candidate",
+      "capability_class": "general-purpose timer; do not assume TIM1/TIM8 complementary PWM or Break equivalence",
+      "channels": {
+        "CH1": {"pad": "PD12", "physical_pin": 100, "signal": "M4_PWM_A"},
+        "CH2": {"pad": "PD13", "physical_pin": 101, "signal": "M4_PWM_B"},
+        "CH3": {"pad": "PD14", "physical_pin": 104, "signal": "M4_PWM_C"}
+      },
+      "adc_trigger_selection": "TBD",
+      "dma_stream": null,
+      "irq_priority": null,
+      "status": "AF confirmed; capability and timing integration HOLD"
+    }
+  },
+  "analog_inputs": [
+    {"physical_pin": 19, "pad": "PF3", "signal": "M1_BEMF_A", "adc_options": ["ADC3_INP5"], "timebase": "TIM1"},
+    {"physical_pin": 20, "pad": "PF4", "signal": "M1_BEMF_B", "adc_options": ["ADC3_INP9"], "timebase": "TIM1"},
+    {"physical_pin": 21, "pad": "PF5", "signal": "M1_BEMF_C", "adc_options": ["ADC3_INP4"], "timebase": "TIM1"},
+    {"physical_pin": 24, "pad": "PF6", "signal": "M2_BEMF_A", "adc_options": ["ADC3_INP8"], "timebase": "TIM8"},
+    {"physical_pin": 25, "pad": "PF7", "signal": "M2_BEMF_B", "adc_options": ["ADC3_INP3"], "timebase": "TIM8"},
+    {"physical_pin": 26, "pad": "PF8", "signal": "M2_BEMF_C", "adc_options": ["ADC3_INP7"], "timebase": "TIM8"},
+    {"physical_pin": 27, "pad": "PF9", "signal": "M1_ISENSE", "adc_options": ["ADC3_INP2"], "timebase": "TIM1"},
+    {"physical_pin": 28, "pad": "PF10", "signal": "M2_ISENSE", "adc_options": ["ADC3_INP6"], "timebase": "TIM8"},
+    {"physical_pin": 32, "pad": "PC0", "signal": "M3_BEMF_A", "adc_options": ["ADC123_INP10"], "timebase": "TIM3"},
+    {"physical_pin": 33, "pad": "PC1", "signal": "M3_BEMF_B", "adc_options": ["ADC123_INP11"], "timebase": "TIM3"},
+    {"physical_pin": 34, "pad": "PC2_C", "signal": "M3_ISENSE", "adc_options": ["ADC3_INP0"], "timebase": "TIM3"},
+    {"physical_pin": 35, "pad": "PC3_C", "signal": "M4_ISENSE", "adc_options": ["ADC3_INP1"], "timebase": "TIM4"},
+    {"physical_pin": 40, "pad": "PA0", "signal": "M3_BEMF_C", "adc_options": ["ADC1_INP16"], "timebase": "TIM3"},
+    {"physical_pin": 41, "pad": "PA1", "signal": "M4_BEMF_C", "adc_options": ["ADC1_INP17"], "timebase": "TIM4"},
+    {"physical_pin": 42, "pad": "PA2", "signal": "VBAT_SENSE", "adc_options": ["ADC12_INP14"], "timebase": "low_rate_or_synchronized_TBD"},
+    {"physical_pin": 47, "pad": "PA3", "signal": "IBAT_SENSE", "adc_options": ["ADC12_INP15"], "timebase": "low_rate_or_synchronized_TBD"},
+    {"physical_pin": 54, "pad": "PC4", "signal": "M4_BEMF_A", "adc_options": ["ADC12_INP4"], "timebase": "TIM4"},
+    {"physical_pin": 55, "pad": "PC5", "signal": "M4_BEMF_B", "adc_options": ["ADC12_INP8"], "timebase": "TIM4"}
+  ],
+  "fixed_non_io_functions": {
+    "NRST": {"physical_pin": 31, "signal": "外付けRESET/デバッグ", "owner": "board reset circuit", "status": "fixed function; excluded from 103 I/O count"},
+    "BOOT0": {"physical_pin": 166, "signal": "BOOT0 ストラップ", "owner": "board boot strap", "status": "fixed function; excluded from 103 I/O count"}
+  },
+  "buses": {
+    "SPI1": {"consumer": "IMU1", "pins": {"SCK": "PA5", "MISO": "PA6", "MOSI": "PA7", "CS_GPIO": "PG10", "DRDY_GPIO": "PE12"}, "status": "AF candidate; sensor/driver not selected here"},
+    "SPI2": {"consumer": "IMU2", "pins": {"SCK": "PB13", "MISO": "PB14", "MOSI": "PB15", "CS_GPIO": "PG11", "DRDY_GPIO": "PE13"}, "status": "AF candidate; sensor/driver not selected here"},
+    "SPI3": {"consumer": "LOG_NOR", "pins": {"CS_GPIO": "PA15", "SCK": "PC10", "MISO": "PC11", "MOSI": "PC12"}, "status": "AF candidate; external NOR driver verification required"},
+    "I2C1": {"consumer": "Sensor", "pins": {"SCL": "PB8", "SDA": "PB9"}, "status": "AF candidate; pull-up/bus capacitance review required"},
+    "I2C2": {"consumer": "Power", "pins": {"SCL": "PH4", "SDA": "PH5"}, "status": "AF candidate; pull-up/bus capacitance review required"},
+    "FDCAN1": {"consumer": "CAN", "pins": {"RX": "PD0", "TX": "PD1"}, "status": "AF candidate; transceiver and driver verification required"},
+    "USART1": {"consumer": "RC", "pins": {"TX": "PB6", "RX": "PB7"}, "status": "AF candidate; protocol ownership TBD"},
+    "USART2": {"consumer": "ESP", "pins": {"TX": "PD5", "RX": "PD6"}, "status": "AF candidate; DCU communication ownership TBD"},
+    "USART3": {"consumer": "GNSS", "pins": {"TX": "PB10", "RX": "PB11"}, "status": "AF candidate; protocol ownership TBD"},
+    "USART6": {"consumer": "AUX", "pins": {"TX": "PG14", "RX": "PG9"}, "status": "AF candidate; protocol ownership TBD"},
+    "USB_OTG_FS": {"consumer": "USB device", "pins": {"VBUS": "PA9", "DM": "PA11", "DP": "PA12"}, "status": "H-11 open; PA9 and PG5 roles require USB specification and circuit review"}
+  },
+  "safety_contract": {
+    "raw_pwm_signals": 12,
+    "phase_enable_signals": 12,
+    "enable_request_signals": 4,
+    "fault_inputs": ["PG0/M1_FAULT_N", "PG1/M2_FAULT_N", "PG2/M3_FAULT_N", "PG3/M4_FAULT_N"],
+    "arm_request": "PG4/ARM_REQ; never a sole gate permit",
+    "heartbeat": "PG15/SAFETY_HEARTBEAT; external window watchdog implementation HOLD",
+    "functional_safe_level_intention": "LOW for raw PWM, phase-enable and enable-request paths",
+    "independent_hardware_failsafe_required": true,
+    "firmware_is_not_independent_failsafe": true,
+    "status": "candidate only; gate timing, reset states, latch, power/fault tests and human review required"
+  },
+  "conflicts": [
+    {"id": "C-01", "title": "TIM8 M2 PWM versus FMUv6C HRT TIM8/CH3", "resolution": "UNRESOLVED; move HRT after a full resource review or reassign M2 pins"},
+    {"id": "C-02", "title": "Ten analog inputs are ADC3-only and four motor timebases share conversion/trigger resources", "resolution": "UNRESOLVED; assign groups/triggers/DMA and prove worst-case timing"},
+    {"id": "C-03", "title": "Legacy PA0/PA1 ADC1/ADC2 candidate is broader than the source-supported ADC1-only mapping", "resolution": "Use ADC1_INP16/17 in this audit; preserve and separately review the legacy CSV"},
+    {"id": "C-04", "title": "Legacy requirement M1_PWM_B=PA9 differs from v0.3 PE11", "resolution": "Audit uses PE11/TIM1_CH2 and keeps PA9 for USB_FS_VBUS; old documents are not overwritten"},
+    {"id": "C-05", "title": "TIM3/TIM4 are not TIM1/TIM8-equivalent advanced-control timers", "resolution": "Do not assume complementary outputs or Break; external independent shutdown remains mandatory"},
+    {"id": "C-06", "title": "DMA request IDs are known but streams, memory and cache policy are unassigned", "resolution": "OPEN; no DMA allocation is claimed"},
+    {"id": "C-07", "title": "IRQ vectors are shared and priorities/latencies are unassigned", "resolution": "OPEN; ADC12, TIM8 and DMA/EXTI shared-vector ownership requires a runtime design"},
+    {"id": "C-08", "title": "USB VBUS roles of PA9 and PG5 require circuit and USB-device verification", "resolution": "OPEN H-11; no substitution is assumed"}
+  ],
+  "source_inventory": "source_inventory.csv"
+}

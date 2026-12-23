@@ -234,10 +234,15 @@ def check_elf_evidence():
 def check_manufacturing_cost():
     subprocess.run([sys.executable, str(ROOT / "scripts/test_manufacturing_cost_evidence.py")], check=True)
 
+def check_dcu_resource_audit():
+    subprocess.run([sys.executable, str(ROOT / "firmware/dcu/h743-review/scripts/test_dcu_resource_audit.py")], check=True)
+    print("DCU resource audit: table consistency only; no DMA/IRQ allocation or hardware approval")
+
 CHECKS = {"repository":check_repository, "pinout":check_pinout,
           "bom":check_bom, "kicad":check_kicad, "requirements":check_requirements,
           "bom_comparison":check_bom_comparison, "research_audit":check_research_audit,
-          "elf_evidence":check_elf_evidence, "manufacturing_cost":check_manufacturing_cost}
+          "elf_evidence":check_elf_evidence, "manufacturing_cost":check_manufacturing_cost,
+          "dcu_resource_audit":check_dcu_resource_audit}
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

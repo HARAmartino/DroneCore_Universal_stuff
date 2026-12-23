@@ -562,6 +562,31 @@
       "path": "firmware/baselines/px4-v1.16.0-fmu-v6c/verify_artifacts.py",
       "git_blob_sha1": "16ff1a4f5933fb0f98f83bf5ed5b84026b060fc1",
       "status": "build_baseline_review_only"
+    },
+    {
+      "path": "firmware/dcu/h743-review/README.md",
+      "git_blob_sha1": "2c09ecce3646723c0a059e89d45c7dd6fb5b90a5",
+      "status": "resource_audit_review_only"
+    },
+    {
+      "path": "firmware/dcu/h743-review/board_definition.json",
+      "git_blob_sha1": "49c5f3d3d20c9ba6a87b99b012c29b04124263b4",
+      "status": "resource_audit_review_only"
+    },
+    {
+      "path": "firmware/dcu/h743-review/resource_ownership.csv",
+      "git_blob_sha1": "77726ccfb35df97bef44af8bb17fa8e99f2c8d0f",
+      "status": "resource_audit_review_only"
+    },
+    {
+      "path": "firmware/dcu/h743-review/gpio_ownership.csv",
+      "git_blob_sha1": "93f657bc77c25504bc194c850f0f1c2ec6715aed",
+      "status": "resource_audit_review_only"
+    },
+    {
+      "path": "firmware/dcu/h743-review/source_inventory.csv",
+      "git_blob_sha1": "c0bf73fba96ac4006af367ba00b254c3383262bd",
+      "status": "resource_audit_review_only"
     }
   ]
 }

@@ -14,3 +14,5 @@ O-07により本計画はPX4基準の初期調査として維持するが、PX4�
 2026-12-15: [R-001](../../research/agent_studies/R-001/TASK.md) で複数エージェントの独立比較を先行し、資源調査の根拠・反証を整理する。本計画の一次資料照合や実時間成立性の検証を代替しない。
 
 2026-12-16: CP-05 [調査](../../research/ChatGPT_GPT-6.2_CP-05_MCU_RESOURCES_2026-12-16.md)・[比較CSV](../../../design_data/cp05_legacy_signal_package_audit_v0.1.csv)を追加。ST固定XMLで旧176番号/名前と旧39AF/18ADC群候補の同名端子存在を照合。PA0/PA1のADC1のみ記載等の訂正候補、パッケージ別旧I/O欠落、PX4/ArduPilot/Betaflight参照資源を記録。DS/RM詳細・CubeMX・所有権・時間予算は未完のためチェック項目・ゲートは変更しない。
+
+2026-12-23: [専用計画](../completed/DCU_H743_RESOURCE_AUDIT.md)に基づき、[DCUボード定義・所有権監査](../../../firmware/dcu/h743-review/README.md)を作成。103使用I/O、39 AF、12 PWM、18 ADC、ADC/TIM/DMA/IRQ 127行、資料版と自動検査を保存。DS12110 Rev 11とRM0433 Rev 9で端子/トリガー/DMAMUXを照合し、TIM8-HRT、PA0/PA1、ADC3集中、旧M1_PWM_B差異を明示。DMAストリーム、RAM/Cache、IRQ優先度、ADC時間予算、CubeMXは未決のため、既存チェック項目・G1/G3・HOLDは変更しない。

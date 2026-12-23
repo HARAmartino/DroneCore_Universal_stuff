@@ -25,3 +25,6 @@ KiCad検査は括弧、ファイル、仮外形CSVの整合のみ。CLI読込・
 
 ## CP-04/07/08 r04: 製造費の公開根拠（算術検査）
 `python3 scripts/test_manufacturing_cost_evidence.py` で裸PCB6条件、Standard PCBA12条件、Programming/FCT8条件の費目和・按分を検査。`python3 scripts/validate_repository.py --only manufacturing_cost` でも実行でき、通常の静的検証に接続済み。公開表示値と仮定条件の再現性確認のみで、DCU正式見積・完成原価・実装/検査/飛行の合格ではない。条件と未確認費目は [Kimi引継ぎ調査](../docs/research/Kimi_K3.1_CP-04_07_08_MANUFACTURING_COST_2026-12-16.md) を参照。
+
+## DCU H743資源所有権監査（レビュー専用）
+`python3 firmware/dcu/h743-review/scripts/test_dcu_resource_audit.py` で103使用I/O、39 AF、12 PWM、18 ADC、安全28信号、TIM8-HRT競合、DMA/IRQ未割当を検査。`python3 scripts/validate_repository.py --only dcu_resource_audit` でも実行でき、通常の静的検証に接続済み。表の整合性のみで、DMA/IRQ割当、実時間成立、DCUビルド、実機・安全合格ではない。根拠と未決事項は [監査README](../firmware/dcu/h743-review/README.md) を参照。

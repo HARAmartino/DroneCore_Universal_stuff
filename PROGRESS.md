@@ -189,3 +189,11 @@ PX4・ArduPilot・Betaflightおよび派生/独自FWの移植容易性、X500 v2
 リンカー集計FLASH 1,916,364 B/1920 KiB（97.47%）、AXI_SRAM 61,964 B/512 KiB（11.82%）は既存ボードのこのビルドの静的配置情報。ELF/LOAD単純合算をFlash/RAM実使用量とせず、実行時スタック・ヒープ・最悪負荷は未検証。APT依存は全固定していないため将来のbyte-for-byte一致は保証しない。
 
 今回の引継ぎ単位は完了、CP-11全体はDCU移植・資源所有権・SITL等が残るため部分実施。DCU対応完了・G1/G3合格ではない。実機書込み・通電・飛行は未実施、G1〜G8未合格、製造・通電・飛行HOLD、要求・R-001は変更なし。作業後のColima `dcu-px4`は停止、残存コンテナなし、Docker Desktop設定は変更していない。次はこのbaselineを基準にDCUボード定義とADC/TIM/DMA/IRQ/GPIO所有権を設計・検証。GitHub Actionsの最終結果と浅いcloneからの再取得確認はpush後に実施する。
+
+
+## DCU H743ボード定義・資源所有権監査（2026-12-23 / Kimi）
+[専用計画](docs/exec-plans/completed/DCU_H743_RESOURCE_AUDIT.md)と[監査README](firmware/dcu/h743-review/README.md)を作成し、ボード定義JSON、103使用I/O表、ADC/TIM/DMA/IRQ 127行、資料台帳、専用検査を追加。作業基準は`bbb20b533ad1fa5b3c0bb25ebd65933708e2b3ff`。PX4 `6ea3539157ca358c70a515878b77077af7d4611d`、NuttX `886acbbdb4f061e5c0ce1a76afbcfa7cb7df9849`、ST DS12110 Rev 11・RM0433 Rev 9を固定して照合。
+
+12 PWM/18 ADC/39 AFの一致、PA0/PA1のADC1-only、TIM3/TIM4のDMAMUX1要求23〜28/29〜32、ADC3のDMAMUX1=115/DMAMUX2=17を確認。TIM8-HRT、ADC3-only 10入力、旧M1_PWM_B=PA9と現行PE11の差異、TIM3/TIM4の能力、USB VBUS等8件の競合/未決を明示。DMAストリーム、RAM/Cache、IRQ優先度、ADC群/トリガー/変換時間、HRT、クロック、board ID、USB VID/PIDは未割当またはTBD。`buildable=false`で、実装可能なPX4 portとはしていない。
+
+専用13検査合格。全体`python3 scripts/validate_repository.py`は54件合格・ホスト工具不在の1件skip、manifest 117件で合格。5設計成果をmanifest登録。旧v0.3表、旧要件、回路、BOM、R-001、G1〜G8、製造・通電・飛行HOLDは変更なし。DCUビルド、CubeMX、実機、通電、飛行、ERC/DRC、実時間・安全証明は未実施。次はTIM8/HRT解消、ADC時間予算、DMA/IRQ割当と同時負荷評価。今回の変更はローカル保存・stageまでで、commit/pushは未実施。
