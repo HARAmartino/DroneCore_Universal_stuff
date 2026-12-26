@@ -218,5 +218,6 @@ R-001 統合比較（`COMPARISON.md`）の4論点および多発機・2台運用
 - 内部ESC×4を `TIM1 CH1..4`、O-26 外部AUX×4を `TIM4 CH1..4` に配置し、**`TIM8` を PX4 HRT 用に完全フリー化（C-01解消）**。FC側アナログは **`ADC1` 4ch のみ（C-02解消、`PC2_C`/`PC3_C` 回避）**、`PA9` を USB VBUS 専用化（C-04解消）。O-26 向けに `FDCAN1`/`FDCAN2`・`UART7`・`EXT_INTERLOCK_OUT/IN` を確保。
 - DMA1/DMA2 全16ストリーム（`TIM1_CH1..4` BDShot 4ストリーム、`TIM4_UP`、`SPI1`/`SPI4`/`SPI3`、`ADC1`、`USART1/2/3`）と9 EXTIライン（0/3/4/5/8/9/11/13/15）を重複ゼロで候補割当。`BDMA` 8ch は予備温存。
 - `buildable=false`・`review_only=true`、旧 `h743-review`・旧v0.3表・G1〜G8未合格・製造/通電/飛行 HOLD を維持。残件は D-Cache/MPU・NVIC優先度・実ビルド（`CP13-04`）と独立安全遮断・2台電源/インターロック回路（`CP13-02`）。次は `CP13-02`。
+- **O-27 追記（2026-12-26）**: 将来の低価格版（30 USD級）・1S/2S対応版・クアッド特化型等の派生型を作りやすくしておく本人方針を [OWNER_DECISIONS.md](docs/OWNER_DECISIONS.md)（O-27）と [CP-13計画](docs/exec-plans/active/CP13_CANDIDATE_D_INTEGRATED_DESIGN.md) へ反映。現行の候補D（内部DShot境界＋100p/144p互換）構造を維持し、コア層と差し替え/間引き（DNP）可能層の分離を `CP13-02` 以降で意識する。
 
 
