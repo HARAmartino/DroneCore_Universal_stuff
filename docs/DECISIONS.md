@@ -9,3 +9,6 @@ ADR-001～007は要件定義書の決定履歴を参照。
 [ADR-011](adr/ADR-011-open-hardware.md) — 完全公開の方向、初期Arduinoを参考にしたライセンス提案。
 
 [ADR-012](adr/ADR-012-platform-vision.md) — 共通規格・開発プラットフォームへの長期的発展。
+
+[ADR-013](adr/ADR-013-architecture-d-x500-pricing-gpl.md) — R-001比較に基づく候補D第一基準化、X500 v2基準、100〜150 USD主力集中（30 USD分離）、GPL-3.0 ESC FW前提、多発/2台運用ハードウェア余地（O-22〜26）。
+

@@ -202,3 +202,13 @@ PX4・ArduPilot・Betaflightおよび派生/独自FWの移植容易性、X500 v2
 5サービス7報告（ChatGPT GPT-6.2 r01〜r03、Kimi K3.1、Antigravity Claude Opus 5.5、Antigravity Gemini、Sakana Chat）を[受領台帳](project/research_intake.json)と[artifact_manifest.json](project/artifact_manifest.json)（新規6件追加）へ登録し、[COMPARISON.md](docs/research/agent_studies/R-001/COMPARISON.md)を`review_ready`へ更新。`declared_independent_model_count=2`（OpenAI GPT-6.2、Anthropic Claude Opus 5.5；ほか3報告は`disclosed_exposure`または`unknown`のため自動計上外として併記・照合）。既提出報告の原本を保全したままバッククォート付きメタデータ値を受理できるよう`scripts/research_audit.py`へ`unquote_code`を追加し、更新2ファイルのblob SHAをmanifestへ同期。
 
 全5報告で「3FWの標準ESC境界はDShot/PWMであり、FC直接転流（A/B）は3FW個別移植・実時間検証の負担が過大」「独立ハードウェア安全遮断と20A定義は全候補で未確定」「現行フル仕様での30 USD販売は困難」の方向が一致。統合提案は**候補D（同一1枚PCB上 FC H743 + 独立ESC MCU×4、DShot境界）**を第一比較基準候補、Cを次点、A/Bを保留とし、不一致・残件8件（DISC-01〜08）とオーナー判断4項目を整理。技術採用は未承認、RISK-12は`open`維持、G1〜G8未合格、製造・通電・飛行HOLD。ローカルWindows環境で`python`/`py`が起動不可のため`scripts/validate_repository.py`は未実行、push後のGitHub Actions CIで確認する。次はオーナーによる主要アーキテクチャ・20A定義・価格段階の判断（CP-13接続）と、G1/G8/CP-08の技術検証。
+
+## オーナー判断確定（O-22〜O-26 / ADR-013）と CP-13 着手準備（2026-12-26）
+R-001 統合比較（`COMPARISON.md`）の4論点および多発機・2台運用についてオーナーと対話し、[ADR-013](docs/adr/ADR-013-architecture-d-x500-pricing-gpl.md)、[OWNER_DECISIONS.md](docs/OWNER_DECISIONS.md)（O-22〜26）、[REQUIREMENTS_CURRENT.md](docs/REQUIREMENTS_CURRENT.md)、[DECISIONS.md](docs/DECISIONS.md)、[INDEX.md](docs/INDEX.md)、[CHATGPT_PARALLEL_WORK.md](docs/exec-plans/active/CHATGPT_PARALLEL_WORK.md)、および [CP-13 統合設計計画](docs/exec-plans/active/CP13_CANDIDATE_D_INTEGRATED_DESIGN.md) を作成・更新した。
+- **O-22（主要構成）**: `ESC-002`（ESC用MCUゼロ）に固執せず「ESCをFCと同じ1枚基板に乗せる」ことを本質と確認。**候補D（FC `STM32H743` ＋ 独立ESC MCU×4、内部DShot境界＋外部ハードウェア安全遮断）** を第一比較基準候補へ、C/A/Bを保留。
+- **O-23（20A級基準）**: 「Holybro X500 v2 を問題なく動かせるか」を実用基準の一つに設定。6S同時20A連続は必須とせず、3S/4S/6S別の許容上限をCP-07/G5で定義・検証。
+- **O-24（価格段階）**: **30 USD 目標** は初期主力から切り離して後ほど検討（将来量産・派生製品 O-19/20）、初期主力はビジョンを満たす **100〜150 USD 程度** に集中。
+- **O-25（ESC FWライセンス）**: AM32 等の **GPL-3.0** 前提（出荷時書込み・ソース提供・再書込み手順公開）を承認。ハードウェア原本ライセンス・Private公開操作は別途承認を維持。
+- **O-26（多発機・2台運用余地）**: 内蔵4系統を維持しつつ、外付けESC拡張用の予備AUX出力（PWM/DShot×4ch等）・FDCAN（DroneCAN）、および **DCU 2台運用（オクタ化／冗長化）をハードウェア的に可能にしておく** 配慮（ボード間通信・外部安全インターロック・電源逆流防止等）を G1/G8/CP-07 の検討項目へ組み込む（初期の二重冗長専用FW開発は必須としない）。
+- 旧原本・旧v0.3ピン表・旧BOM・R-001報告/COMPARISON・`research_open_items.json`（RISK-12 `open`）は保全。G1〜G8未合格、製造・通電・飛行HOLD。次は `CP13-01`（候補D向け 100p/144p H743 資源・AUX/FDCAN/インターロック割当）および `CP13-02`（独立ハードウェア安全遮断・ゲートドライバ比較・2台連携ハードウェア要件）から順次実施する。
+

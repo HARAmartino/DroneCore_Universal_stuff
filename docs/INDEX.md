@@ -66,3 +66,6 @@
 - [CP-04/07/08 r04 Kimi（K3.1）製造費の引継ぎ調査](research/Kimi_K3.1_CP-04_07_08_MANUFACTURING_COST_2026-12-16.md) / [裸PCB感度](../design_data/cp08_bare_pcb_cost_sensitivity_v0.1.csv) / [実装料金感度 v0.2](../design_data/cp08_assembly_fee_sensitivity_v0.2.csv) / [書込み・FCT式検証](../design_data/cp08_program_test_fee_sensitivity_v0.1.csv) / [算術テスト](../scripts/test_manufacturing_cost_evidence.py)。公開表示値と仮定条件の比較で、DCU正式見積・完成原価・技術合格ではない。R-001独立報告とは分離。
 
 - [DCU H743ボード定義・資源所有権監査](../firmware/dcu/h743-review/README.md) / [ボード定義](../firmware/dcu/h743-review/board_definition.json) / [ADC・TIM・DMA・IRQ表](../firmware/dcu/h743-review/resource_ownership.csv) / [103 I/O表](../firmware/dcu/h743-review/gpio_ownership.csv) / [資料台帳](../firmware/dcu/h743-review/source_inventory.csv) / [専用計画](exec-plans/completed/DCU_H743_RESOURCE_AUDIT.md)。固定PX4/NuttXとST一次資料によるレビュー用表で、DMA/IRQ未割当、TIM8-HRT競合未解決、ビルド可能なDCU port・実機・安全合格ではない。
+
+- [ADR-013 候補D第一基準・X500 v2基準・価格段階分離・GPL-3.0・多発/2台余地](adr/ADR-013-architecture-d-x500-pricing-gpl.md) / [CP-13 候補D統合設計計画](exec-plans/active/CP13_CANDIDATE_D_INTEGRATED_DESIGN.md)。O-22〜26のオーナー判断を反映した次工程の設計・検証計画（採用承認・技術合格ではない）。
+
