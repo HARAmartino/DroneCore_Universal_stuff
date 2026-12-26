@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "review_only": true,
+  "buildable": false,
+  "architecture_candidate": "Candidate_D_FC_H743_plus_4x_ESC_MCU_DShot",
+  "adr_basis": "docs/adr/ADR-013-architecture-d-x500-pricing-gpl.md",
+  "owner_decisions": [
+    "O-22",
+    "O-23",
+    "O-24",
+    "O-25",
+    "O-26"
+  ],
+  "release_status": {
+    "manufacturing": "HOLD",
+    "energization": "HOLD",
+    "flight": "HOLD"
+  },
+  "gates_passed": [],
+  "packages_compared": {
+    "primary_comparison": {
+      "part": "STM32H743VIT6",
+      "package": "LQFP100 (14x14 mm)",
+      "total_io": 82,
+      "used_io": 73,
+      "spare_io": 9,
+      "spare_pads": [
+        "PA0",
+        "PA1",
+        "PA10",
+        "PA8",
+        "PB4",
+        "PC2_C",
+        "PC3_C",
+        "PE0",
+        "PE1"
+      ],
+      "st_xml_commit": "45c04599e2e0a788c5ed9b6218dc5a28a36041f7",
+      "st_xml_blob_sha1": "a138c2cb6a35ac1c879ac0770d7ea170588fefe2"
+    },
+    "superset_option": {
+      "part": "STM32H743ZIT6",
+      "package": "LQFP144 (20x20 mm)",
+      "total_io": 114,
+      "used_io": 73,
+      "spare_io": 41,
+      "superset_upgrade_notes": [
+        "100% pad-name and AF compatible with the 73-pin LQFP100 core map",
+        "41 spare I/O allow optional individual ESC1..4_FAULT_N, dedicated SDMMC1 4-bit microSD, extra SPI/I2C/UART"
+      ],
+      "st_xml_commit": "45c04599e2e0a788c5ed9b6218dc5a28a36041f7",
+      "st_xml_blob_sha1": "7e1473ffb767fd37d81d4219269b85f1096df62c"
+    }
+  },
+  "primary_sources": {
+    "st_gpio_af_xml": {
+      "file": "mcu/IP/GPIO-STM32H747_gpio_v1_0_Modes.xml",
+      "commit": "45c04599e2e0a788c5ed9b6218dc5a28a36041f7",
+      "blob_sha1": "9b232549b3349e8720b398b67895776805c474c0"
+    },
+    "nuttx_dmamux_header": {
+      "repo": "PX4/NuttX",
+      "commit": "886acbbdb4f061e5c0ce1a76afbcfa7cb7df9849",
+      "path": "arch/arm/src/stm32h7/hardware/stm32h7x3xx_dmamux.h"
+    },
+    "st_datasheet": "DS12110 Rev 11 (2026-01)",
+    "st_reference_manual": "RM0433 Rev 9 (2026-10-02)"
+  },
+  "legacy_conflicts_status_in_candidate_d": {
+    "C-01_TIM8_HRT": "RESOLVED_IN_CANDIDATE_D (Internal ESCs moved to TIM1 CH1..4; TIM8 kept 100% free for PX4 HRT)",
+    "C-02_ADC3_10CH_BOTTLENECK": "RESOLVED_IN_CANDIDATE_D (Motor BEMF/ISENSE moved to 4 ESC MCUs; FC uses 4ch ADC1 only)",
+    "C-03_PA0_PA1_ADC": "AVOIDED_IN_CANDIDATE_D (PA0/PA1 left spare on 100p; FC ADC uses PA2/PA3/PC0/PC1 on ADC1)",
+    "C-04_PA9_M1_PWM_B": "RESOLVED_IN_CANDIDATE_D (PA9 dedicated to USB_OTG_FS_VBUS; ESC2_DSHOT on PE11 TIM1_CH2)",
+    "C-05_TIM3_TIM4_NO_BREAK": "NOT_APPLICABLE_TO_FC (FC emits DShot only; power-stage shutdown is independent hardware in CP13-02)",
+    "C-06_DMA_UNASSIGNED": "CANDIDATE_ALLOCATED_16_OF_16 (Zero stream conflict; D-Cache/MPU & 3FW build verification remain open)",
+    "C-07_IRQ_PRIORITIES": "EXTI_UNIQUE_9_LINES_NVIC_TBD (All 9 EXTI lines unique; per-FW NVIC priority tuning remains open)",
+    "C-08_USB_VBUS_DUAL_PINS": "OPEN_FOR_CP13_02_CP13_03 (PA9 USB_OTG_FS_VBUS and PD2 USB_VBUS_PRESENT electrical circuit review open)"
+  },
+  "o26_multi_motor_and_dual_dcu_readiness": {
+    "internal_escs": 4,
+    "aux_pwm_dshot_outputs": [
+      "PD12 (TIM4_CH1)",
+      "PD13 (TIM4_CH2)",
+      "PD14 (TIM4_CH3)",
+      "PD15 (TIM4_CH4)"
+    ],
+    "can_buses": [
+      "FDCAN1 (PD0/PD1: DroneCAN / Ext ESC)",
+      "FDCAN2 (PB12/PB13: Inter-DCU / 2nd CAN)"
+    ],
+    "dual_dcu_interlock_pins": [
+      "PD10 (EXT_INTERLOCK_OUT)",
+      "PD11 (EXT_INTERLOCK_IN / EXTI11)"
+    ],
+    "dual_dcu_uart_option": [
+      "PE8 (UART7_TX_DUAL_AUX)",
+      "PE7 (UART7_RX_ESC_TELEM)"
+    ],
+    "caveat": "Hardware interface reservation only; Dual-DCU power isolation/OR-ing and safety interlock circuit are evaluated in CP13-02; dual-FC redundant firmware is not required for initial release."
+  }
+}

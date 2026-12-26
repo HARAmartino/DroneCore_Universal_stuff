@@ -212,3 +212,11 @@ R-001 統合比較（`COMPARISON.md`）の4論点および多発機・2台運用
 - **O-26（多発機・2台運用余地）**: 内蔵4系統を維持しつつ、外付けESC拡張用の予備AUX出力（PWM/DShot×4ch等）・FDCAN（DroneCAN）、および **DCU 2台運用（オクタ化／冗長化）をハードウェア的に可能にしておく** 配慮（ボード間通信・外部安全インターロック・電源逆流防止等）を G1/G8/CP-07 の検討項目へ組み込む（初期の二重冗長専用FW開発は必須としない）。
 - 旧原本・旧v0.3ピン表・旧BOM・R-001報告/COMPARISON・`research_open_items.json`（RISK-12 `open`）は保全。G1〜G8未合格、製造・通電・飛行HOLD。次は `CP13-01`（候補D向け 100p/144p H743 資源・AUX/FDCAN/インターロック割当）および `CP13-02`（独立ハードウェア安全遮断・ゲートドライバ比較・2台連携ハードウェア要件）から順次実施する。
 
+## CP13-01 候補D（100ピン/144ピン）H743資源割当レビュー（2026-12-26）
+`81c5366` を `origin/main` へ push した上で、[CP13-01 候補D資源レビュー](firmware/dcu/h743-candidate-d-review/README.md)（`board_definition_candidate_d.json`, `pinout_candidate_d_100p_144p.csv`, `dma_tim_irq_allocation_candidate_d.csv`, 7自動検査）を作成し、4設計成果物を `artifact_manifest.json` へ登録、`scripts/validate_repository.py` へ接続した。
+- ST公式 `STM32_open_pin_data`（`45c04599...`: `STM32H743VITx.xml`, `STM32H743ZITx.xml`, `GPIO-STM32H747_gpio_v1_0_Modes.xml`）および固定 `PX4/NuttX` `stm32h7x3xx_dmamux.h`（`886acbbd...`）と照合し、**LQFP100（`STM32H743VIT6`、82 I/O）に全73信号が競合ゼロで収まること（予備9 I/O）**、および LQFP144（`STM32H743ZIT6`、114 I/O）が100%互換上位構成（予備41 I/O）であることを確認。
+- 内部ESC×4を `TIM1 CH1..4`、O-26 外部AUX×4を `TIM4 CH1..4` に配置し、**`TIM8` を PX4 HRT 用に完全フリー化（C-01解消）**。FC側アナログは **`ADC1` 4ch のみ（C-02解消、`PC2_C`/`PC3_C` 回避）**、`PA9` を USB VBUS 専用化（C-04解消）。O-26 向けに `FDCAN1`/`FDCAN2`・`UART7`・`EXT_INTERLOCK_OUT/IN` を確保。
+- DMA1/DMA2 全16ストリーム（`TIM1_CH1..4` BDShot 4ストリーム、`TIM4_UP`、`SPI1`/`SPI4`/`SPI3`、`ADC1`、`USART1/2/3`）と9 EXTIライン（0/3/4/5/8/9/11/13/15）を重複ゼロで候補割当。`BDMA` 8ch は予備温存。
+- `buildable=false`・`review_only=true`、旧 `h743-review`・旧v0.3表・G1〜G8未合格・製造/通電/飛行 HOLD を維持。残件は D-Cache/MPU・NVIC優先度・実ビルド（`CP13-04`）と独立安全遮断・2台電源/インターロック回路（`CP13-02`）。次は `CP13-02`。
+
+

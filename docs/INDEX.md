@@ -69,3 +69,6 @@
 
 - [ADR-013 候補D第一基準・X500 v2基準・価格段階分離・GPL-3.0・多発/2台余地](adr/ADR-013-architecture-d-x500-pricing-gpl.md) / [CP-13 候補D統合設計計画](exec-plans/active/CP13_CANDIDATE_D_INTEGRATED_DESIGN.md)。O-22〜26のオーナー判断を反映した次工程の設計・検証計画（採用承認・技術合格ではない）。
 
+- [CP13-01 DCU 候補D（100p/144p）資源割当レビュー](../firmware/dcu/h743-candidate-d-review/README.md) / [ボード定義JSON](../firmware/dcu/h743-candidate-d-review/board_definition_candidate_d.json) / [73ピン割当CSV](../firmware/dcu/h743-candidate-d-review/pinout_candidate_d_100p_144p.csv) / [DMA・TIM・EXTI割当CSV](../firmware/dcu/h743-candidate-d-review/dma_tim_irq_allocation_candidate_d.csv)。ST固定XMLと固定NuttXによるLQFP100/144両対応の競合ゼロ候補表（`buildable=false`、G1/実機/安全合格ではない）。
+
+

@@ -19,7 +19,10 @@
 | CP13-04 | G1,G3 / DISC-05 / O-25 | **3FW（PX4/ArduPilot/Betaflight）＋ AM32（GPL-3.0）固定版ビルドとDShot/BDShot DMA検証**: PX4 v1.16.0基準ビルドに続き、ArduPilot・Betaflight・AM32の公式固定版を選定し、H743 DShot/BDShot DMA構成とAM32 GPL-3.0配布要件（ソース提供・再書込み手順・5MCU書込みジグ/SWD・UARTパススルー）を整理。 | 固定版台帳、各FWのビルド再現手順/ログ、GPL-3.0配布チェックリスト |
 | CP13-05 | G6 / DISC-06 / O-24 | **100〜150 USD 主力目標の同条件BOM・量産費検証**: 候補Dの部品（ESC MCU×4、ゲートドライバ×4、20Aパワー段、安全回路、コネクター、充電/電源、センサー、無線）と裸PCB・PCBA・5MCU書込み/FCT費を CP-03 形式へ統合し、100/1000枚時の製造原価と 100〜150 USD 販売価格の採算性を検証。 | 統合BOM v0.3（候補D基準）、採算性感度表、未確認費目リスト |
 
-## 3. 制約・保全・取消
+## 3. 進捗ログ
+- **2026-12-26 `CP13-01`（完了・レビュー用静的割当）**: [候補D資源レビュー](../../../firmware/dcu/h743-candidate-d-review/README.md)（73ピン割当CSV・TIM/ADC/DMA/EXTI割当CSV・ボード定義JSON・7自動検査）を作成。ST公式 XML（`STM32H743VITx.xml`/`STM32H743ZITx.xml`/`GPIO-STM32H747_gpio_v1_0_Modes.xml`）および固定 NuttX `stm32h7x3xx_dmamux.h` と照合し、**LQFP100（`STM32H743VIT6`、82 I/O）に全73信号（DShot×4、AUX×4、FDCAN1/2、5 UART、2 IMU、2 I2C、SPI3ログ、USB、4ch ADC1、独立安全、2台連携インターロック）が競合ゼロ（予備9 I/O）で収まること**、および LQFP144（`H743ZIT6`）が100%互換上位構成（予備41 I/O）であることを確認。旧競合 C-01（`TIM8`-HRT）・C-02（`ADC3` 10ch集中）・C-04（`PA9`）を解消し、DMA1/2 16/16ストリームと9 EXTIラインを重複ゼロで候補割当した。D-Cache/MPU・NVIC優先度・実ビルド（`CP13-04`）とUSB VBUS/2台電源安全回路（`CP13-02`）は次工程。
+
+## 4. 制約・保全・取消
 - 旧 v0.1 要件原本・旧 v0.3 ピン表・旧 BOM・R-001 報告原本および `COMPARISON.md` は保全する。
 - 成果物は `scripts/validate_repository.py` で静的整合を確認し、必要な固定設計成果物を `project/artifact_manifest.json` へ登録する。
 - 取消は本計画および新規追加ファイルの通常 `git revert` で行い、既存履歴を破棄しない。

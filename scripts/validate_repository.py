@@ -236,7 +236,8 @@ def check_manufacturing_cost():
 
 def check_dcu_resource_audit():
     subprocess.run([sys.executable, str(ROOT / "firmware/dcu/h743-review/scripts/test_dcu_resource_audit.py")], check=True)
-    print("DCU resource audit: table consistency only; no DMA/IRQ allocation or hardware approval")
+    subprocess.run([sys.executable, str(ROOT / "firmware/dcu/h743-candidate-d-review/scripts/test_candidate_d_resource_audit.py")], check=True)
+    print("DCU resource audit: table consistency only; no hardware, build, or safety approval")
 
 CHECKS = {"repository":check_repository, "pinout":check_pinout,
           "bom":check_bom, "kicad":check_kicad, "requirements":check_requirements,
