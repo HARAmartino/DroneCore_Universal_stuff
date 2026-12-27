@@ -233,6 +233,13 @@ R-001 統合比較（`COMPARISON.md`）の4論点および多発機・2台運用
 - **CP13-05（100〜150 USD 採算性・BOM v0.3）**: [docs/research/CP13_05_CANDIDATE_D_BOM_COST_ANALYSIS.md](docs/research/CP13_05_CANDIDATE_D_BOM_COST_ANALYSIS.md) と `cp13_05_candidate_d_bom_v0.3.csv`（`bom_compare.py` 合格）を作成。1,000枚時の既知主要IC部分和は **7,498.51 JPY（約\$49.99）**。150円・60%配分で **150 USD 目標なら残余予算 6,001 JPY（\$40.01）**、**100 USD 目標なら 1,501 JPY（\$10.01）** と算出。
 - **状態**: `CP13-01`〜`05` のAI机上設計・検証パッケージ完了。G1〜G8未合格、製造・通電・飛行 **HOLD**、人間によるゼロベース再設計（O-06）前提を維持。次はオーナー判断ゲート（100p vs 144pパッケージ、130〜150 USD帯許容 vs 機能削減、v0.2要件書確定、KiCad正式回路/PCB着手または人間再設計開始、O-09ライセンス/公開時期）。
 
+## ADR-014 初期主力基準構成の確定（O-28〜29 / 4-bit microSD 反映、2026-12-27）
+オーナー判断（O-28〜29）に基づき、[ADR-014](docs/adr/ADR-014-mainline-baseline-100p-drv8329-microsd-130-150usd.md) を作成し、[OWNER_DECISIONS.md](docs/OWNER_DECISIONS.md)、[REQUIREMENTS_CURRENT.md](docs/REQUIREMENTS_CURRENT.md)、[DECISIONS.md](docs/DECISIONS.md)、[INDEX.md](docs/INDEX.md)、および [firmware/dcu/h743-candidate-d-review/](firmware/dcu/h743-candidate-d-review/README.md) を同期した。
+- **O-28**: 初期主力は現行フル仕様を維持し、目標販売価格帯を **130〜150 USD 帯** とする。
+- **O-29**: 初期主力の基準構成を **`STM32H743VIT6`（LQFP100）＋ `STM32G071`×4（AM32 GPL-3.0）＋ `TI DRV8329`×4** とし、ログ媒体を **4-bit microSD（`SDMMC1`：`PC8..12`, `PD2` + `SD_DETECT` `PB4`）単独** へ更新（旧 `SPI3` NOR Flash を置換）。LQFP100 で **76使用 / 予備 6 I/O**、9独立EXTI（0/3/4/5/8/10/11/13/15）、`SDMMC1` 内蔵 IDMA により `DMA2` 2ストリーム解放（14/16使用・2予備）。
+- `artifact_manifest.json` の4ファイルハッシュを同期。G1〜G8未合格、製造・通電・飛行 **HOLD**、人間再設計（O-06）前提を維持。次はフェーズ3（v0.2要件書統合・参考回路設計または人間再設計開始・O-09ライセンス/公開時期）のオーナー判断。
+
+
 
 
 

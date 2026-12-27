@@ -9,30 +9,28 @@
 
 ## 1. 結論（DISC-03 / G1 / O-26）
 
-1. **LQFP100（`STM32H743VIT6`、14×14 mm、82 I/O）に DCU 候補D の全必須機能＋O-26 拡張余地が競合ゼロで収まる（使用 73 I/O / 予備 9 I/O）。**
+1. **LQFP100（`STM32H743VIT6`、14×14 mm、82 I/O）に DCU 候補D の全必須機能＋O-26 拡張余地＋O-29 4-bit microSD が競合ゼロで収まる（使用 76 I/O / 予備 6 I/O）。**
    - 内部ESC DShot/BDShot×4（`TIM1 CH1..4`）
    - 外部AUX PWM/DShot×4（`TIM4 CH1..4` — ヘキサ/オクタ5〜8基外付けESC・サーボ用、O-26）
    - 2系統IMU（`SPI1` + `SPI4`、各専用CS・独立EXTI DRDY）
    - 2系統I2C（`I2C1` センサー用、`I2C2` PD/充電/BMS用）
    - 5系統UART（`USART1` RC、`USART2` ESP32-C5、`USART3` GNSS、`USART6` 拡張/LTE・5G、`UART7` ESCテレメトリRX／2台DCU連携）
    - **2系統FDCAN**（`FDCAN1` DroneCAN/外付けESC、`FDCAN2` 2台DCU間通信/冗長CAN、O-26）
-   - ログ用 `SPI3`（NOR Flash）、USB OTG FS、4ch `ADC1`（VBAT/IBAT/基板温度/ESC温度）
+   - **ログ用 4-bit microSD（`SDMMC1`：`PC8..PC12`, `PD2` ＋ `SD_DETECT` `PB4`、O-29 / ADR-014）**、USB OTG FS、4ch `ADC1`（VBAT/IBAT/基板温度/ESC温度）
    - 独立ハードウェア安全I/F（`ARM_REQ` / `SAFETY_HEARTBEAT` / `SAFETY_STATE_IN` / `ESC_FAULT_OR_N`）＋ **2台DCU安全インターロック**（`EXT_INTERLOCK_OUT` / `EXT_INTERLOCK_IN`、O-26）
-   - 充電・BMS状態 4本、ESP制御 3本、UI（`TIM12` Buzzer・安全スイッチ・ボタン・LED×2）
-   - 予備 9 I/O には `PE0`/`PE1`（`UART8`）、`PA0`/`PA1`（予備ADC1/TIM2/5/UART4）、`PA8`、`PA10`、`PB4`、`PC2_C`、`PC3_C` が残る。
-2. **LQFP144（`STM32H743ZIT6`、20×20 mm、114 I/O）は 73ピン核と 100% パッド名・AF 互換の上位構成（予備 41 I/O）。**
-   - 100ピンで足りない場合や、将来「4系統個別の `ESC1..4_FAULT_N`」「`SDMMC1` 4-bit microSD（`SPI3` と両立）」を追加したくなった場合の上位互換パッケージとして保持する。
-   - 基板面積・原価（O-03/O-24）の観点では **LQFP100（`STM32H743VIT6`、196 mm²）** を第一比較基準とする根拠が整った（最終採否は基板配線性・価格見積・人間再設計 O-06 で判断）。
+   - 充電・BMS状態 4本（`PA15` VBUS_PRESENT, `PD3` PD_CONTRACT_OK, `PA8` CHARGER_nINT EXTI8, `PA10` BMS_nALERT EXTI10）、ESP制御 3本、UI（`TIM12` Buzzer・安全スイッチ・ボタン・LED×2）
+   - 予備 6 I/O には `PE0`/`PE1`（`UART8`）、`PA0`/`PA1`（予備UART4/TIM5/ADC1/USART2フロー制御）、`PC2_C`、`PC3_C` が残る。
+2. **LQFP144（`STM32H743ZIT6`、20×20 mm、114 I/O）は 76ピン核と 100% パッド名・AF 互換の上位構成（予備 38 I/O）。**
+   - 基板面積・原価（O-03/O-28/O-29）の観点で **LQFP100（`STM32H743VIT6`、196 mm²）** を初期主力の基準構成として確定（[ADR-014](../../../docs/adr/ADR-014-mainline-baseline-100p-drv8329-microsd-130-150usd.md)）。
 3. **旧候補A監査（`h743-review`）の主要競合 C-01〜C-05 が構造的に解消した。**
    - **C-01（`TIM8`-HRT 競合）解消**: 内部ESCを `TIM1 CH1..4` に集約し、**`TIM8` を PX4 HRT 用に完全フリー**とした。
    - **C-02（`ADC3` 10入力集中）解消**: モーター相電圧/相電流を4個のESC MCU側へ分離したことで、FC側アナログ入力は **`ADC1` のみ4チャネル** となり、`PC2_C`/`PC3_C` アナログスイッチ経路も回避した。
    - **C-03（`PA0`/`PA1` ADC記載差）回避**: `PA0`/`PA1` は予備とし、FC計測は `PA2`/`PA3`/`PC0`/`PC1`（すべて `ADC1_INP`）を使用。
    - **C-04（`PA9` USB/PWM競合）解消**: `PA9` は `USB_OTG_FS_VBUS` 専用、`ESC2_DSHOT` は `PE11`（`TIM1_CH2`）。
    - **C-05（`TIM3`/`TIM4` ブレーク欠如）非該当**: FCはDShot指令のみを出力し、パワー段遮断は独立ハードウェア（`CP13-02`）が担う。
-4. **DMA1/DMA2 全16ストリームおよび EXTI 9系統を競合ゼロで候補割当した。**
-   - `DMA1`（Stream 0〜7）＋ `DMA2`（Stream 0〜7）＝ 計 16/16 ストリームを重複なく割当（`TIM1_CH1..4` 4ストリームで Bidirectional DShot 対応、`TIM4_UP` 1ストリームで AUX DShot 対応、IMU1/2・SPI3・ADC1・RC/ESP/GNSS UART すべて専用DMA）。
-   - `BDMA`（D3ドメイン 8ch）と `MDMA` は未使用予備として温存。
-   - 全9本の割込み入力（`IMU1_DRDY`, `IMU2_DRDY`, `ESC_FAULT_OR_N`, `CHARGER_nINT`, `BMS_nALERT`, `EXT_INTERLOCK_IN`, `USER_BTN`, `USER_SAFE_SWITCH`, `SAFETY_STATE_IN`）を重複のない独立 EXTI ライン（0/3/4/5/8/9/11/13/15）へ配置。
+4. **DMA1/DMA2 14/16ストリーム（2ストリーム予備）＋ `SDMMC1` 専用 IDMA および EXTI 9系統を競合ゼロで候補割当した。**
+   - `SDMMC1` 内蔵 IDMA の採用により、`DMA2_Stream1`/`DMA2_Stream2` の2ストリームが新たに解放され、DMA1/2 は **14/16 使用・2ストリーム予備** となった。`BDMA`（8ch）と `MDMA` も未使用予備として温存。
+   - 全9本の割込み入力を重複のない独立 EXTI ライン（0/3/4/5/8/10/11/13/15）へ配置。
 
 ---
 

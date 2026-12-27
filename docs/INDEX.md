@@ -79,6 +79,9 @@
 
 - [CP13-05 候補D 100〜150 USD 採算性・BOM v0.3分析](research/CP13_05_CANDIDATE_D_BOM_COST_ANALYSIS.md) / [統合BOM v0.3](../design_data/cp13_05_candidate_d_bom_v0.3.csv) / [36条件販売価格感度CSV](../design_data/cp13_05_sale_price_sensitivity.csv)。1,000枚時既知IC部分和 7,498.51 JPY（正式見積・完成原価未確定、G6未合格）。
 
+- [ADR-014 初期主力基準構成の確定](adr/ADR-014-mainline-baseline-100p-drv8329-microsd-130-150usd.md)（O-28〜29：`H743VIT6` LQFP100 + `G071`×4 + `DRV8329`×4 + 4-bit microSD単独 + 130〜150 USD帯）。
+
+
 
 
 

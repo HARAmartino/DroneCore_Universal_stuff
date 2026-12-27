@@ -32,8 +32,10 @@
 | O-25 | ESCファームウェアは AM32 等の GPL-3.0 前提で進める（工場出荷時書込み・配布時のソースコード提供・再書込み手順公開を含む）。 | O-09と整合。FC/ESCの既存OSS資産を活用しやすい。ハードウェア原本の具体ライセンス種別（CERN-OHL等）・商標・Privateリポジトリ公開操作は別途承認を維持。 | CONFIRMED |
 | O-26 | 多発機（ヘキサ/オクタ）向けの外付けESC拡張余地（AUX PWM/DShot・FDCAN）を意識し、さらに DCU 2台運用（オクタ化／冗長化）をハードウェア的に可能にしておく。 | 内蔵ESCは4系統（クアッド標準）を維持しつつ、G1/G8/CP-07でAUX出力・FDCAN・外部安全インターロック・電源逆流防止等の物理的余地を検討。初期の二重冗長専用FW開発や単体原価・安全を損なう過剰回路の無条件搭載は必須とせずトレードオフを検証。 | CONFIRMED_DESIGN_PREFERENCE |
 | O-27 | 将来的に低価格版（30 USD級）・1S/2S対応版・クアッドコプター特化型などの用途別派生製品を作りやすくしておく（現状の主力方針で問題なければ維持）。 | O-19/20/24の具体化。候補Dの内部DShot境界を維持し、回路・ブロック設計を「コア層（FC/DShot×4/基本安全）」と「差し替え・間引き可能層（パワー段電圧電流クラス/PD充電/2nd IMU/無線/AUX/FDCAN2/2台連携）」に分離して派生しやすい構造を保つ。主力の必須要件・安全ゲートは緩和しない。 | CONFIRMED_DESIGN_PREFERENCE |
+| O-28 | 初期主力は現行フル仕様を維持し、販売価格目標を 130〜150 USD 帯とする。 | O-24の具体化。CP13-05の採算性感度を踏まえ、100 USDちょうどを狙うための初期機能削減は行わない。達成・正式見積は未証明。 | CONFIRMED_TARGET |
+| O-29 | 初期主力の基準構成を `STM32H743VIT6`（LQFP100）＋ `STM32G071`×4 ＋ `TI DRV8329`×4 とし、ログ媒体は 4-bit microSD（`SDMMC1`）単独とする。 | [ADR-014](adr/ADR-014-mainline-baseline-100p-drv8329-microsd-130-150usd.md)。旧案の `SPI3` NOR Flash を置換し、76使用/予備6 I/O・DMA2 2本解放。正式回路・人間ゼロベース再設計（O-06）の基準構成であり、G1〜G8未合格・製造/通電/飛行HOLDは維持。 | CONFIRMED |
 
-後続回答の原文は [PRODUCT_VISION.md](PRODUCT_VISION.md) 対話3-4・4・4-2・4-3・5・5-2・5-3・5-4・5-5・6・6-2・7・7-2・7-3・7-4・7-5・8、現行要件差分は [REQUIREMENTS_CURRENT.md](REQUIREMENTS_CURRENT.md)、[ADR-010](adr/ADR-010-multi-firmware-20a.md)、[ADR-013](adr/ADR-013-architecture-d-x500-pricing-gpl.md) を参照。
+後続回答の原文は [PRODUCT_VISION.md](PRODUCT_VISION.md) 対話3-4・4・4-2・4-3・5・5-2・5-3・5-4・5-5・6・6-2・7・7-2・7-3・7-4・7-5・8、現行要件差分は [REQUIREMENTS_CURRENT.md](REQUIREMENTS_CURRENT.md)、[ADR-010](adr/ADR-010-multi-firmware-20a.md)、[ADR-013](adr/ADR-013-architecture-d-x500-pricing-gpl.md)、[ADR-014](adr/ADR-014-mainline-baseline-100p-drv8329-microsd-130-150usd.md) を参照。
 
 ## 本人の回答記録（2026-12-14）
 

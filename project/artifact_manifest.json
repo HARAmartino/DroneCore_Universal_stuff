@@ -620,22 +620,22 @@
     },
     {
       "path": "firmware/dcu/h743-candidate-d-review/README.md",
-      "git_blob_sha1": "a28adf5b8705de9c1569f4abd1d195ad057a8606",
+      "git_blob_sha1": "208f9ed63a7566e0af056a10d46855360831bf82",
       "status": "resource_audit_review_only"
     },
     {
       "path": "firmware/dcu/h743-candidate-d-review/board_definition_candidate_d.json",
-      "git_blob_sha1": "2df8045b669027dafffe9407dab9304889f1855e",
+      "git_blob_sha1": "6ec9cd477429eee90e01b84af41fc2f4c09ced76",
       "status": "resource_audit_review_only"
     },
     {
       "path": "firmware/dcu/h743-candidate-d-review/pinout_candidate_d_100p_144p.csv",
-      "git_blob_sha1": "cdaed1997078d2b627fc47d01b63a65d6f3bb722",
+      "git_blob_sha1": "dffee92db7a873d9363565bcf95abd40b692fd1a",
       "status": "resource_audit_review_only"
     },
     {
       "path": "firmware/dcu/h743-candidate-d-review/dma_tim_irq_allocation_candidate_d.csv",
-      "git_blob_sha1": "18c7de36479b614cbcef2034cffe4ce309502681",
+      "git_blob_sha1": "075fc5a5ec60bba2f2ebb781fc11688bb6edac48",
       "status": "resource_audit_review_only"
     },
     {

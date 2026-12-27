@@ -12,3 +12,6 @@ ADR-001～007は要件定義書の決定履歴を参照。
 
 [ADR-013](adr/ADR-013-architecture-d-x500-pricing-gpl.md) — R-001比較に基づく候補D第一基準化、X500 v2基準、100〜150 USD主力集中（30 USD分離）、GPL-3.0 ESC FW前提、多発/2台運用ハードウェア余地（O-22〜26）。
 
+[ADR-014](adr/ADR-014-mainline-baseline-100p-drv8329-microsd-130-150usd.md) — 初期主力基準構成の確定（`H743VIT6` LQFP100 + `G071`×4 + `DRV8329`×4 + 4-bit microSD単独 + 130〜150 USD帯、O-28〜29）。
+
+

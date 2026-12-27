@@ -3,13 +3,16 @@
   "review_only": true,
   "buildable": false,
   "architecture_candidate": "Candidate_D_FC_H743_plus_4x_ESC_MCU_DShot",
-  "adr_basis": "docs/adr/ADR-013-architecture-d-x500-pricing-gpl.md",
+  "adr_basis": "docs/adr/ADR-014-mainline-baseline-100p-drv8329-microsd-130-150usd.md",
   "owner_decisions": [
     "O-22",
     "O-23",
     "O-24",
     "O-25",
-    "O-26"
+    "O-26",
+    "O-27",
+    "O-28",
+    "O-29"
   ],
   "release_status": {
     "manufacturing": "HOLD",
@@ -22,14 +25,11 @@
       "part": "STM32H743VIT6",
       "package": "LQFP100 (14x14 mm)",
       "total_io": 82,
-      "used_io": 73,
-      "spare_io": 9,
+      "used_io": 76,
+      "spare_io": 6,
       "spare_pads": [
         "PA0",
         "PA1",
-        "PA10",
-        "PA8",
-        "PB4",
         "PC2_C",
         "PC3_C",
         "PE0",
@@ -42,8 +42,8 @@
       "part": "STM32H743ZIT6",
       "package": "LQFP144 (20x20 mm)",
       "total_io": 114,
-      "used_io": 73,
-      "spare_io": 41,
+      "used_io": 76,
+      "spare_io": 38,
       "superset_upgrade_notes": [
         "100% pad-name and AF compatible with the 73-pin LQFP100 core map",
         "41 spare I/O allow optional individual ESC1..4_FAULT_N, dedicated SDMMC1 4-bit microSD, extra SPI/I2C/UART"
@@ -97,5 +97,18 @@
       "PE7 (UART7_RX_ESC_TELEM)"
     ],
     "caveat": "Hardware interface reservation only; Dual-DCU power isolation/OR-ing and safety interlock circuit are evaluated in CP13-02; dual-FC redundant firmware is not required for initial release."
+  },
+  "storage_media_o29": {
+    "type": "4-bit microSD (SDMMC1) only",
+    "pins": [
+      "PC8 (D0)",
+      "PC9 (D1)",
+      "PC10 (D2)",
+      "PC11 (D3)",
+      "PC12 (CK)",
+      "PD2 (CMD)",
+      "PB4 (SD_DETECT)"
+    ],
+    "dma": "Dedicated SDMMC1 internal IDMA (frees DMA2_Stream1 and DMA2_Stream2)"
   }
 }

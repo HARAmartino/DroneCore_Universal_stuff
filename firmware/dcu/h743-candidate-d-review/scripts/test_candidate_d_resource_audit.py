@@ -33,8 +33,8 @@ class CandidateDResourceAuditTests(unittest.TestCase):
             {"manufacturing": "HOLD", "energization": "HOLD", "flight": "HOLD"},
         )
 
-    def test_73_pins_unique_on_lqfp100_and_lqfp144(self):
-        self.assertEqual(len(self.pins), 73)
+    def test_76_pins_unique_on_lqfp100_and_lqfp144_with_microsd(self):
+        self.assertEqual(len(self.pins), 76)
         pads = [r["pad"] for r in self.pins]
         sigs = [r["signal_name"] for r in self.pins]
         p100 = [int(r["lqfp100_pin"]) for r in self.pins]
@@ -51,6 +51,9 @@ class CandidateDResourceAuditTests(unittest.TestCase):
         self.assertEqual(p_zi["used_io"] + p_zi["spare_io"], p_zi["total_io"])
         self.assertEqual(p_vi["total_io"], 82)
         self.assertEqual(p_zi["total_io"], 114)
+        # O-29: 4-bit SDMMC1 microSD + SD_DETECT present
+        sd_sigs = {"SDMMC1_D0", "SDMMC1_D1", "SDMMC1_D2", "SDMMC1_D3", "SDMMC1_CK", "SDMMC1_CMD", "SD_DETECT"}
+        self.assertTrue(sd_sigs <= set(sigs))
 
     def test_exti_lines_are_unique(self):
         exti_rows = [r for r in self.pins if r["exti_line"]]
@@ -87,15 +90,22 @@ class CandidateDResourceAuditTests(unittest.TestCase):
         }
         self.assertTrue(required_o26 <= sigs)
 
-    def test_16_dma_streams_unique_and_valid(self):
+    def test_16_dma_streams_unique_and_sdmmc1_idma(self):
         dma_rows = [r for r in self.res if r["resource_type"] == "DMA"]
         self.assertEqual(len(dma_rows), 16)
         ids = [r["resource_id"] for r in dma_rows]
         self.assertEqual(len(ids), len(set(ids)))
         expected = {f"DMA{d}_Stream{s}" for d in (1, 2) for s in range(8)}
         self.assertEqual(set(ids), expected)
-        for r in dma_rows:
+        assigned = [r for r in dma_rows if r["status"] == "assigned_candidate"]
+        free = [r for r in dma_rows if r["status"] == "reserved_free"]
+        self.assertEqual(len(assigned), 14)
+        self.assertEqual(len(free), 2)
+        for r in assigned:
             self.assertTrue(r["dmamux_or_irq"].startswith("DMAMUX1="))
+        idma = [r for r in self.res if r["resource_type"] == "IDMA"]
+        self.assertEqual(len(idma), 1)
+        self.assertEqual(idma[0]["resource_id"], "SDMMC1_IDMA")
 
 
 if __name__ == "__main__":

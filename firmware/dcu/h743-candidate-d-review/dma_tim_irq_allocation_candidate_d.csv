@@ -13,8 +13,8 @@ DMA1_Stream5,DMA,SPI1_RX (IMU1),DMAMUX1=37,DMA1_S5,3FW_SPI1_IMU1,assigned_candid
 DMA1_Stream6,DMA,SPI1_TX (IMU1),DMAMUX1=38,DMA1_S6,3FW_SPI1_IMU1,assigned_candidate,NONE,High-rate IMU1 sampling (4-8 kHz); D2 SRAM DMA buffer
 DMA1_Stream7,DMA,SPI4_RX (IMU2),DMAMUX1=83,DMA1_S7,3FW_SPI4_IMU2,assigned_candidate,NONE,High-rate IMU2 sampling (4-8 kHz); D2 SRAM DMA buffer
 DMA2_Stream0,DMA,SPI4_TX (IMU2),DMAMUX1=84,DMA2_S0,3FW_SPI4_IMU2,assigned_candidate,NONE,High-rate IMU2 sampling (4-8 kHz); D2 SRAM DMA buffer
-DMA2_Stream1,DMA,SPI3_RX (LOG NOR Flash),DMAMUX1=61,DMA2_S1,3FW_SPI3_LOG,assigned_candidate,NONE,Blackbox/ULog NOR flash read
-DMA2_Stream2,DMA,SPI3_TX (LOG NOR Flash),DMAMUX1=62,DMA2_S2,3FW_SPI3_LOG,assigned_candidate,NONE,Blackbox/ULog NOR flash write
+DMA2_Stream1,DMA,"Spare (freed by SDMMC1 IDMA, O-29)",DMAMUX1=UNASSIGNED,DMA2_S1,Spare,reserved_free,NONE,Freed when SPI3 NOR was replaced by SDMMC1 dedicated IDMA
+DMA2_Stream2,DMA,"Spare (freed by SDMMC1 IDMA, O-29)",DMAMUX1=UNASSIGNED,DMA2_S2,Spare,reserved_free,NONE,Freed when SPI3 NOR was replaced by SDMMC1 dedicated IDMA
 DMA2_Stream3,DMA,ADC1 (4ch Power/Temp scan),DMAMUX1=9,DMA2_S3,3FW_ADC1,assigned_candidate,C-02_RESOLVED,Circular scan of 4 ADC1 channels
 DMA2_Stream4,DMA,USART1_RX (RC CRSF/SBUS),DMAMUX1=41,DMA2_S4,3FW_USART1_RC,assigned_candidate,NONE,Low-latency RC receiver DMA
 DMA2_Stream5,DMA,USART2_RX (ESP32-C5 Wi-Fi/BLE),DMAMUX1=43,DMA2_S5,3FW_USART2_ESP,assigned_candidate,NONE,High-throughput wireless link RX
@@ -25,8 +25,9 @@ EXTI0,EXTI,USER_SAFE_SWITCH (PB0),EXTI0_IRQn,NONE,3FW_UI_Safety,assigned_candida
 EXTI3,EXTI,IMU2_DRDY (PE3),EXTI3_IRQn,NONE,3FW_SPI4_IMU2,assigned_candidate,NONE,Unique EXTI3; high priority sensor DRDY
 EXTI4,EXTI,IMU1_DRDY (PC4),EXTI4_IRQn,NONE,3FW_SPI1_IMU1,assigned_candidate,NONE,Unique EXTI4; high priority sensor DRDY
 EXTI5,EXTI,ESC_FAULT_OR_N (PC5),EXTI9_5_IRQn,NONE,DCU_Safety_HW_If,assigned_candidate,NONE,Unique EXTI5; hardware fault notification (not sole shutdown path)
-EXTI8,EXTI,CHARGER_nINT (PC8),EXTI9_5_IRQn,NONE,DCU_Power_Mgmt,assigned_candidate,NONE,Unique EXTI8; charger interrupt
-EXTI9,EXTI,BMS_nALERT (PC9),EXTI9_5_IRQn,NONE,DCU_Power_Mgmt,assigned_candidate,NONE,Unique EXTI9; BMS alert interrupt
+EXTI8,EXTI,CHARGER_nINT (PA8),EXTI9_5_IRQn,NONE,DCU_Power_Mgmt,assigned_candidate,NONE,Unique EXTI8; charger interrupt
+EXTI10,EXTI,BMS_nALERT (PA10),EXTI15_10_IRQn,NONE,DCU_Power_Mgmt,assigned_candidate,NONE,Unique EXTI10; BMS alert interrupt (relocated from PC9 for SDMMC1)
 EXTI11,EXTI,EXT_INTERLOCK_IN (PD11),EXTI15_10_IRQn,NONE,DCU_Dual_Safety_If,assigned_candidate,O-26_READY,Unique EXTI11; external/Dual-DCU safety interlock input
 EXTI13,EXTI,USER_BTN (PC13),EXTI15_10_IRQn,NONE,3FW_UI,assigned_candidate,NONE,Unique EXTI13; user button
 EXTI15,EXTI,SAFETY_STATE_IN (PE15),EXTI15_10_IRQn,NONE,DCU_Safety_HW_If,assigned_candidate,NONE,Unique EXTI15; hardware safety latch readback
+SDMMC1_IDMA,IDMA,"4-bit microSD (PC8..12, PD2)",SDMMC1_IRQn (dedicated IDMA),SDMMC1_INTERNAL_IDMA,3FW_SDMMC1_IDMA,assigned_candidate,O-29_MICROSD,Dedicated internal IDMA in D1 AXI domain; zero DMA1/DMA2 stream usage
