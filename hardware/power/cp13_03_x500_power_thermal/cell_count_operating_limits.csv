@@ -1,0 +1,5 @@
+cell_count,support_class,v_min_v,v_nom_v,v_max_v,per_esc_cont_airflow_a,per_esc_burst_10s_a,total_cont_a,total_burst_10s_a,pd_60w_net_bat_w_typ,est_max_chg_a_at_vmax,airframe_examples,notes
+1S-2S,excluded_mainline,3.0,7.4,8.4,0.0,0.0,0.0,0.0,0.0,0.0,Tiny Whoop / <100g micro,Excluded from mainline by weight/voltage; O-27 future micro derivative
+3S,supported_candidate,9.0,11.1,12.6,12.0,20.0,48.0,80.0,49.5,3.93,devFrame 300 / 3-5 inch small quad,PD 60W typ 49.5W net / 12.6V = 3.93A max CC (subject to battery C-rate & BQ25756E limit)
+4S,primary_x500_benchmark,12.0,14.8,16.8,12.0,20.0,48.0,80.0,49.5,2.95,Holybro X500 v2 / devFrame 450 (O-23),"Primary benchmark: 12A/ch cont (airflow), 20A/ch 10s burst; PD 60W typ 2.95A @ 16.8V"
+6S,supported_derated_candidate,18.0,22.2,25.2,10.0,16.0,40.0,64.0,49.5,1.96,6S medium quad (derated current),O-23: 6S simultaneous 80A continuous NOT required; derated to 10A cont / 16A 10s burst pending G5

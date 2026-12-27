@@ -657,6 +657,61 @@
       "path": "hardware/safety/cp13_02_candidate_d_safety/dual_dcu_and_modular_boundaries.json",
       "git_blob_sha1": "78873cac5c50929a5de9ad3c20d61097d9e0baac",
       "status": "safety_review_only"
+    },
+    {
+      "path": "hardware/power/cp13_03_x500_power_thermal/README.md",
+      "git_blob_sha1": "14a27f6b07914ced5e6cf15d820ae2b39fd4fad9",
+      "status": "power_thermal_review_only"
+    },
+    {
+      "path": "hardware/power/cp13_03_x500_power_thermal/x500_power_thermal_envelope.csv",
+      "git_blob_sha1": "efc4743554ab92be16d9f2e1a057ddfeefdcdabb",
+      "status": "power_thermal_review_only"
+    },
+    {
+      "path": "hardware/power/cp13_03_x500_power_thermal/cell_count_operating_limits.csv",
+      "git_blob_sha1": "1a50b5df4f38641dbc19325512fe93765f4be2d1",
+      "status": "power_thermal_review_only"
+    },
+    {
+      "path": "hardware/power/cp13_03_x500_power_thermal/charging_and_vbus_review.json",
+      "git_blob_sha1": "db1a683d631bc9a23644c62b1cd75fc82e7b90f9",
+      "status": "power_thermal_review_only"
+    },
+    {
+      "path": "firmware/dcu/cp13_04_multi_fw_am32/README.md",
+      "git_blob_sha1": "0d4899187094fc280606d1bab3673604bfb0a30d",
+      "status": "firmware_review_only"
+    },
+    {
+      "path": "firmware/dcu/cp13_04_multi_fw_am32/pinned_fw_matrix.csv",
+      "git_blob_sha1": "e1cb7e7d7c496a1b422a4159c250fedf3b3c6dc6",
+      "status": "firmware_review_only"
+    },
+    {
+      "path": "firmware/dcu/cp13_04_multi_fw_am32/dshot_dma_3fw_compatibility.csv",
+      "git_blob_sha1": "8c90568a04beeed5cd34cb0152b6399ad84fa871",
+      "status": "firmware_review_only"
+    },
+    {
+      "path": "firmware/dcu/cp13_04_multi_fw_am32/gpl3_distribution_checklist.json",
+      "git_blob_sha1": "fc126bb2a63d910f361cbd5d97ce6fba8d37a7a7",
+      "status": "firmware_review_only"
+    },
+    {
+      "path": "design_data/cp13_05_candidate_d_bom_v0.3.csv",
+      "git_blob_sha1": "3e444be9d260cad772010778a976109bffd77865",
+      "status": "research_review_only"
+    },
+    {
+      "path": "design_data/cp13_05_sale_price_sensitivity.csv",
+      "git_blob_sha1": "578a89e1d13d7c59bf1f98bebe9ffc5b57fdc449",
+      "status": "research_review_only"
+    },
+    {
+      "path": "docs/research/CP13_05_CANDIDATE_D_BOM_COST_ANALYSIS.md",
+      "git_blob_sha1": "c98adc93c6a0150973825edc9cdd1911241f1d09",
+      "status": "research_review_only"
     }
   ]
 }

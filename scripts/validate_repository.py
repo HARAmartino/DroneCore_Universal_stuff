@@ -243,11 +243,25 @@ def check_cp13_02_safety():
     subprocess.run([sys.executable, str(ROOT / "hardware/safety/cp13_02_candidate_d_safety/scripts/test_cp13_02_safety_audit.py")], check=True)
     print("CP13-02 safety audit: structural review only; G8 not passed, release HOLD")
 
+def check_cp13_03_power():
+    subprocess.run([sys.executable, str(ROOT / "hardware/power/cp13_03_x500_power_thermal/scripts/test_cp13_03_power_thermal.py")], check=True)
+    print("CP13-03 power/thermal audit: analytical model check only; G4/G5 not passed, release HOLD")
+
+def check_cp13_04_multi_fw():
+    subprocess.run([sys.executable, str(ROOT / "firmware/dcu/cp13_04_multi_fw_am32/scripts/test_cp13_04_multi_fw.py")], check=True)
+    print("CP13-04 3FW/AM32 audit: pinned source & GPL-3.0 check only; DCU port unbuilt, G3 not passed")
+
+def check_cp13_05_bom_cost():
+    subprocess.run([sys.executable, str(ROOT / "scripts/test_cp13_05_bom_cost.py")], check=True)
+    print("CP13-05 BOM cost audit: partial IC arithmetic check only; formal quote & G6 not passed")
+
 CHECKS = {"repository":check_repository, "pinout":check_pinout,
           "bom":check_bom, "kicad":check_kicad, "requirements":check_requirements,
           "bom_comparison":check_bom_comparison, "research_audit":check_research_audit,
           "elf_evidence":check_elf_evidence, "manufacturing_cost":check_manufacturing_cost,
-          "dcu_resource_audit":check_dcu_resource_audit, "cp13_02_safety":check_cp13_02_safety}
+          "dcu_resource_audit":check_dcu_resource_audit, "cp13_02_safety":check_cp13_02_safety,
+          "cp13_03_power":check_cp13_03_power, "cp13_04_multi_fw":check_cp13_04_multi_fw,
+          "cp13_05_bom_cost":check_cp13_05_bom_cost}
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

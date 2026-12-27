@@ -73,5 +73,12 @@
 
 - [CP13-02 候補D ESC/ゲートドライバ比較・独立安全遮断・2台DCU/派生境界レビュー](../hardware/safety/cp13_02_candidate_d_safety/README.md) / [比較CSV](../hardware/safety/cp13_02_candidate_d_safety/esc_mcu_gate_driver_comparison.csv) / [FMEA・故障注入計画CSV](../hardware/safety/cp13_02_candidate_d_safety/fmea_and_fault_injection_plan.csv) / [2台・派生境界JSON](../hardware/safety/cp13_02_candidate_d_safety/dual_dcu_and_modular_boundaries.json)。`STM32G071` + `TI DRV8329`（`DRVOFF` ≤ 2.2 µs）第一安全比較基準、12故障モード、O-26/O-27境界（全件未実証、G8未合格・HOLD）。
 
+- [CP13-03 X500 v2基準 電力・熱・充電定格レビュー](../hardware/power/cp13_03_x500_power_thermal/README.md) / [損失CSV](../hardware/power/cp13_03_x500_power_thermal/x500_power_thermal_envelope.csv) / [セル数別動作枠CSV](../hardware/power/cp13_03_x500_power_thermal/cell_count_operating_limits.csv) / [充電・H-11分離JSON](../hardware/power/cp13_03_x500_power_thermal/charging_and_vbus_review.json)。4S 12A連続/20A 10秒バースト、6Sディレーティング、H-11分離（机上試算のみ、G4/G5未合格）。
+
+- [CP13-04 3FW＋AM32（GPL-3.0）固定版照合・DShot/DMA適合レビュー](../firmware/dcu/cp13_04_multi_fw_am32/README.md) / [固定版台帳CSV](../firmware/dcu/cp13_04_multi_fw_am32/pinned_fw_matrix.csv) / [3FW適合CSV](../firmware/dcu/cp13_04_multi_fw_am32/dshot_dma_3fw_compatibility.csv) / [GPL-3.0＆5MCU書込みJSON](../firmware/dcu/cp13_04_multi_fw_am32/gpl3_distribution_checklist.json)。PX4/ArduPilot/Betaflight/AM32固定SHA照合（DCU移植未ビルド、G3未合格）。
+
+- [CP13-05 候補D 100〜150 USD 採算性・BOM v0.3分析](research/CP13_05_CANDIDATE_D_BOM_COST_ANALYSIS.md) / [統合BOM v0.3](../design_data/cp13_05_candidate_d_bom_v0.3.csv) / [36条件販売価格感度CSV](../design_data/cp13_05_sale_price_sensitivity.csv)。1,000枚時既知IC部分和 7,498.51 JPY（正式見積・完成原価未確定、G6未合格）。
+
+
 
 

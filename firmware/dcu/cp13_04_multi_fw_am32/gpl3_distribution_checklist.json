@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "review_only": true,
+  "dcu_port_built": false,
+  "gates_passed": [],
+  "release_status": {
+    "manufacturing": "HOLD",
+    "energization": "HOLD",
+    "flight": "HOLD"
+  },
+  "owner_decisions": ["O-07", "O-09", "O-22", "O-25"],
+  "gpl3_esc_distribution_requirements": [
+    {
+      "id": "GPL3-01",
+      "requirement": "Ship exact corresponding source code (matching factory-flashed AM32 commit + DCU target/pinout patches) for every distributed board",
+      "implementation_plan": "Maintain pinned git tag/release archive of DCU AM32 fork/target alongside binary release",
+      "status": "planned_pre_release"
+    },
+    {
+      "id": "GPL3-02",
+      "requirement": "Include full GPL-3.0 license text, copyright notices, and prominent modification notices",
+      "implementation_plan": "Bundle LICENSE (GPL-3.0) and NOTICE in release package, web docs, and box QR card",
+      "status": "planned_pre_release"
+    },
+    {
+      "id": "GPL3-03",
+      "requirement": "Provide Installation Information (unblocked user reflashing) — NEVER lock flash readout/write protection (RDP Level 2 forbidden)",
+      "implementation_plan": "Ship AM32 bootloader unlocked + document FC USB passthrough (AM32 Web Configurator / Betaflight / QGC / Mission Planner) and SWD pad recovery",
+      "status": "planned_pre_release"
+    },
+    {
+      "id": "GPL3-04",
+      "requirement": "Distinguish GPL-3.0 ESC/FC software compliance from DCU hardware schematic/PCB license (O-09 separate approval)",
+      "implementation_plan": "Hardware files license (e.g. CERN-OHL) and Private repository publication remain separate owner approval gates",
+      "status": "owner_approval_pending"
+    }
+  ],
+  "five_mcu_factory_flashing_strategy": {
+    "mcus_per_board": 5,
+    "composition": "1x STM32H743 (FC) + 4x STM32G071 (ESC1..4)",
+    "factory_options": [
+      {
+        "option": "A_PreFlashed_G071_plus_1x_SWD",
+        "description": "Order STM32G071 pre-programmed with AM32 bootloader from distributor/CM, or flash 4x G071 + 1x H743 simultaneously on a 5-channel bed-of-nails pogo-pin test jig during FCT",
+        "pros": "Fastest cycle time at 1000+ units; zero manual cable swaps",
+        "cons": "Requires pogo-pin SWD test pads for all 5 MCUs on bottom of PCB"
+      },
+      {
+        "option": "B_FC_USB_Passthrough_After_Bootloader",
+        "description": "Flash AM32 bootloader via SWD once in factory; all subsequent AM32 firmware updates and user tuning happen over FC USB-C passthrough with zero extra hardware",
+        "pros": "Matches O-15 beginner UX and O-25 GPL-3.0 reflashing requirement",
+        "cons": "Initial bootloader still needs SWD pogo pads or pre-flashed ICs"
+      }
+    ],
+    "pcb_layout_requirement": "Expose SWDIO/SWCLK/NRST/GND test pads (1.27mm or pogo targets) for H743 and all 4 G071 MCUs on a single side of PCB"
+  }
+}

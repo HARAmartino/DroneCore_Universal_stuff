@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "review_only": true,
+  "gates_passed": [],
+  "release_status": {
+    "manufacturing": "HOLD",
+    "energization": "HOLD",
+    "flight": "HOLD"
+  },
+  "adr_basis": "docs/adr/ADR-013-architecture-d-x500-pricing-gpl.md",
+  "owner_decisions": [
+    "O-08",
+    "O-23",
+    "O-27"
+  ],
+  "model_assumptions": {
+    "mosfet_rds_on_hot_ohm": 0.0045,
+    "main_shunt_ohm": 0.0005,
+    "sw_loss_per_amp_w_at_4s": 0.025,
+    "note": "Analytical sizing assumptions only; actual MOSFET selection, PCB copper losses, and thermal rise require G5 bench testing."
+  },
+  "pcb_and_connector_candidates": {
+    "pcb_stackup_candidate": "6-layer, 2 oz outer / 2 oz inner copper (or 6-layer 2 oz/1 oz with busbars) — required for 48 A cont / 80 A 10 s burst low voltage drop",
+    "main_battery_connector": "XT60 (keyed, 60 A cont / 80-90 A burst class; satisfies SYS-003 solderless)",
+    "motor_connectors": "4x lockable 3-pin 20 A-class connectors (e.g. MR30 / MT30 / lockable industrial equivalent — exact part subject to mechanical/vibration review G6)",
+    "balance_connector": "JST-XH 3S/4S/6S keyed tap to BQ76942 (miswiring protection required by CHG-002/003)"
+  },
+  "usb_c_pd_60w_charging_envelope": {
+    "pd_input_contract": "20 V / 3 A (60 W max, TPS25730A + BQ25756E + BQ76942 candidates from CP-07)",
+    "cp07_central_case": {
+      "pd_input_w": 60.0,
+      "aux_load_w": 5.0,
+      "charger_efficiency": 0.9,
+      "net_battery_power_w": 49.5,
+      "charger_path_loss_w": 5.5,
+      "total_non_battery_w": 10.5
+    },
+    "still_air_charging_thermal_note": "5.5 W charger loss + up to 5 W aux load in still air requires dedicated copper thermal spreading and NTC thermal throttling (CHG-003/SAF-004); motors are hardware-inhibited during charging (CHG-004)."
+  },
+  "h11_vbus_separation_design": {
+    "issue_id": "H-11 / C-08",
+    "pa9_usb_otg_fs_vbus": "Connected via resistive voltage divider + ESD clamp to 5 V USB-C VBUS sense rail ONLY (clamped <= 3.6 V, strictly isolated from 20 V PD high-voltage path)",
+    "pd2_usb_vbus_present": "3.3 V logic status output from PD/charger controller (TPS25730A/BQ25756E) indicating active USB-C supply",
+    "hw_chg_active_interlock": "Hardware-derived active charging signal directly gates SAFE_PERMIT = LOW -> DRVOFF = HIGH (CHG-004), independent of PA9/PD2 firmware reads"
+  }
+}

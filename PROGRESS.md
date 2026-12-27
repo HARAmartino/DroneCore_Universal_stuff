@@ -224,7 +224,15 @@ R-001 統合比較（`COMPARISON.md`）の4論点および多発機・2台運用
 [CP13-02安全レビュー](hardware/safety/cp13_02_candidate_d_safety/README.md)（`esc_mcu_gate_driver_comparison.csv`, `fmea_and_fault_injection_plan.csv`, `dual_dcu_and_modular_boundaries.json`, 4自動検査）を作成し、4成果物を `artifact_manifest.json` へ登録、`scripts/validate_repository.py`（`cp13_02_safety`）へ接続した。
 - **DISC-01（ESC MCU）**: `STM32G071G8U6/GBU6`（AM32 GPL-3.0 主要上流・ST供給網）を第一比較基準、`AT32F421` を低価格派生代替、`EFM8BB21` を1S/2S超小型派生参考として整理。
 - **DISC-02（ゲートドライバ・独立遮断）**: **`TI DRV8329`**（4.5–60V、4×5mm=80mm²/4基、TI 1kU参考 $1.355×4=$5.42、**専用独立遮断 `DRVOFF` 最大2.2 µs**、内蔵 `VDS_OCP`/`SEN_OCP`/1×CSA/`nFAULT`）を主力第一安全比較基準として抽出。`DRV8323H`（6×6mm=144mm²、$5.63）より小型・安価で外付安全/OCP不要。`DRV8300D`＋外付 `GVDD` 遮断/OCP は O-27 低価格派生候補として分離。
-- **FMEA・O-26・O-27**: 12故障モード（`FMEA-01`〜`12`：`SAFE_PERMIT -> DRVOFF` 独立WDT、`CHG-004` 充電中ハードウェア禁止、`NET-004` 通信断非ハードカット、O-26 2台DCUインターロック切替＋理想ダイオード電源逆流防止、O-27 3層モジュラー/DNP境界）を定義。全件 `unverified_review_only`、G1〜G8未合格、製造・通電・飛行 HOLD 維持。次は `CP13-03`（X500 v2基準の電力・熱・充電定格定義）。
+- **FMEA・O-26・O-27**: 12故障モード（`FMEA-01`〜`12`：`SAFE_PERMIT -> DRVOFF` 独立WDT、`CHG-004` 充電中ハードウェア禁止、`NET-004` 通信断非ハードカット、O-26 2台DCUインターロック切替＋理想ダイオード電源逆流防止、O-27 3層モジュラー/DNP境界）を定義。全件 `unverified_review_only`、G1〜G8未合格、製造・通電・飛行 HOLD 維持。
+
+## CP13-03 / CP13-04 / CP13-05 完了 — オーナー判断・次フェーズ移行ゲート到達（2026-12-26）
+`CP-13` の残全件（`CP13-03`〜`05`）を完了し、新規設計成果物を `artifact_manifest.json` へ登録、全自動検査を `scripts/validate_repository.py` へ接続した。
+- **CP13-03（電力・熱・充電）**: [hardware/power/cp13_03_x500_power_thermal/README.md](hardware/power/cp13_03_x500_power_thermal/README.md) を作成。X500 v2（4S）基準で 12A/ch連続（計48A）・20A/ch 10秒バースト（計80A、パワー段損失19.60W試算）、6Sは10A連続/16Aバーストへディレーティング（O-23）、1S–2Sは主力対象外（O-27派生枠）と定義。H-11（`PA9` 5V分圧専用 vs `PD2` PD状態 vs `HW_CHG_ACTIVE` 独立遮断）と6層2oz PCB・XT60・20Aロック式モーターコネクター候補を整理。
+- **CP13-04（3FW＋AM32固定版・GPL-3.0）**: [firmware/dcu/cp13_04_multi_fw_am32/README.md](firmware/dcu/cp13_04_multi_fw_am32/README.md) を作成。PX4 `v1.16.0`・ArduPilot `Copter-4.6.3`・Betaflight `4.5.2`+`18e0321`・AM32 `v2.22` の固定コミット/ライセンスSHAを照合し、`MatekH743` と `CP13-01` の `TIM4`/`USART6`/`SPI1+SPI4` 一致を確認。GPL-3.0配布要件（ソース提供・RDPロック禁止・USBパススルー）と5MCU底面SWDポゴパッド方針を定義（ARM GCC不在のためDCU実ビルドは未実施）。
+- **CP13-05（100〜150 USD 採算性・BOM v0.3）**: [docs/research/CP13_05_CANDIDATE_D_BOM_COST_ANALYSIS.md](docs/research/CP13_05_CANDIDATE_D_BOM_COST_ANALYSIS.md) と `cp13_05_candidate_d_bom_v0.3.csv`（`bom_compare.py` 合格）を作成。1,000枚時の既知主要IC部分和は **7,498.51 JPY（約\$49.99）**。150円・60%配分で **150 USD 目標なら残余予算 6,001 JPY（\$40.01）**、**100 USD 目標なら 1,501 JPY（\$10.01）** と算出。
+- **状態**: `CP13-01`〜`05` のAI机上設計・検証パッケージ完了。G1〜G8未合格、製造・通電・飛行 **HOLD**、人間によるゼロベース再設計（O-06）前提を維持。次はオーナー判断ゲート（100p vs 144pパッケージ、130〜150 USD帯許容 vs 機能削減、v0.2要件書確定、KiCad正式回路/PCB着手または人間再設計開始、O-09ライセンス/公開時期）。
+
 
 
 
