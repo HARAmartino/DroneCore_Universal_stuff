@@ -260,6 +260,15 @@ R-001 統合比較（`COMPARISON.md`）の4論点および多発機・2台運用
   - `kicad-cli pcb drc --severity-all`: **0 Violations（0 Errors / 0 Warnings）**（[drc_report.json](hardware/kicad_rev_a_candidate_d/verification/drc_report.json)、銅箔パターン引き回しは人間対話配線用に未配線 `451 unconnected_items` と明記）
 - **安全・ゲート状態**: 製造出力（Gerber/Drill/CPL）は未生成。G1〜G8未合格、**製造・通電・飛行 `HOLD`** 維持（O-06 人間ゼロベース再設計の参考案）。次は **`REV-A-04`（人間による製造前ゼロベース安全/電源レビュー・対話配線・試作製造承認）**。
 
+## REV-A-03.5 再利用ハードウェア・シミュレーション基盤構築 & ngspice 検証（2026-12-27）
+Google DeepMind（BTTF `arXiv:2610.06790v2`）・Anthropic（Diode協業）・OpenAI（Astra/AMD協業）・PCBUnit（`arXiv:2612.27211`）の調査を [docs/research/HARDWARE_SIMULATION_METHODOLOGY.md](docs/research/HARDWARE_SIMULATION_METHODOLOGY.md) にまとめ、今後の改版・派生機でも再利用できるユニットテスト型シミュレーション基盤 [hardware/simulation/dcu_sim_harness/](hardware/simulation/dcu_sim_harness/README.md) を構築した。
+- **実測結果（`ngspice-42` 公差コーナー＋時間刻み細分化・誤差帯3値機械判定）**:
+  - `SIM-01`（H-11 `PA9` 20V PD保護）: 誤差帯 `2.826..3.474 V` `<= 3.6 V` → **`SATISFIED`**
+  - `SIM-02`（`SAF-001..003 / CHG-004` `SAFE_PERMIT -> DRVOFF` 独立安全遮断）: 誤差帯 `1.211..3.215 µs` `<= 40.0 µs` → **`SATISFIED`**
+  - `SIM-03`（`PWR-002 / O-26` 5V Buck / USB OR-ing）: 誤差帯 `4.503..5.253 V` `>= 4.4 V` → **`SATISFIED`**
+  - `SIM-04`（`ESC-004 / X500 v2` 4S 80Aバースト DC損失）: 公称 `21.44 W` / 100°C高温ワースト `28.32 W`（誤差帯 `2.337..32.820 W` が `25.0 W` を跨ぐ） → **`NOT_YET_KNOWN`**（Stage 3/4 実測 `TP-01`/`TP-18` へ自動引継ぎ）
+- `scripts/validate_repository.py`（`rev_a_sim_harness`）へ回帰テストを接続し、成果物を `project/artifact_manifest.json` へ登録。G1〜G8未合格、製造・通電・飛行 **HOLD** 維持。次は **`REV-A-04`（人間レビュー・対話配線・試作製造承認）**。
+
 
 
 

@@ -832,6 +832,42 @@
       "role": "rev_a_03_kicad_reference",
       "status": "review_only",
       "git_blob_sha1": "ac9810bf54592a8228197d0936c12bb88dfb5e8c"
+    },
+    {
+      "path": "docs/research/HARDWARE_SIMULATION_METHODOLOGY.md",
+      "role": "rev_a_sim_harness",
+      "status": "review_only",
+      "git_blob_sha1": "d292990fdc8674da090980569024ea1ed544b482"
+    },
+    {
+      "path": "hardware/simulation/dcu_sim_harness/README.md",
+      "role": "rev_a_sim_harness",
+      "status": "review_only",
+      "git_blob_sha1": "426a3051417cb41e73435b697351cbf5425fa40d"
+    },
+    {
+      "path": "hardware/simulation/dcu_sim_harness/specs/sim_limits_rev_a.json",
+      "role": "rev_a_sim_harness",
+      "status": "review_only",
+      "git_blob_sha1": "efb248ee89dae430fea8c79c66e3aa290e8b2d30"
+    },
+    {
+      "path": "hardware/simulation/dcu_sim_harness/verification/sim_results_rev_a.json",
+      "role": "rev_a_sim_harness",
+      "status": "review_only",
+      "git_blob_sha1": "d38cd217b48799afac11a884479b99f18b16bbce"
+    },
+    {
+      "path": "hardware/simulation/dcu_sim_harness/verification/sim_runs_rev_a.csv",
+      "role": "rev_a_sim_harness",
+      "status": "review_only",
+      "git_blob_sha1": "2bc454a6f46674505d6fff0b7be7191cbe4bf3e2"
+    },
+    {
+      "path": "hardware/simulation/dcu_sim_harness/verification/SIM_REPORT_REV_A.md",
+      "role": "rev_a_sim_harness",
+      "status": "review_only",
+      "git_blob_sha1": "6450e8edc79400c891252f2ae3a144357dc977da"
     }
   ]
 }

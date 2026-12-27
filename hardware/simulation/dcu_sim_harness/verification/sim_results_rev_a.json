@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "board_revision": "RevA-Candidate-D",
+  "review_only": true,
+  "approved_for_manufacturing": false,
+  "release_status": {
+    "manufacturing": "HOLD",
+    "energization": "HOLD",
+    "flight": "HOLD"
+  },
+  "simulator_version": "** ngspice-42 : Circuit level simulation program",
+  "spec_file": "specs/sim_limits_rev_a.json",
+  "counts": {
+    "total": 4,
+    "SATISFIED": 3,
+    "VIOLATED": 0,
+    "NOT_YET_KNOWN": 1
+  },
+  "results": [
+    {
+      "test_id": "SIM-01",
+      "name": "H-11 PA9 20V USB-C PD Overvoltage Divider & 3.3V Clamp",
+      "category": "Quasi-static",
+      "simulator": "ngspice",
+      "requirements": [
+        "CHG-001",
+        "FC-001"
+      ],
+      "severity": 3,
+      "oracle": {
+        "metric": "v_pa9_max",
+        "unit": "V",
+        "direction": "<=",
+        "limit": 3.6,
+        "abs_max_note": "STM32H743 DS12110 Table 19: FT pin max VDD+4.0V (~5.5V), Rev A design limit <= 3.6V for safety margin",
+        "source_doc": "docs/DroneCore_Universal_設計要件定義書_v0.2.md (H-11) & ST DS12110"
+      },
+      "nominal_value": 3.15054,
+      "finer_value": 3.15054,
+      "numerical_error": 0.0,
+      "real_world_margin": 0.15,
+      "raw_corner_range": [
+        2.97574,
+        3.32378
+      ],
+      "error_band": [
+        2.82574,
+        3.47378
+      ],
+      "verdict": "SATISFIED",
+      "verdict_without_real_margin": "SATISFIED",
+      "bench_handoff_required": false,
+      "bench_stage": "Stage 1 & Stage 4",
+      "bench_tp": "TP-06 (PA9_VBUS_DIV)",
+      "corners": [
+        {
+          "name": "res_high_zener_high_pd21v",
+          "value": 3.32378,
+          "all_metrics": {
+            "v_pa9_max": 3.32378,
+            "v_pa9_ss": 3.32377
+          }
+        },
+        {
+          "name": "res_low_zener_low_pd19v",
+          "value": 2.97574,
+          "all_metrics": {
+            "v_pa9_max": 2.97574,
+            "v_pa9_ss": 2.97571
+          }
+        }
+      ],
+      "nominal_all_metrics": {
+        "v_pa9_max": 3.15054,
+        "v_pa9_ss": 3.15054
+      }
+    },
+    {
+      "test_id": "SIM-02",
+      "name": "SAF-001..003 / CHG-004 Independent Hardware Safety Chain (SAFE_PERMIT -> DRVOFF)",
+      "category": "Quasi-static",
+      "simulator": "ngspice",
+      "requirements": [
+        "SAF-001",
+        "SAF-002",
+        "SAF-003",
+        "CHG-004"
+      ],
+      "severity": 3,
+      "oracle": {
+        "metric": "t_drvoff_total_us",
+        "unit": "us",
+        "direction": "<=",
+        "limit": 40.0,
+        "abs_max_note": "SAF-001 hardware cutoff < 40 us (includes 2.2 us TI DRV8329 internal DRVOFF propagation added to simulated logic/bus delay)",
+        "source_doc": "docs/DroneCore_Universal_設計要件定義書_v0.2.md (SAF-001) & TI DRV8329 Datasheet"
+      },
+      "nominal_value": 2.21235,
+      "finer_value": 2.21192,
+      "numerical_error": 0.00043,
+      "real_world_margin": 1.0,
+      "raw_corner_range": [
+        2.21144,
+        2.21464
+      ],
+      "error_band": [
+        1.21101,
+        3.21507
+      ],
+      "verdict": "SATISFIED",
+      "verdict_without_real_margin": "SATISFIED",
+      "bench_handoff_required": false,
+      "bench_stage": "Stage 2 & Stage 3",
+      "bench_tp": "TP-07 (SAFE_PERMIT), TP-08 (DRVOFF_BUS), TP-11 (HW_WDT_OK), TP-12 (HW_CHG_ACTIVE)",
+      "corners": [
+        {
+          "name": "high_cap_low_vcc_slow",
+          "value": 2.21464,
+          "all_metrics": {
+            "t_logic_us": 0.014638,
+            "t_drvoff_total_us": 2.21464
+          }
+        },
+        {
+          "name": "low_cap_high_vcc_fast",
+          "value": 2.21144,
+          "all_metrics": {
+            "t_logic_us": 0.011437,
+            "t_drvoff_total_us": 2.21144
+          }
+        }
+      ],
+      "nominal_all_metrics": {
+        "t_logic_us": 0.012352,
+        "t_drvoff_total_us": 2.21235
+      }
+    },
+    {
+      "test_id": "SIM-03",
+      "name": "PWR-002 / O-26 5V Buck & USB Ideal-Diode OR-ing Droop & Reverse Blocking",
+      "category": "Quasi-static",
+      "simulator": "ngspice",
+      "requirements": [
+        "PWR-002",
+        "O-26"
+      ],
+      "severity": 3,
+      "oracle": {
+        "metric": "v_5v_min",
+        "unit": "V",
+        "direction": ">=",
+        "limit": 4.4,
+        "abs_max_note": "5V_MAIN must remain >= 4.4V during source switchover (LM76003 dropout -> USB OR-ing) to keep TPS62827 3.3V buck in regulation",
+        "source_doc": "TI TPS62827 & LM74700-Q1 Datasheets / CP13-02 FMEA-07"
+      },
+      "nominal_value": 4.87662,
+      "finer_value": 4.87662,
+      "numerical_error": 0.0,
+      "real_world_margin": 0.1,
+      "raw_corner_range": [
+        4.60295,
+        5.15289
+      ],
+      "error_band": [
+        4.50295,
+        5.25289
+      ],
+      "verdict": "SATISFIED",
+      "verdict_without_real_margin": "SATISFIED",
+      "bench_handoff_required": false,
+      "bench_stage": "Stage 1",
+      "bench_tp": "TP-02 (5V_MAIN)",
+      "corners": [
+        {
+          "name": "low_usb_4v75_derated_cap_high_load",
+          "value": 4.60295,
+          "all_metrics": {
+            "v_5v_min": 4.60295,
+            "i_buck_rev": 0.0001
+          }
+        },
+        {
+          "name": "high_usb_5v25_low_load",
+          "value": 5.15289,
+          "all_metrics": {
+            "v_5v_min": 5.15289,
+            "i_buck_rev": 0.0001
+          }
+        }
+      ],
+      "nominal_all_metrics": {
+        "v_5v_min": 4.87662,
+        "i_buck_rev": 0.0001
+      }
+    },
+    {
+      "test_id": "SIM-04",
+      "name": "ESC-004 / X500 v2 4S VBAT Bus DC Drop & Burst Thermal Margin (48A Cont / 80A Burst)",
+      "category": "DC",
+      "simulator": "ngspice",
+      "requirements": [
+        "ESC-004",
+        "PWR-002",
+        "O-23"
+      ],
+      "severity": 2,
+      "oracle": {
+        "metric": "p_total_loss_w",
+        "unit": "W",
+        "direction": "<=",
+        "limit": 25.0,
+        "abs_max_note": "80A 10s burst board-level DC conduction loss across main shunt + 2oz bus + 4x ESC FET/shunt paths; thermal equilibrium requires Stage 4 real-board thermal camera test",
+        "source_doc": "hardware/power/cp13_03_x500_power_thermal/x500_power_thermal_envelope.csv & BSC028N06NS Datasheet"
+      },
+      "nominal_value": 21.44,
+      "finer_value": 21.44,
+      "numerical_error": 0.0,
+      "real_world_margin": 4.5,
+      "raw_corner_range": [
+        6.83712,
+        28.32
+      ],
+      "error_band": [
+        2.33712,
+        32.82
+      ],
+      "verdict": "NOT_YET_KNOWN",
+      "verdict_without_real_margin": "NOT_YET_KNOWN",
+      "bench_handoff_required": true,
+      "bench_stage": "Stage 3 & Stage 4",
+      "bench_tp": "TP-01 (VBAT_MAIN), TP-18 (IBAT_AMP_OUT)",
+      "corners": [
+        {
+          "name": "hot_100c_rds_80a_burst",
+          "value": 28.32,
+          "all_metrics": {
+            "i_tot": 80.0,
+            "v_drop_bus": 0.354,
+            "v_sh_main_mv": 44.0,
+            "p_total_loss_w": 28.32
+          }
+        },
+        {
+          "name": "cool_25c_48a_cont",
+          "value": 6.83712,
+          "all_metrics": {
+            "i_tot": 48.0,
+            "v_drop_bus": 0.14244,
+            "v_sh_main_mv": 23.04,
+            "p_total_loss_w": 6.83712
+          }
+        }
+      ],
+      "nominal_all_metrics": {
+        "i_tot": 80.0,
+        "v_drop_bus": 0.268,
+        "v_sh_main_mv": 40.0,
+        "p_total_loss_w": 21.44
+      }
+    }
+  ]
+}
