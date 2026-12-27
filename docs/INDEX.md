@@ -83,7 +83,10 @@
 
 - [試作プロトタイプ Rev A（PCBサービス PCBA・段階通電）計画](exec-plans/active/PROTO_REVA_PCBA_PLAN.md)（O-30 / 案A：`REV-A-01` 要件v0.2確定 → `REV-A-02` PCBA適合詳細仕様/0Ω分離 → `REV-A-03` KiCad設計 → `REV-A-04` 人間製造前承認 → `REV-A-05` 最小ロット発注 → `REV-A-06` 段階通電・G1〜G8）。
 
-- [設計要件定義書 v0.2（REV-A-01 統合版・オーナー承認待ち）](DroneCore_Universal_設計要件定義書_v0.2.md)。全50要件・O-01〜O-30・ADR-013/014・CP-13・Rev A試作方針を統合（旧v0.1原本と旧v0.2草案は保全、G1〜G8未合格・HOLD）。
+- [設計要件定義書 v0.2（オーナー承認済み・Rev A 試作設計基準）](DroneCore_Universal_設計要件定義書_v0.2.md)。全50要件・O-01〜O-30・ADR-013/014・CP-13・Rev A試作方針を統合（旧v0.1原本と旧v0.2草案は保全、G1〜G8未合格・HOLD）。
+
+- [REV-A-02 試作 Rev A 詳細仕様・PCBA適合BOM・0Ω分離・TP台帳](../hardware/rev_a_candidate_d_spec/README.md) / [BOM候補CSV](../hardware/rev_a_candidate_d_spec/pcba_bom_candidates_rev_a.csv) / [0Ω分離マップCSV](../hardware/rev_a_candidate_d_spec/zero_ohm_isolation_map.csv) / [TP・5MCU SWD CSV](../hardware/rev_a_candidate_d_spec/test_points_and_swd_pads.csv) / [外形・Bring-up JSON](../hardware/rev_a_candidate_d_spec/rev_a_mechanical_and_bringup_spec.json)。`REV-A-03` KiCad設計への入力仕様（ERC/DRC・製造未承認、HOLD）。
+
 
 
 

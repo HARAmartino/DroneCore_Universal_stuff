@@ -242,8 +242,15 @@ R-001 統合比較（`COMPARISON.md`）の4論点および多発機・2台運用
 ## 試作プロトタイプ Rev A（PCBサービス PCBA）計画追加（O-30、2026-12-27）
 オーナー判断（案A：ブロック分離用0Ω抵抗/ジャンパと測定TPを備えた1枚統合基板をPCBサービス最小ロット2〜5枚で試作）を [OWNER_DECISIONS.md](docs/OWNER_DECISIONS.md)（O-30）へ記録し、[Rev A試作計画](docs/exec-plans/active/PROTO_REVA_PCBA_PLAN.md)（`REV-A-01`〜`REV-A-06`）と [INDEX.md](docs/INDEX.md) を追加・更新した。G1〜G8未合格、製造・通電・飛行 **HOLD** は維持。
 
-## REV-A-01 設計要件定義書 v0.2 統合版作成（2026-12-27）
-[設計要件定義書 v0.2（REV-A-01 統合版・オーナー承認待ち）](docs/DroneCore_Universal_設計要件定義書_v0.2.md) を新規作成し、`artifact_manifest.json` へ登録した。旧v0.1原本（50要件）および旧v0.2草案（O-01〜21）を保全した上で、O-01〜O-30・ADR-013/014・CP13-01〜05・Rev A試作方針（案A）を一か所へ統合し、全50要件IDの一致を検証した。G1〜G8未合格、製造・通電・飛行 **HOLD** 維持。次はオーナーによる v0.2 承認および `REV-A-02`（Rev A 詳細ブロック仕様・PCBA適合BOM・0Ω分離マップ・TP台帳）。
+## REV-A-01 設計要件定義書 v0.2 統合版作成・オーナー承認（2026-12-27）
+[設計要件定義書 v0.2](docs/DroneCore_Universal_設計要件定義書_v0.2.md) を新規作成し、オーナー承認を取得（Rev A 試作設計の正式基準、G1〜G8未合格・HOLD維持）。旧v0.1原本（50要件）および旧v0.2草案（O-01〜21）は保全。
+
+## REV-A-02 試作 Rev A 詳細ブロック仕様・PCBA適合BOM・0Ω分離・TP台帳作成（2026-12-27）
+[hardware/rev_a_candidate_d_spec/README.md](hardware/rev_a_candidate_d_spec/README.md)（`pcba_bom_candidates_rev_a.csv` 22ブロック、`zero_ohm_isolation_map.csv` 13系統、`test_points_and_swd_pads.csv` 23箇所、`rev_a_mechanical_and_bringup_spec.json`、5自動検査）を作成し、5成果物を `artifact_manifest.json` へ登録、`scripts/validate_repository.py`（`rev_a_02_spec`）へ接続した。
+- 主要確定候補: `BSC028N06NS`（60V 2.8mΩ MOSFET×24）、`TPS3813K33DBVR`（3.3VウィンドウWDT）、`TCAN332G`×2（3.3V CAN FD）、`LM76003`/`TPS62827`/`LM74700-Q1`、`XT60PW-M`・`MR30`×4（THT後付け仕分け）・`JST-GH`ロック式コネクター群。外形候補 95×65 mm・6層2oz FR4 TG170。
+- 1枚統合基板での安全Bring-up（Stage 1〜4）のため、ESC 1〜4 個別VBAT分離（`ISO-01A〜D`）・充電分離（`ISO-02`）・電源レール分離（`ISO-03〜07`）・安全/2台モード/CHG-004試験ジャンパ（`ISO-08〜10`）および5MCU底面SWDパッドを定義。
+- G1〜G8未合格、製造・通電・飛行 **HOLD** 維持。次は `REV-A-03`（KiCad 参考回路図・実フットプリント・6層2oz PCBレイアウト、ERC/DRC確認）。
+
 
 
 

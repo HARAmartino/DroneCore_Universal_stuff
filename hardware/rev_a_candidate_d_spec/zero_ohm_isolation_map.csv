@@ -1,0 +1,14 @@
+iso_id,refdes,from_net,to_net,package_or_type,rev_a_default_state,isolated_block,bringup_stage_closed,purpose_and_safety_note
+ISO-01A,JP_ESC1,VBAT_MAIN,ESC1_VBAT,Heavy Solder Bridge / 2x 2512 0R Bus Link,OPEN_FOR_STAGE1,ESC1 Power Stage,Stage 3,Isolates ESC1 60V MOSFET bridge from VBAT during Stage 1-2 logic & safety bring-up
+ISO-01B,JP_ESC2,VBAT_MAIN,ESC2_VBAT,Heavy Solder Bridge / 2x 2512 0R Bus Link,OPEN_FOR_STAGE1,ESC2 Power Stage,Stage 3,Isolates ESC2 60V MOSFET bridge; enables 1-ESC -> 4-ESC incremental bring-up (G2)
+ISO-01C,JP_ESC3,VBAT_MAIN,ESC3_VBAT,Heavy Solder Bridge / 2x 2512 0R Bus Link,OPEN_FOR_STAGE1,ESC3 Power Stage,Stage 3,Isolates ESC3 60V MOSFET bridge
+ISO-01D,JP_ESC4,VBAT_MAIN,ESC4_VBAT,Heavy Solder Bridge / 2x 2512 0R Bus Link,OPEN_FOR_STAGE1,ESC4 Power Stage,Stage 3,Isolates ESC4 60V MOSFET bridge
+ISO-02,JP_CHG,VBAT_MAIN,CHG_BAT_NODE,Heavy Solder Bridge / 2512 0R,OPEN_FOR_STAGE1,USB-C PD Charger & BMS,Stage 4,Isolates BQ25756E/BQ76942 charging power path until Stage 4 standalone charging test (G4)
+ISO-03,R_ISO_5V,VBAT_MAIN,BUCK_5V_IN,1206 0R Resistor,POPULATED_REMOVABLE,60V->5V Buck Input,Stage 1,Remove to inject current-limited bench 5V directly into 5V_MAIN without VBAT
+ISO-04,R_ISO_3V3,5V_MAIN,BUCK_3V3_IN,1206 0R Resistor,POPULATED_REMOVABLE,5V->3.3V Buck Input,Stage 1,Remove to inject current-limited bench 3.3V directly for bare H743 bring-up
+ISO-05,R_ISO_ESC3V3,3V3_FC,3V3_ESC_MCU,0805 0R Resistor,POPULATED_REMOVABLE,4x STM32G071 3.3V Rail,Stage 1,Separates FC H743 3.3V from 4x G071 3.3V for independent current draw & short check
+ISO-06,R_ISO_ESP,3V3_FC,3V3_ESP,0805 0R Resistor,POPULATED_REMOVABLE,ESP32-C5 3.3V Rail,Stage 1,Separates Wi-Fi/BLE peak current rail and allows DNP testing (O-27)
+ISO-07,R_ISO_IMU,3V3_FC,3V3_IMU_LDO_IN,0603 0R Resistor,POPULATED_REMOVABLE,Dual IMU Low-Noise LDO,Stage 1,Allows isolated noise/current measurement of IMU1+IMU2 power supply
+ISO-08,R_ISO_DRVOFF,SAFE_PERMIT_INV,DRVOFF_BUS,0603 0R Resistor,POPULATED_REMOVABLE,Independent Safety Gate,Stage 2,Allows bench verification of SAFE_PERMIT logic & DRVOFF pull-up fail-safe timing (<2.2 us)
+ISO-09,JP_DUAL_MODE,EXT_INTERLOCK_IN,SAFE_PERMIT_EXT_IN,3-Pin 2.54mm Jumper / Solder Bridge,POS_A_COUPLED_GROUND,O-26 Dual-DCU Interlock Mode,Stage 2,Pos A: Ground E-STOP couples peer fault to local SAFE_PERMIT; Pos B: Flight-isolated notify PD11 EXTI11 only
+ISO-10,JP_CHG_INHIBIT,HW_CHG_ACTIVE,SAFE_PERMIT_CHG_N,2-Pin Test Header + 0603 0R,POPULATED_NORMAL,CHG-004 Charge Inhibit Test,Stage 2,Enables controlled Stage 2 fault-injection test proving CHG-004 hardware cutoff even with FC halted

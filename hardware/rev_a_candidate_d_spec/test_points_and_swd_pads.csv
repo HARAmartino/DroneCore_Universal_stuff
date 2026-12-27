@@ -1,0 +1,24 @@
+tp_id,signal_name,domain,board_side,pad_type,linked_mcu_pin,bringup_stage,measurement_or_purpose
+TP-01,VBAT_MAIN,Power,Top_and_Bottom,1.5mm Test Pad,PA2 (div),Stage 3-4,Main battery bus voltage & hot-plug transient capture
+TP-02,5V_MAIN,Power,Top,1.2mm Test Pad,None,Stage 1,5V buck output ripple & OR-ing verification
+TP-03,3V3_FC,Power,Top,1.2mm Test Pad,VDD,Stage 1,FC 3.3V rail voltage, ripple, and current-limited bring-up probe
+TP-04,3V3_ESC_MCU,Power,Top,1.2mm Test Pad,G071 VDD,Stage 1,4x ESC MCU 3.3V rail verification (independent of DRV8329 AVDD)
+TP-05,3V3_IMU,Power,Top,1.0mm Test Pad,IMU1/2 VDD,Stage 1,Low-noise IMU LDO rail noise measurement (NFR-002)
+TP-06,PA9_VBUS_DIV,USB_Charging,Top,1.0mm Test Pad,PA9,Stage 1-4,H-11 check: confirm <= 3.6V even during 20V USB-C PD contract
+TP-07,SAFE_PERMIT,Safety,Top,1.2mm Test Pad,PE15 (readback),Stage 2,Independent hardware safety permit logic output
+TP-08,DRVOFF_BUS,Safety,Top,1.2mm Test Pad,x4 DRV8329 DRVOFF,Stage 2-3,Oscilloscope trigger for <2.2us / <40us gate shutdown timing (G8)
+TP-09,ARM_REQ,Safety,Top,1.0mm Test Pad,PE10,Stage 2,FC arm request input to hardware safety latch
+TP-10,SAFETY_HEARTBEAT,Safety,Top,1.0mm Test Pad,PE12,Stage 2,FC heartbeat pulse to TPS3813K33 window watchdog (FMEA-01)
+TP-11,HW_WDT_OK,Safety,Top,1.0mm Test Pad,TPS3813 RESET_N,Stage 2,Window watchdog output verification when FC halted via SWD
+TP-12,HW_CHG_ACTIVE,Safety_Charging,Top,1.0mm Test Pad,PD2/Charger,Stage 2-4,CHG-004 hardware charge-inhibit signal verification
+TP-13,ESC_FAULT_OR_N,Safety_ESC,Top,1.0mm Test Pad,PC5 (EXTI5),Stage 2-3,Wired-OR nFAULT from 4x DRV8329 (OCP/OTSD/DRVOFF)
+TP-14,EXT_INTERLOCK_IN,Safety_Dual,Top,1.0mm Test Pad,PD11 (EXTI11),Stage 2,O-26 Dual-DCU external safety interlock input
+TP-15,ESC1_DSHOT,ESC_Control,Top,1.0mm Test Pad,PE9 (TIM1_CH1),Stage 3,Bidirectional DShot waveform & turnaround timing capture
+TP-16,ESC1_PHASE_A,ESC_Power,Top,1.5mm Test Pad,DRV1 SH_A,Stage 3,Phase switching waveform, deadtime, and negative transient check
+TP-17,GND_STAR_REF,Ground,Top_and_Bottom,2.0mm Loop / Pad,GND,Stage 1-4,Low-inductance oscilloscope ground clip reference (x4 around board)
+TP-18,IBAT_AMP_OUT,Power_ADC,Top,1.0mm Test Pad,PA3 (ADC1_INP15),Stage 3-4,Main battery current sense calibration check
+SWD-FC,H743_SWD (SWDIO/SWCLK/NRST/3V3/GND),Debug_Flash,Bottom_and_JSTGH,5-pin 1.27mm Pogo + JST-GH,PA13/PA14/NRST,Stage 1,FC H743 programming & debug (ST-Link + factory pogo jig)
+SWD-ESC1,G071_1_SWD (SWDIO/SWCLK/NRST/GND),Debug_Flash,Bottom,4-pin 1.27mm Pogo Pads,ESC1 SWD,Stage 1,ESC1 AM32 bootloader initial factory flash & recovery
+SWD-ESC2,G071_2_SWD (SWDIO/SWCLK/NRST/GND),Debug_Flash,Bottom,4-pin 1.27mm Pogo Pads,ESC2 SWD,Stage 1,ESC2 AM32 bootloader initial factory flash & recovery
+SWD-ESC3,G071_3_SWD (SWDIO/SWCLK/NRST/GND),Debug_Flash,Bottom,4-pin 1.27mm Pogo Pads,ESC3 SWD,Stage 1,ESC3 AM32 bootloader initial factory flash & recovery
+SWD-ESC4,G071_4_SWD (SWDIO/SWCLK/NRST/GND),Debug_Flash,Bottom,4-pin 1.27mm Pogo Pads,ESC4 SWD,Stage 1,ESC4 AM32 bootloader initial factory flash & recovery

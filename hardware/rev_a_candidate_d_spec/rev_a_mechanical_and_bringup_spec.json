@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "review_only": true,
+  "approved_for_manufacturing": false,
+  "release_status": {
+    "manufacturing": "HOLD",
+    "energization": "HOLD",
+    "flight": "HOLD"
+  },
+  "gates_passed": [],
+  "requirements_baseline": "docs/DroneCore_Universal_設計要件定義書_v0.2.md",
+  "adr_basis": "docs/adr/ADR-014-mainline-baseline-100p-drv8329-microsd-130-150usd.md",
+  "owner_decisions": ["O-01", "O-02", "O-03", "O-06", "O-22", "O-23", "O-25", "O-26", "O-27", "O-28", "O-29", "O-30"],
+  "pcb_physical_candidate": {
+    "outline_mm": "95 x 65 (rectangular, O-02; subject to REV-A-03 KiCad layout optimization)",
+    "area_mm2": 6175,
+    "layers": 6,
+    "copper_weight": "2 oz outer / 2 oz inner (FR4 TG170, 1.6 mm thickness, ENIG finish for QFN/LGA)",
+    "zoning_layout_plan": {
+      "zone_1_high_current_rear": "XT60PW-M + 4x MR30 motor connectors + 24x BSC028N06NS + 4x DRV8329 + 0.5mOhm main shunt (short thick copper return)",
+      "zone_2_charging_side": "USB-C PD 60W (TPS25730A + BQ25756E + BQ76942 + JST-XH balance) thermally spread with copper pours",
+      "zone_3_quiet_fc_center": "STM32H743VIT6 (LQFP100) + 4x STM32G071 + dual IMU (vibration-aware center placement) + BMP390 + 4-bit microSD + TPS3813K33 safety logic",
+      "zone_4_rf_edge": "ESP32-C5-WROOM-1-N4 at board edge with copper keep-out under PCB antenna"
+    },
+    "mounting_pattern": "4x M3 holes (30.5x30.5 mm inner FC pattern + outer rectangular frame mounting holes compatible with devFrame 300/450 & X500 v2 adapter plate)"
+  },
+  "pcba_prototype_order_plan": {
+    "approach": "O-30 Approach A (single integrated Rev A board with 0-ohm block isolation)",
+    "target_service_class": "Turnkey PCB + SMT PCBA (e.g. JLCPCB Standard/Economic PCBA)",
+    "minimal_lot_qty": "5 bare PCBs + 2 to 5 SMT PCBA units",
+    "post_assembly_tht": ["XT60PW-M", "4x MR30 motor connectors", "Optional test headers JP_DUAL_MODE / JP_CHG_INHIBIT"],
+    "pre_order_gate": "REV-A-04 human zero-base safety/power review + KiCad ERC/DRC 0 errors + explicit owner sign-off for Rev A prototype fabrication only"
+  },
+  "staged_bringup_checklist": [
+    {
+      "stage": "Stage 1 - Logic & 5-MCU Bring-up (Zero VBAT)",
+      "isolation_state": "ISO-01A..D OPEN, ISO-02 OPEN; current-limited bench supply (5V @ 0.5A limit)",
+      "pass_criteria": "No short on 5V/3V3; H743 + 4x G071 detected via SWD; AM32 bootloader flashed; IMU1/2, BMP390, microSD, USB, ESP32-C5, FDCAN1/2 respond"
+    },
+    {
+      "stage": "Stage 2 - Independent Hardware Safety Verification (No Motor Load)",
+      "isolation_state": "ISO-01A..D OPEN, ISO-02 OPEN",
+      "pass_criteria": "TP-08 DRVOFF=HIGH at reset; halting H743 via SWD trips TPS3813K33 -> DRVOFF=HIGH; asserting JP_CHG_INHIBIT forces DRVOFF=HIGH (CHG-004); EXT_INTERLOCK_IN tested in Pos A & Pos B"
+    },
+    {
+      "stage": "Stage 3 - Incremental 1-ESC to 4-ESC No-Prop Spin",
+      "isolation_state": "Close ISO-01A first (current-limited 14.8V @ 3A bench supply), then B/C/D; NO PROPELLERS",
+      "pass_criteria": "Clean BDShot on TP-15, clean phase switching on TP-16, DRVOFF shutdown < 40 us measured on oscilloscope, DRV8329 OCP/nFAULT verified"
+    },
+    {
+      "stage": "Stage 4 - Charging/BMS & X500 v2 Load/Thermal Bench",
+      "isolation_state": "Close ISO-02; test USB-C PD 60W charging with cell simulator/pack (G4); then tethered X500 v2 thrust/thermal bench (G5/G6/G7)",
+      "pass_criteria": "PA9 TP-06 <= 3.6V during 20V PD; CHG-004 verified under live PD; thermal rise within MOSFET/PCB limits; separate human sign-off required before any flight"
+    }
+  ]
+}

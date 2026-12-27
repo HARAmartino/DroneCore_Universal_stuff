@@ -255,13 +255,17 @@ def check_cp13_05_bom_cost():
     subprocess.run([sys.executable, str(ROOT / "scripts/test_cp13_05_bom_cost.py")], check=True)
     print("CP13-05 BOM cost audit: partial IC arithmetic check only; formal quote & G6 not passed")
 
+def check_rev_a_02_spec():
+    subprocess.run([sys.executable, str(ROOT / "hardware/rev_a_candidate_d_spec/scripts/test_rev_a_02_spec.py")], check=True)
+    print("REV-A-02 prototype spec audit: structural review only; ERC/DRC & manufacturing HOLD")
+
 CHECKS = {"repository":check_repository, "pinout":check_pinout,
           "bom":check_bom, "kicad":check_kicad, "requirements":check_requirements,
           "bom_comparison":check_bom_comparison, "research_audit":check_research_audit,
           "elf_evidence":check_elf_evidence, "manufacturing_cost":check_manufacturing_cost,
           "dcu_resource_audit":check_dcu_resource_audit, "cp13_02_safety":check_cp13_02_safety,
           "cp13_03_power":check_cp13_03_power, "cp13_04_multi_fw":check_cp13_04_multi_fw,
-          "cp13_05_bom_cost":check_cp13_05_bom_cost}
+          "cp13_05_bom_cost":check_cp13_05_bom_cost, "rev_a_02_spec":check_rev_a_02_spec}
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

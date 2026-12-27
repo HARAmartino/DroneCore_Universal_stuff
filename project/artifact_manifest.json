@@ -715,8 +715,33 @@
     },
     {
       "path": "docs/DroneCore_Universal_設計要件定義書_v0.2.md",
-      "git_blob_sha1": "f03fe4e817b55b225bcf7b25f9d23f0d4eb23c6a",
-      "status": "requirements_v02_pending_owner_approval"
+      "git_blob_sha1": "4f91ebab53d0ae35488253fcad5e6191ba9fa4b1",
+      "status": "requirements_v02_approved_for_rev_a_design"
+    },
+    {
+      "path": "hardware/rev_a_candidate_d_spec/README.md",
+      "git_blob_sha1": "8ce000afa48f910036f3bcfc06dc61670a42c015",
+      "status": "rev_a_spec_review_only"
+    },
+    {
+      "path": "hardware/rev_a_candidate_d_spec/pcba_bom_candidates_rev_a.csv",
+      "git_blob_sha1": "411acb9306b3cbed9f43b4fc777fb3b672ce4f21",
+      "status": "rev_a_spec_review_only"
+    },
+    {
+      "path": "hardware/rev_a_candidate_d_spec/zero_ohm_isolation_map.csv",
+      "git_blob_sha1": "7c11772cb305c26accef5c6fdb4f0f01f9ddaa8d",
+      "status": "rev_a_spec_review_only"
+    },
+    {
+      "path": "hardware/rev_a_candidate_d_spec/test_points_and_swd_pads.csv",
+      "git_blob_sha1": "3b3717beed1587c8034e2eea6fa9e9943c4ede1e",
+      "status": "rev_a_spec_review_only"
+    },
+    {
+      "path": "hardware/rev_a_candidate_d_spec/rev_a_mechanical_and_bringup_spec.json",
+      "git_blob_sha1": "10ba6a90a50da00f9e5f0f5d12aa799798b93fb3",
+      "status": "rev_a_spec_review_only"
     }
   ]
 }

@@ -1,7 +1,7 @@
-# DroneCore Universal 設計要件定義書 v0.2（REV-A-01 統合版・オーナー承認待ち）
+# DroneCore Universal 設計要件定義書 v0.2（オーナー承認済み・Rev A 試作設計基準）
 
-文書ID: `DCU-REQ-001` / 版: `v0.2 (REV-A-01 Candidate)` / 作成日: 2026-12-27 / 基準コミット: `21960ea`
-**REVIEW ONLY — オーナー最終承認待ち。G1〜G8 未合格。製造・通電・飛行は HOLD。**
+文書ID: `DCU-REQ-001` / 版: `v0.2 (Owner Approved for Rev A Design)` / 承認日: 2026-12-27 / 基準コミット: `c570a9e`
+**REVIEW & DESIGN BASELINE — 要件 v0.2 承認済み。G1〜G8 未合格。製造・通電・飛行は HOLD（各ゲートで別途人間承認必須）。**
 
 本書は、旧原本 [v0.1](DroneCore_Universal_設計要件定義書_v0.1.md)（全50要件）および [v0.2草案](DroneCore_Universal_設計要件定義書_v0.2_DRAFT.md)（O-01〜O-21）を保全した上で、その後の全オーナー判断（**O-22〜O-30**）、[ADR-013](adr/ADR-013-architecture-d-x500-pricing-gpl.md)、[ADR-014](adr/ADR-014-mainline-baseline-100p-drv8329-microsd-130-150usd.md)、`CP13-01`〜`05` 技術検証結果、および [Rev A 試作計画](exec-plans/active/PROTO_REVA_PCBA_PLAN.md) を一か所へ統合した設計要件定義書である。人間による最終ゼロベース再設計（O-06）を拘束せず、Rev A 試作設計（`REV-A-02`〜`03`）の正本基準とする。
 

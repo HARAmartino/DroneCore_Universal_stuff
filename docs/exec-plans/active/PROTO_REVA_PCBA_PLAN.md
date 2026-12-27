@@ -23,7 +23,8 @@
 | `REV-A-06` | 段階通電・G1〜G8 | **段階的通電（Bring-up Stage 1〜4）とゲート検証**:<br>・Stage 1: 電流制限電源で3.3V/5Vのみ → 5MCU SWD認識・書込 → IMU/microSD/USB/無線/CAN疎通（G1/G3）<br>・Stage 2: 独立安全遮断無負荷確認（`DRVOFF` ≤ 2.2 µs / `<40 µs`、G8前提）<br>・Stage 3: プロペラなし 1ESC→4ESC 低電流回転・OCP・波形確認（G2/G8）<br>・Stage 4: PD充電/BMS単体試験（G4）→ X500 v2 熱/推力ベンチ試験（G5/G6/G7）→ 実機飛行審査（人間承認） | **各Stage人間承認・安全監視下** | 各Stage実測ログ、G1〜G8証跡（未合格ゲートを合格にしない） |
 
 ## 3. 進捗ログ
-- **2026-12-27 `REV-A-01`（統合版作成完了・オーナー承認待ち）**: [設計要件定義書 v0.2](../../DroneCore_Universal_設計要件定義書_v0.2.md) を作成し、旧50要件ID・O-01〜O-30・ADR-013/014・CP13-01〜05・Rev A試作方針を統合（旧v0.1原本および旧v0.2草案は保全）。全50要件IDの欠落ゼロを照合済み。オーナー承認後、`REV-A-02`（PCBA適合詳細仕様・0Ω分離マップ・TP台帳）へ進む。
+- **2026-12-27 `REV-A-01`（オーナー承認済み）**: [設計要件定義書 v0.2](../../DroneCore_Universal_設計要件定義書_v0.2.md) を作成し、オーナー承認を取得（Rev A 試作設計の正式基準、G1〜G8未合格・HOLD維持）。
+- **2026-12-27 `REV-A-02`（完了）**: [Rev A 詳細仕様パッケージ](../../../hardware/rev_a_candidate_d_spec/README.md)（22ブロックPCBA適合BOM候補CSV・13系統0Ω分離マップCSV・23箇所TP/5MCU SWDパッドCSV・95×65mm 6層2oz外形＆4段階Bring-up JSON・5自動検査）を作成。`BSC028N06NS`（60V 2.8mΩ）・`TPS3813K33`（3.3VウィンドウWDT）・`TCAN332G`（3.3V CAN FD）・`MR30`/`XT60PW-M`/`JST-GH` を一次資料で固定。次は `REV-A-03`（KiCad 参考回路図・実フットプリント・6層2oz PCBレイアウト作成、ERC/DRC 0エラー確認）。
 
 ## 4. 安全・保全・取消
 - 本計画の追加は製造・通電・飛行の承認ではない。`project/validation_gates.json` の G1〜G8 `not_passed` および `HOLD` を維持する。
