@@ -239,11 +239,15 @@ def check_dcu_resource_audit():
     subprocess.run([sys.executable, str(ROOT / "firmware/dcu/h743-candidate-d-review/scripts/test_candidate_d_resource_audit.py")], check=True)
     print("DCU resource audit: table consistency only; no hardware, build, or safety approval")
 
+def check_cp13_02_safety():
+    subprocess.run([sys.executable, str(ROOT / "hardware/safety/cp13_02_candidate_d_safety/scripts/test_cp13_02_safety_audit.py")], check=True)
+    print("CP13-02 safety audit: structural review only; G8 not passed, release HOLD")
+
 CHECKS = {"repository":check_repository, "pinout":check_pinout,
           "bom":check_bom, "kicad":check_kicad, "requirements":check_requirements,
           "bom_comparison":check_bom_comparison, "research_audit":check_research_audit,
           "elf_evidence":check_elf_evidence, "manufacturing_cost":check_manufacturing_cost,
-          "dcu_resource_audit":check_dcu_resource_audit}
+          "dcu_resource_audit":check_dcu_resource_audit, "cp13_02_safety":check_cp13_02_safety}
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

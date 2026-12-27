@@ -637,6 +637,26 @@
       "path": "firmware/dcu/h743-candidate-d-review/dma_tim_irq_allocation_candidate_d.csv",
       "git_blob_sha1": "18c7de36479b614cbcef2034cffe4ce309502681",
       "status": "resource_audit_review_only"
+    },
+    {
+      "path": "hardware/safety/cp13_02_candidate_d_safety/README.md",
+      "git_blob_sha1": "a51667fb5e35ff6a14084ca26d7babac61c681b4",
+      "status": "safety_review_only"
+    },
+    {
+      "path": "hardware/safety/cp13_02_candidate_d_safety/esc_mcu_gate_driver_comparison.csv",
+      "git_blob_sha1": "b974ab5c74fd4f7089e90e85093d65465a4dce79",
+      "status": "safety_review_only"
+    },
+    {
+      "path": "hardware/safety/cp13_02_candidate_d_safety/fmea_and_fault_injection_plan.csv",
+      "git_blob_sha1": "254f3da1f7c6413a0089d1442a0ca58cce2744a7",
+      "status": "safety_review_only"
+    },
+    {
+      "path": "hardware/safety/cp13_02_candidate_d_safety/dual_dcu_and_modular_boundaries.json",
+      "git_blob_sha1": "78873cac5c50929a5de9ad3c20d61097d9e0baac",
+      "status": "safety_review_only"
     }
   ]
 }

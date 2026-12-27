@@ -22,6 +22,7 @@
 
 ## 3. 進捗ログ
 - **2026-12-26 `CP13-01`（完了・レビュー用静的割当）**: [候補D資源レビュー](../../../firmware/dcu/h743-candidate-d-review/README.md)（73ピン割当CSV・TIM/ADC/DMA/EXTI割当CSV・ボード定義JSON・7自動検査）を作成。ST公式 XML（`STM32H743VITx.xml`/`STM32H743ZITx.xml`/`GPIO-STM32H747_gpio_v1_0_Modes.xml`）および固定 NuttX `stm32h7x3xx_dmamux.h` と照合し、**LQFP100（`STM32H743VIT6`、82 I/O）に全73信号（DShot×4、AUX×4、FDCAN1/2、5 UART、2 IMU、2 I2C、SPI3ログ、USB、4ch ADC1、独立安全、2台連携インターロック）が競合ゼロ（予備9 I/O）で収まること**、および LQFP144（`H743ZIT6`）が100%互換上位構成（予備41 I/O）であることを確認。旧競合 C-01（`TIM8`-HRT）・C-02（`ADC3` 10ch集中）・C-04（`PA9`）を解消し、DMA1/2 16/16ストリームと9 EXTIラインを重複ゼロで候補割当した。D-Cache/MPU・NVIC優先度・実ビルド（`CP13-04`）とUSB VBUS/2台電源安全回路（`CP13-02`）は次工程。
+- **2026-12-26 `CP13-02`（完了・レビュー用安全/比較設計）**: [CP13-02安全レビュー](../../../hardware/safety/cp13_02_candidate_d_safety/README.md)（ESC MCU/ゲートドライバ比較CSV・12故障モードFMEA/故障注入計画CSV・2台DCU/派生境界JSON・4自動検査）を作成。ESC MCU第一比較基準を `STM32G071`（AM32 GPL-3.0）、ゲートドライバ第一安全基準候補として **`TI DRV8329`**（4.5–60V、4×5mm、TI 1kU参考 $1.355×4=$5.42、**専用独立遮断 `DRVOFF` 最大2.2 µs**、内蔵 `VDS_OCP`/`SEN_OCP`/1×CSA/`nFAULT`）を抽出し DISC-02 を整理（`DRV8300D`＋外付安全/OCPは O-27 低価格派生候補、`DRV8323H` は旧対照）。`SAFE_PERMIT -> DRVOFF` 独立ハードウェア遮断、`CHG-004` 充電中ハードウェア禁止、`NET-004` 通信断非ハードカット、O-26 2台DCUインターロック切替＋電源逆流防止（理想ダイオードOR）、O-27 3層モジュラー境界を定義。全FMEA項目は `unverified_review_only`、G8未合格・HOLD維持。次は `CP13-03`（X500 v2基準の電力・熱・充電定格定義）。
 
 ## 4. 制約・保全・取消
 - 旧 v0.1 要件原本・旧 v0.3 ピン表・旧 BOM・R-001 報告原本および `COMPARISON.md` は保全する。

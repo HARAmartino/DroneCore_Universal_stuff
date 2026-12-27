@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "review_only": true,
+  "approved_for_manufacturing": false,
+  "release_status": {
+    "manufacturing": "HOLD",
+    "energization": "HOLD",
+    "flight": "HOLD"
+  },
+  "gates_passed": [],
+  "adr_basis": "docs/adr/ADR-013-architecture-d-x500-pricing-gpl.md",
+  "owner_decisions": ["O-22", "O-23", "O-24", "O-25", "O-26", "O-27"],
+  "independent_safety_architecture": {
+    "primary_gate_driver_candidate": "TI DRV8329 (dedicated DRVOFF pin, 0.5-2.2 us digital shutdown delay, built-in VDS_OCP/SEN_OCP/OTSD/nFAULT + 1x CSA)",
+    "legacy_reference_gate_driver": "TI DRV8323H (nSLEEP + VDS_OCP + 3x CSA, larger 6x6mm)",
+    "low_cost_derivative_gate_driver": "TI DRV8300D + external GVDD cutoff MOSFET/bleed + external OCP comparator/latch (requires bench <40 us proof)",
+    "safe_permit_logic_equation": "SAFE_PERMIT = ARM_REQ AND HW_WDT_OK AND (NOT HW_CHG_ACTIVE) AND EXT_INTERLOCK_OK AND USER_SAFE_OK",
+    "driver_shutdown_mapping": "DRVOFF = NOT SAFE_PERMIT (hardware pull-up on DRVOFF ensures fail-safe OFF during reset/boot/power-loss)",
+    "fault_feedback_to_fc": [
+      "ESC_FAULT_OR_N (PC5 / EXTI5): wired-OR open-drain nFAULT from all 4 gate drivers",
+      "SAFETY_STATE_IN (PE15 / EXTI15): readback of actual hardware SAFE_PERMIT rail",
+      "EXT_INTERLOCK_IN (PD11 / EXTI11): readback of external/peer DCU interlock"
+    ],
+    "non_negotiable_rules": [
+      "Firmware IRQ or heartbeat alone is NEVER treated as independent protection",
+      "USB-C PD charging active MUST inhibit motor drive in hardware (CHG-004)",
+      "RC/Wi-Fi comm loss MUST NOT hard-cut motors in hardware; handled by on-board FC failsafe (NET-004, docs/SAFETY.md)"
+    ]
+  },
+  "o26_dual_dcu_hardware_readiness": {
+    "goal": "Keep 2-board DCU operation (octocopter 4+4 or redundant experimentation) physically possible without bloating single-board cost or requiring dual-FC redundant FW at launch",
+    "interfaces_reserved_in_cp13_01": {
+      "primary_can": "FDCAN1 (PD0/PD1) - DroneCAN external ESCs/peripherals",
+      "inter_dcu_can": "FDCAN2 (PB12/PB13) - dedicated board-to-board CAN bus",
+      "inter_dcu_uart": "UART7 (PE8/PE7) - optional fast serial sync or ESC telemetry",
+      "safety_interlock": "EXT_INTERLOCK_OUT (PD10 open-drain) + EXT_INTERLOCK_IN (PD11 EXTI11)"
+    },
+    "electrical_requirements": {
+      "interlock_mode_selection": "Solder-bridge / jumper selects whether EXT_INTERLOCK_IN gates local SAFE_PERMIT (ground E-STOP coupled mode) or notifies FC EXTI11 only (octo split-flight mode so 1 dead board does not kill the other 4 healthy motors)",
+      "standalone_default": "Weak pull-up on EXT_INTERLOCK_IN ensures single-board DCU runs normally with connector unplugged",
+      "power_backfeed_protection": "Inter-DCU connector MUST NOT short 5V or VBAT rails directly between boards; 5V logic inputs use ideal-diode OR-ing (LM74700-Q1 / TPS2121 class) and USB VBUS blocking diodes",
+      "ground_reference": "Single-point star/reference GND between boards via CAN/interlock harness to avoid high-current ESC return ground loops",
+      "single_board_cost_impact": "Minimal (1 small connector + ESD diode array + open-drain FET + jumper; no expensive dedicated dual-FC arbiter IC on main board)"
+    }
+  },
+  "o27_derivative_modular_boundaries": {
+    "core_layer_shared_across_derivatives": [
+      "FC MCU core pin contract (TIM1 CH1..4 DShot, SPI1 IMU1, I2C1 Baro/SNS, USART1 RC, USB FS, SWD)",
+      "4x independent ESC DShot boundary (AM32 GPL-3.0 on G071/AT32 or Bluejay on micro)",
+      "Independent hardware SAFE_PERMIT -> DRVOFF shutdown path (ARM_REQ + HW_WDT)"
+    ],
+    "swappable_power_layer": [
+      "3S-6S 20A X500 v2 class (DRV8329 + 60V MOSFETs + USB-C PD 60W BQ25756E/BQ76942) — Mainline",
+      "1S-2S micro derivative (low-voltage 20-30V integrated FET driver / 5A class + simple 1S-2S USB charger)",
+      "Low-cost 30 USD class derivative (DRV8300D + external OCP or simplified 4S quad-only power stage)"
+    ],
+    "dnp_optional_layer": [
+      "2nd IMU (SPI4: PE2/3/4/5/6)",
+      "On-board ESP32-C5 wireless (USART2 + PD4/PD7/PB15)",
+      "USB-C PD 60W charger + BMS (I2C2 + PD2/PD3/PC8/PC9)",
+      "External AUX 5-8 PWM/DShot (TIM4: PD12..15)",
+      "FDCAN1 / FDCAN2 transceivers (PD0/1, PB12/13)",
+      "Dual-DCU safety interlock connector (PD10/PD11)"
+    ]
+  }
+}

@@ -220,4 +220,11 @@ R-001 統合比較（`COMPARISON.md`）の4論点および多発機・2台運用
 - `buildable=false`・`review_only=true`、旧 `h743-review`・旧v0.3表・G1〜G8未合格・製造/通電/飛行 HOLD を維持。残件は D-Cache/MPU・NVIC優先度・実ビルド（`CP13-04`）と独立安全遮断・2台電源/インターロック回路（`CP13-02`）。次は `CP13-02`。
 - **O-27 追記（2026-12-26）**: 将来の低価格版（30 USD級）・1S/2S対応版・クアッド特化型等の派生型を作りやすくしておく本人方針を [OWNER_DECISIONS.md](docs/OWNER_DECISIONS.md)（O-27）と [CP-13計画](docs/exec-plans/active/CP13_CANDIDATE_D_INTEGRATED_DESIGN.md) へ反映。現行の候補D（内部DShot境界＋100p/144p互換）構造を維持し、コア層と差し替え/間引き（DNP）可能層の分離を `CP13-02` 以降で意識する。
 
+## CP13-02 候補D ESC MCU・ゲートドライバ比較・独立安全遮断・2台/派生境界レビュー（2026-12-26）
+[CP13-02安全レビュー](hardware/safety/cp13_02_candidate_d_safety/README.md)（`esc_mcu_gate_driver_comparison.csv`, `fmea_and_fault_injection_plan.csv`, `dual_dcu_and_modular_boundaries.json`, 4自動検査）を作成し、4成果物を `artifact_manifest.json` へ登録、`scripts/validate_repository.py`（`cp13_02_safety`）へ接続した。
+- **DISC-01（ESC MCU）**: `STM32G071G8U6/GBU6`（AM32 GPL-3.0 主要上流・ST供給網）を第一比較基準、`AT32F421` を低価格派生代替、`EFM8BB21` を1S/2S超小型派生参考として整理。
+- **DISC-02（ゲートドライバ・独立遮断）**: **`TI DRV8329`**（4.5–60V、4×5mm=80mm²/4基、TI 1kU参考 $1.355×4=$5.42、**専用独立遮断 `DRVOFF` 最大2.2 µs**、内蔵 `VDS_OCP`/`SEN_OCP`/1×CSA/`nFAULT`）を主力第一安全比較基準として抽出。`DRV8323H`（6×6mm=144mm²、$5.63）より小型・安価で外付安全/OCP不要。`DRV8300D`＋外付 `GVDD` 遮断/OCP は O-27 低価格派生候補として分離。
+- **FMEA・O-26・O-27**: 12故障モード（`FMEA-01`〜`12`：`SAFE_PERMIT -> DRVOFF` 独立WDT、`CHG-004` 充電中ハードウェア禁止、`NET-004` 通信断非ハードカット、O-26 2台DCUインターロック切替＋理想ダイオード電源逆流防止、O-27 3層モジュラー/DNP境界）を定義。全件 `unverified_review_only`、G1〜G8未合格、製造・通電・飛行 HOLD 維持。次は `CP13-03`（X500 v2基準の電力・熱・充電定格定義）。
+
+
 

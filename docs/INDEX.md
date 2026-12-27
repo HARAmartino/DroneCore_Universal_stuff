@@ -71,4 +71,7 @@
 
 - [CP13-01 DCU 候補D（100p/144p）資源割当レビュー](../firmware/dcu/h743-candidate-d-review/README.md) / [ボード定義JSON](../firmware/dcu/h743-candidate-d-review/board_definition_candidate_d.json) / [73ピン割当CSV](../firmware/dcu/h743-candidate-d-review/pinout_candidate_d_100p_144p.csv) / [DMA・TIM・EXTI割当CSV](../firmware/dcu/h743-candidate-d-review/dma_tim_irq_allocation_candidate_d.csv)。ST固定XMLと固定NuttXによるLQFP100/144両対応の競合ゼロ候補表（`buildable=false`、G1/実機/安全合格ではない）。
 
+- [CP13-02 候補D ESC/ゲートドライバ比較・独立安全遮断・2台DCU/派生境界レビュー](../hardware/safety/cp13_02_candidate_d_safety/README.md) / [比較CSV](../hardware/safety/cp13_02_candidate_d_safety/esc_mcu_gate_driver_comparison.csv) / [FMEA・故障注入計画CSV](../hardware/safety/cp13_02_candidate_d_safety/fmea_and_fault_injection_plan.csv) / [2台・派生境界JSON](../hardware/safety/cp13_02_candidate_d_safety/dual_dcu_and_modular_boundaries.json)。`STM32G071` + `TI DRV8329`（`DRVOFF` ≤ 2.2 µs）第一安全比較基準、12故障モード、O-26/O-27境界（全件未実証、G8未合格・HOLD）。
+
+
 
