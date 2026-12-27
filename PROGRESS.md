@@ -1,14 +1,14 @@
 # 作業引き継ぎ
-更新: 2026-12-15。開始時のGit基準: 94eb1a41e058584952af35d3b7aa2171e6dfaf4d。
+更新: 2026-12-28（最新基準: ADR-014 / 要件v0.2承認済み / REV-A-01〜03.5完了 / REV-A-04・O-09準備完了）。
 
-要件/基本設計 v0.1、ピン/AF/ADC/BEMF/安全表 v0.3、再構成KiCad文書シート、v0.3-PL0 PCB仮配置を管理中。
-原ZIPは未回収。PCBは64仮外形、パッド/配線なし。KiCad読込・ERC/DRC・実機は未確認。G1～G8未合格。
-ハーネス導入時に原資料との内容照合を実施: docs/DroneCore_Universal_設計要件定義書_v0.1.md=一致 / design_data/DroneCore_Universal_H743_176pin_assignment_v0.1.csv=一致 / design_data/DroneCore_Universal_概算BOM_v0.1.csv=一致。改行/BOM差を除く内容比較。
+- **現行主力基準（ADR-014 / 候補D）**: `STM32H743VIT6`（LQFP100）＋ `STM32G071`×4（AM32 GPL-3.0）＋ `TI DRV8329`×4（`DRVOFF`独立遮断）＋ 4-bit microSD（`SDMMC1`）、95×65mm 6層2oz PCB、初期主力価格帯 130〜150 USD。
+- **完了済みのAI設計・検証資料**: [設計要件定義書 v0.2](docs/DroneCore_Universal_設計要件定義書_v0.2.md)（オーナー承認済み）、[REV-A-02仕様](hardware/rev_a_candidate_d_spec/README.md)、[REV-A-03 KiCad 8参考設計](hardware/kicad_rev_a_candidate_d/README.md)（150部品・未配線参考配置・`kicad-cli 8.0.9` ERC 0 / DRC 0違反）、[REV-A-03.5 G1〜G8シミュレーション基盤](hardware/simulation/dcu_sim_harness/README.md)（`VIOLATED` 0件）。旧v0.1原本・v0.3 CSV・再構成KiCad（v0.3-PL0）は履歴として保全中（原ZIP未回収は変わらず）。
+- **ゲート・安全状態**: **G1〜G8 全未合格、製造・通電・飛行 `HOLD`**。人間ゼロベース再設計前提（O-06）維持。
 
 次の作業:
-1. [G1資源割当](docs/exec-plans/active/G1_RESOURCE_ALLOCATION.md): ADC/TIM/DMA/IRQ、PX4所有権とトリガー競合を再現可能な形で検証。
-2. 独立故障停止、BEMF、ESC電気設計のレビュー。
-3. USB充電・電池保護詳細設計。
+1. [REV-A-04 人間レビュー・KiCad対話配線・試作製造承認](docs/REV_A_04_HUMAN_REVIEW_AND_ROUTING_CHECKLIST.md): 人間による安全/電源ゼロベース検算・対話配線・試作Rev A限定サインオフ。
+2. [O-09 ハードウェアOSSライセンス選定・公開準備](docs/O09_LICENSE_AND_RELEASE_READINESS.md): リポジトリは既にGitHub上でPublic状態のため、正式`LICENSE`/SPDX適用および権利・秘密確認のオーナー承認。
+3. `REV-A-05`（試作最小ロット発注）→ `REV-A-06`（段階通電 Stage 1〜4・G1〜G8実測検証）。
 
 静的CIの結果は実行履歴で確認。製造・通電・飛行はHOLD。
 
@@ -281,10 +281,10 @@ Google DeepMind（BTTF `arXiv:2610.06790v2`）・Anthropic（Diode協業）・Op
 2. [docs/O09_LICENSE_AND_RELEASE_READINESS.md](docs/O09_LICENSE_AND_RELEASE_READINESS.md) & [docs/LICENSE_INVENTORY.csv](docs/LICENSE_INVENTORY.csv): O-25（AM32 GPL-3.0）反映、CERN-OHL v2.0（S/W/P）比較、Private公開前チェックリスト・公開タイミング案（ライセンス未適用・Private設定維持・オーナー承認待ち）。
 - G1〜G8未合格、製造・通電・飛行 **HOLD** 維持。次はオーナーによる **`REV-A-04` 人間レビュー／対話配線** および **`O-09` ライセンス・公開タイミング判断**。
 
-
-
-
-
-
-
-
+## 全フォルダ横断の陳腐化監査・ドキュメント同期（2026-12-28）
+`ADR-013/014`・要件v0.2承認・`REV-A-01〜04`・`REV-A-03.5` 完了後に旧状態（2026-12-14〜15時点の176p単一MCU/DRV8323H/v0.1/64仮外形/Private想定）のまま残っていた横断ドキュメント・台帳・計画ヘッダを一括同期した。
+- **ルート**: `README.md`, `PROGRESS.md`冒頭サマリ, `AGENTS.md`, `ARCHITECTURE.md`, `CHANGELOG.md`
+- **docs/**: `DESIGN.md`, `QUALITY_SCORE.md`, `COST_TARGET_STRATEGY.md`, `CORE_PRINCIPLES.md`, `OPEN_SOURCE_POLICY.md`, `O09_LICENSE_AND_RELEASE_READINESS.md`, `INDEX.md`（GitHub Public化済み反映・76ピン表記修正・v0.2承認反映）
+- **docs/exec-plans/active/**: `CP13_CANDIDATE_D_INTEGRATED_DESIGN.md`, `PROTO_REVA_PCBA_PLAN.md`, `REQUIREMENTS_V02.md`, `MULTI_AGENT_RESEARCH_SETUP.md`, `G1_RESOURCE_ALLOCATION.md`, `MULTI_FIRMWARE_20A.md` の状態同期
+- **project/・firmware/・hardware/・scripts/・skills/**: `feature_list.json`, `known_issues.json`, `validation_gates.json`（G1〜G8 `not_passed`・`HOLD`・`passes: false` は厳格維持）, `firmware/README.md`, `firmware/AGENTS.md`, `hardware/AGENTS.md`, `scripts/README.md`, `skills/stm32-resource-review/SKILL.md`
+- 旧v0.1原本・v0.2草案・v0.3 CSV・再構成KiCad・過去ADR/調査報告は保全。`scripts/validate_repository.py` および `tests/static` 全合格を確認。
