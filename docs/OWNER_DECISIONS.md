@@ -34,6 +34,7 @@
 | O-27 | 将来的に低価格版（30 USD級）・1S/2S対応版・クアッドコプター特化型などの用途別派生製品を作りやすくしておく（現状の主力方針で問題なければ維持）。 | O-19/20/24の具体化。候補Dの内部DShot境界を維持し、回路・ブロック設計を「コア層（FC/DShot×4/基本安全）」と「差し替え・間引き可能層（パワー段電圧電流クラス/PD充電/2nd IMU/無線/AUX/FDCAN2/2台連携）」に分離して派生しやすい構造を保つ。主力の必須要件・安全ゲートは緩和しない。 | CONFIRMED_DESIGN_PREFERENCE |
 | O-28 | 初期主力は現行フル仕様を維持し、販売価格目標を 130〜150 USD 帯とする。 | O-24の具体化。CP13-05の採算性感度を踏まえ、100 USDちょうどを狙うための初期機能削減は行わない。達成・正式見積は未証明。 | CONFIRMED_TARGET |
 | O-29 | 初期主力の基準構成を `STM32H743VIT6`（LQFP100）＋ `STM32G071`×4 ＋ `TI DRV8329`×4 とし、ログ媒体は 4-bit microSD（`SDMMC1`）単独とする。 | [ADR-014](adr/ADR-014-mainline-baseline-100p-drv8329-microsd-130-150usd.md)。旧案の `SPI3` NOR Flash を置換し、76使用/予備6 I/O・DMA2 2本解放。正式回路・人間ゼロベース再設計（O-06）の基準構成であり、G1〜G8未合格・製造/通電/飛行HOLDは維持。 | CONFIRMED |
+| O-30 | 初回試作プロトタイプ（Rev A）は、ブロック分離用0Ω抵抗／ジャンパと測定テストポイントを備えた1枚統合基板として設計し、PCBサービス（PCBA最小ロット 2〜5枚）で製作する（案A）。 | [Rev A試作計画](exec-plans/active/PROTO_REVA_PCBA_PLAN.md)。設計→人間レビュー・試作製造承認→発注→段階通電（Stage 1〜4）→G1〜G8検証の順で進める。製造・通電・飛行は各ゲートでの人間承認が必須（HOLD維持）。 | CONFIRMED |
 
 後続回答の原文は [PRODUCT_VISION.md](PRODUCT_VISION.md) 対話3-4・4・4-2・4-3・5・5-2・5-3・5-4・5-5・6・6-2・7・7-2・7-3・7-4・7-5・8、現行要件差分は [REQUIREMENTS_CURRENT.md](REQUIREMENTS_CURRENT.md)、[ADR-010](adr/ADR-010-multi-firmware-20a.md)、[ADR-013](adr/ADR-013-architecture-d-x500-pricing-gpl.md)、[ADR-014](adr/ADR-014-mainline-baseline-100p-drv8329-microsd-130-150usd.md) を参照。
 

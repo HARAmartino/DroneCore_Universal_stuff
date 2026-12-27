@@ -81,6 +81,9 @@
 
 - [ADR-014 初期主力基準構成の確定](adr/ADR-014-mainline-baseline-100p-drv8329-microsd-130-150usd.md)（O-28〜29：`H743VIT6` LQFP100 + `G071`×4 + `DRV8329`×4 + 4-bit microSD単独 + 130〜150 USD帯）。
 
+- [試作プロトタイプ Rev A（PCBサービス PCBA・段階通電）計画](exec-plans/active/PROTO_REVA_PCBA_PLAN.md)（O-30 / 案A：`REV-A-01` 要件v0.2確定 → `REV-A-02` PCBA適合詳細仕様/0Ω分離 → `REV-A-03` KiCad設計 → `REV-A-04` 人間製造前承認 → `REV-A-05` 最小ロット発注 → `REV-A-06` 段階通電・G1〜G8）。
+
+
 
 
 
