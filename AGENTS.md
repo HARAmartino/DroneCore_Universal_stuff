@@ -86,3 +86,6 @@ AI成果は参考案・仮説・検証資料。人間が要求と一次資料か
 - **主力基準構成（O-22/23/25/28/29）**: `STM32H743VIT6`（LQFP100）＋ `STM32G071`×4（AM32 GPL-3.0）＋ `TI DRV8329`×4（`DRVOFF`独立遮断）＋ 4-bit microSD（`SDMMC1`）単独。X500 v2（4S）基準の20A級バースト（6Sはディレーティング）、目標価格帯 130〜150 USD。
 - **拡張・派生余地（O-26/27）**: AUX×4・FDCAN×2・2台DCU連携用インターロック/電源逆流防止・3層モジュラー構造を維持。
 - **試作 Rev A（O-30）**: [PROTO_REVA_PCBA_PLAN.md](docs/exec-plans/active/PROTO_REVA_PCBA_PLAN.md) に従い、0Ω分離・テストポイント・5MCU SWDを備えた1枚統合基板で段階通電（Stage 1〜4）を行う。`REV-A-04` 人間レビュー・対話配線・試作製造承認サインオフまで製造出力禁止・G1〜G8 `HOLD` 維持。
+
+## アイデア帳（未承認メモの分離）
+[docs/ideas/README.md](docs/ideas/README.md) は派生型・拡張などの未承認アイデア帳（`artifact_manifest.json` 対象外）。派生検討や本人指示時のみ参照し、記載内容を現行主力仕様（v0.2・Rev A・`feature_list.json`・G1〜G8）へ無断適用しない。昇格は `OWNER_DECISIONS.md` / `ADR` / `exec-plans/` を経由する。
