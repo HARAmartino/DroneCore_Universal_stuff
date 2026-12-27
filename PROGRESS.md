@@ -251,6 +251,15 @@ R-001 統合比較（`COMPARISON.md`）の4論点および多発機・2台運用
 - 1枚統合基板での安全Bring-up（Stage 1〜4）のため、ESC 1〜4 個別VBAT分離（`ISO-01A〜D`）・充電分離（`ISO-02`）・電源レール分離（`ISO-03〜07`）・安全/2台モード/CHG-004試験ジャンパ（`ISO-08〜10`）および5MCU底面SWDパッドを定義。
 - G1〜G8未合格、製造・通電・飛行 **HOLD** 維持。次は `REV-A-03`（KiCad 参考回路図・実フットプリント・6層2oz PCBレイアウト、ERC/DRC確認）。
 
+## REV-A-03 試作 Rev A（候補D）KiCad 8 参考回路図・6層2oz PCB配置＆ERC/DRC検証（2026-12-27）
+[hardware/kicad_rev_a_candidate_d/README.md](hardware/kicad_rev_a_candidate_d/README.md) として、旧版（`hardware/kicad_v0.3_review/`, `hardware/kicad_reconstructed_v0.3/`）を保全した独立ディレクトリに **候補D（Rev A）KiCad 8 参考プロジェクト** を生成し、`kicad-cli 8.0.9` で実測 ERC/DRC を実行した。
+- **回路図（5階層シート・150部品）**: `STM32H743VIT6` 全100ピン（ST公式 `STM32H743VITx.xml` 準拠: 使用76 / 予備6 `no_connect` / 電源・制御18）、4×ESC（`STM32G071`＋`TI DRV8329`＋`BSC028N06NS`×24＋`MR30`×4）、USB-C PD 60W/充電/BMS（`TPS25730A`/`BQ25756E`/`BQ76942`＋H-11 `PA9`分圧クランプ）、独立ハードウェア安全回路（`TPS3813K33`＋`SN74LVC`→`DRVOFF_BUS`）、13系統0Ω分離、18 TP＋5-MCU SWD。
+- **PCB（95×65 mm・6層 2oz FR4 TG170 ENIG）**: 150フットプリント（4ゾーン配置・両面実装）、M3取付穴×8（内側30.5×30.5mm＋外側4隅）、`ESP32-C5` アンテナ銅箔キープアウト、`In1.Cu` 2oz GNDプレーン、`In4.Cu` 2oz `VBAT_MAIN`/`3V3_FC` 分割プレーン、裏面5-MCU SWDポゴパッド集約。
+- **KiCad 8.0.9 CLI 実測結果**:
+  - `kicad-cli sch erc --severity-all --exit-code-violations`: **0 Errors / 0 Warnings**（[erc_report.json](hardware/kicad_rev_a_candidate_d/verification/erc_report.json)）
+  - `kicad-cli pcb drc --severity-all`: **0 Violations（0 Errors / 0 Warnings）**（[drc_report.json](hardware/kicad_rev_a_candidate_d/verification/drc_report.json)、銅箔パターン引き回しは人間対話配線用に未配線 `451 unconnected_items` と明記）
+- **安全・ゲート状態**: 製造出力（Gerber/Drill/CPL）は未生成。G1〜G8未合格、**製造・通電・飛行 `HOLD`** 維持（O-06 人間ゼロベース再設計の参考案）。次は **`REV-A-04`（人間による製造前ゼロベース安全/電源レビュー・対話配線・試作製造承認）**。
+
 
 
 

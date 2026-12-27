@@ -742,6 +742,96 @@
       "path": "hardware/rev_a_candidate_d_spec/rev_a_mechanical_and_bringup_spec.json",
       "git_blob_sha1": "10ba6a90a50da00f9e5f0f5d12aa799798b93fb3",
       "status": "rev_a_spec_review_only"
+    },
+    {
+      "path": "hardware/kicad_rev_a_candidate_d/README.md",
+      "role": "rev_a_03_kicad_reference",
+      "status": "review_only",
+      "git_blob_sha1": "ca6e4368baabbf273173abe7da8b43b89ccdf484"
+    },
+    {
+      "path": "hardware/kicad_rev_a_candidate_d/DroneCore_Universal_RevA.kicad_pro",
+      "role": "rev_a_03_kicad_reference",
+      "status": "review_only",
+      "git_blob_sha1": "ae0b6fa82c281c210be9ae1da88afb57996fa2a3"
+    },
+    {
+      "path": "hardware/kicad_rev_a_candidate_d/DroneCore_Universal_RevA.kicad_sch",
+      "role": "rev_a_03_kicad_reference",
+      "status": "review_only",
+      "git_blob_sha1": "40306d8b1675b224267d77b8d127410b56162f84"
+    },
+    {
+      "path": "hardware/kicad_rev_a_candidate_d/01_FC_STM32H743_Sensors_SD.kicad_sch",
+      "role": "rev_a_03_kicad_reference",
+      "status": "review_only",
+      "git_blob_sha1": "0c39d7bbf8db26c825e8213a1025272746092aef"
+    },
+    {
+      "path": "hardware/kicad_rev_a_candidate_d/02_ESC_4x_G071_DRV8329.kicad_sch",
+      "role": "rev_a_03_kicad_reference",
+      "status": "review_only",
+      "git_blob_sha1": "eb0c023297b6be0552fe6a8e95fca9ce550c4ca4"
+    },
+    {
+      "path": "hardware/kicad_rev_a_candidate_d/03_Power_Safety_DualDCU.kicad_sch",
+      "role": "rev_a_03_kicad_reference",
+      "status": "review_only",
+      "git_blob_sha1": "265650b212dc5700fa6c6c5d590ece979cce820d"
+    },
+    {
+      "path": "hardware/kicad_rev_a_candidate_d/04_USBC_PD_Charger_BMS.kicad_sch",
+      "role": "rev_a_03_kicad_reference",
+      "status": "review_only",
+      "git_blob_sha1": "d8356647e779d0f40a6474df0d92bd76d2492454"
+    },
+    {
+      "path": "hardware/kicad_rev_a_candidate_d/DroneCore_Universal_RevA.kicad_pcb",
+      "role": "rev_a_03_kicad_reference",
+      "status": "review_only",
+      "git_blob_sha1": "a457d09eb0a27ed2d83e38c0e2d9c24cfde5d740"
+    },
+    {
+      "path": "hardware/kicad_rev_a_candidate_d/PCB_PLACEMENT_RevA.csv",
+      "role": "rev_a_03_kicad_reference",
+      "status": "review_only",
+      "git_blob_sha1": "bb28b8dac2a4220af97b676cded5bea4730f1186"
+    },
+    {
+      "path": "hardware/kicad_rev_a_candidate_d/DCU_RevA.kicad_sym",
+      "role": "rev_a_03_kicad_reference",
+      "status": "review_only",
+      "git_blob_sha1": "c6a461ee427a697e15c4bd09c289c99cb38cfd9c"
+    },
+    {
+      "path": "hardware/kicad_rev_a_candidate_d/verification/erc_report.json",
+      "role": "rev_a_03_kicad_reference",
+      "status": "review_only",
+      "git_blob_sha1": "ef51d5bff0cf7fcc4bf2571c6c94cda873de12ae"
+    },
+    {
+      "path": "hardware/kicad_rev_a_candidate_d/verification/erc_report.txt",
+      "role": "rev_a_03_kicad_reference",
+      "status": "review_only",
+      "git_blob_sha1": "259e095c6f3805937a2dadc302303e4e15c36b9c"
+    },
+    {
+      "path": "hardware/kicad_rev_a_candidate_d/verification/drc_report.json",
+      "role": "rev_a_03_kicad_reference",
+      "status": "review_only",
+      "git_blob_sha1": "d10b52aa9fc8d616d8d41ae65f1be9a7dff17ed1"
+    },
+    {
+      "path": "hardware/kicad_rev_a_candidate_d/verification/drc_report.txt",
+      "role": "rev_a_03_kicad_reference",
+      "status": "review_only",
+      "git_blob_sha1": "b6bf1104b39db6c378fafc3ca9b23114aed97369"
+    },
+    {
+      "path": "hardware/kicad_rev_a_candidate_d/verification/DroneCore_Universal_RevA.net",
+      "role": "rev_a_03_kicad_reference",
+      "status": "review_only",
+      "git_blob_sha1": "ac9810bf54592a8228197d0936c12bb88dfb5e8c"
     }
   ]
 }

@@ -1,0 +1,13 @@
+ERC report (2026-12-27T09:13:53+0000, Encoding UTF8)
+
+***** Sheet /
+
+***** Sheet /01_FC_STM32H743_Sensors_SD/
+
+***** Sheet /02_ESC_4x_G071_DRV8329/
+
+***** Sheet /03_Power_Safety_DualDCU/
+
+***** Sheet /04_USBC_PD_Charger_BMS/
+
+ ** ERC messages: 0  Errors 0  Warnings 0

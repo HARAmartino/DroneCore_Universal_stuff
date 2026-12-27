@@ -1,0 +1,34 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-27T09:13:53+0000",
+    "kicad_version": "8.0.9",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/e239a54e-df7d-55b5-8446-79b5eaddd77e",
+            "violations": []
+        },
+        {
+            "path": "/01_FC_STM32H743_Sensors_SD/",
+            "uuid_path": "/e239a54e-df7d-55b5-8446-79b5eaddd77e/92a533e3-2f41-5c1e-9c60-ba6ddddb2190",
+            "violations": []
+        },
+        {
+            "path": "/02_ESC_4x_G071_DRV8329/",
+            "uuid_path": "/e239a54e-df7d-55b5-8446-79b5eaddd77e/718c9145-f373-5c2c-aa87-7e6a42002bf9",
+            "violations": []
+        },
+        {
+            "path": "/03_Power_Safety_DualDCU/",
+            "uuid_path": "/e239a54e-df7d-55b5-8446-79b5eaddd77e/db13637c-12fe-535b-a3eb-52002f9e4284",
+            "violations": []
+        },
+        {
+            "path": "/04_USBC_PD_Charger_BMS/",
+            "uuid_path": "/e239a54e-df7d-55b5-8446-79b5eaddd77e/ab9765b7-814b-5c48-9c1c-2dbf71bf6450",
+            "violations": []
+        }
+    ],
+    "source": "DroneCore_Universal_RevA.kicad_sch"
+}

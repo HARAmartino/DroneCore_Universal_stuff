@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "DCU_RevA")(type "KiCad")(uri "${KIPRJMOD}/DCU_RevA.pretty")(options "")(descr "DroneCore Universal Rev A Reference Footprints"))
+)

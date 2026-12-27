@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "DCU")(type "KiCad")(uri "${KIPRJMOD}/DCU_RevA.kicad_sym")(options "")(descr "DroneCore Universal Rev A Reference Symbols"))
+)

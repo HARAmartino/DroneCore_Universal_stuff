@@ -87,6 +87,8 @@
 
 - [REV-A-02 試作 Rev A 詳細仕様・PCBA適合BOM・0Ω分離・TP台帳](../hardware/rev_a_candidate_d_spec/README.md) / [BOM候補CSV](../hardware/rev_a_candidate_d_spec/pcba_bom_candidates_rev_a.csv) / [0Ω分離マップCSV](../hardware/rev_a_candidate_d_spec/zero_ohm_isolation_map.csv) / [TP・5MCU SWD CSV](../hardware/rev_a_candidate_d_spec/test_points_and_swd_pads.csv) / [外形・Bring-up JSON](../hardware/rev_a_candidate_d_spec/rev_a_mechanical_and_bringup_spec.json)。`REV-A-03` KiCad設計への入力仕様（ERC/DRC・製造未承認、HOLD）。
 
+- [REV-A-03 試作 Rev A（候補D）KiCad 8 参考設計パッケージ](../hardware/kicad_rev_a_candidate_d/README.md) / [階層回路図ルート](../hardware/kicad_rev_a_candidate_d/DroneCore_Universal_RevA.kicad_sch) / [6層2oz 95x65mm参考PCB](../hardware/kicad_rev_a_candidate_d/DroneCore_Universal_RevA.kicad_pcb) / [配置台帳CSV](../hardware/kicad_rev_a_candidate_d/PCB_PLACEMENT_RevA.csv) / [ERCログ](../hardware/kicad_rev_a_candidate_d/verification/erc_report.txt) / [DRCログ](../hardware/kicad_rev_a_candidate_d/verification/drc_report.txt)。`kicad-cli 8.0.9` 実測 ERC 0違反・DRC 0違反（未配線参考配置、製造出力禁止、G1〜G8未合格・HOLD）。
+
 
 
 
