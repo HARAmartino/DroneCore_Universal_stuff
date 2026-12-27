@@ -886,6 +886,18 @@
       "role": "rev_a_sim_harness",
       "status": "review_only",
       "git_blob_sha1": "3d0f6be22afbc6ed625d96bec94be63edf3dcc39"
+    },
+    {
+      "path": "docs/REV_A_04_HUMAN_REVIEW_AND_ROUTING_CHECKLIST.md",
+      "role": "rev_a_04_review_checklist",
+      "status": "review_only",
+      "git_blob_sha1": "f1b9b44321d7b1adef5cf2cd92db29f0aa37c7cb"
+    },
+    {
+      "path": "docs/O09_LICENSE_AND_RELEASE_READINESS.md",
+      "role": "o09_license_readiness",
+      "status": "review_only",
+      "git_blob_sha1": "126c390c26cea00634f480ad6c33116d1d731605"
     }
   ]
 }

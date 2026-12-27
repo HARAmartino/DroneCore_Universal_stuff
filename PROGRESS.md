@@ -275,6 +275,12 @@ Google DeepMind（BTTF `arXiv:2610.06790v2`）・Anthropic（Diode協業）・Op
   - G7（離散イベント通信模擬）: RC CRSF（20%損失時 `500ms` 誤検知0）・`FDCAN2`（`20ms`）`SATISFIED`、`ESP32-C5` 実RFは `NOT_YET_KNOWN`（Stage 1/4引継ぎ）
 - G1〜G8未合格、製造・通電・飛行 **HOLD** 維持。次は **`REV-A-04`（人間レビュー・対話配線・試作製造承認）**。
 
+## REV-A-04 人間レビュー手順書 & O-09 ライセンス・公開準備パッケージ作成（2026-12-27）
+並行作業として以下2点を整備し、`project/artifact_manifest.json` および [INDEX.md](docs/INDEX.md) を同期した。
+1. [docs/REV_A_04_HUMAN_REVIEW_AND_ROUTING_CHECKLIST.md](docs/REV_A_04_HUMAN_REVIEW_AND_ROUTING_CHECKLIST.md): 安全・電源ゼロベース検算、公式フットプリント照合、PCBA/THT仕分け、`REV-A-03.5` シミュレーション知見反映の対話配線ルール（`VBAT_MAIN` 多層並列・USB `W=0.23/S=0.18mm`・Stage 4送風必須）、および試作Rev A限定サインオフ欄。
+2. [docs/O09_LICENSE_AND_RELEASE_READINESS.md](docs/O09_LICENSE_AND_RELEASE_READINESS.md) & [docs/LICENSE_INVENTORY.csv](docs/LICENSE_INVENTORY.csv): O-25（AM32 GPL-3.0）反映、CERN-OHL v2.0（S/W/P）比較、Private公開前チェックリスト・公開タイミング案（ライセンス未適用・Private設定維持・オーナー承認待ち）。
+- G1〜G8未合格、製造・通電・飛行 **HOLD** 維持。次はオーナーによる **`REV-A-04` 人間レビュー／対話配線** および **`O-09` ライセンス・公開タイミング判断**。
+
 
 
 

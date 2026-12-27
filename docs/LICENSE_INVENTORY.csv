@@ -6,3 +6,5 @@ PX4,upstream flight stack,BSD-3-Clause,upstream_declared,https://docs.px4.io/mai
 ArduPilot,upstream flight stack,GPL-3.0-or-later,upstream_declared,https://github.com/ArduPilot/ardupilot/blob/master/README.md,target version not pinned
 Betaflight,upstream flight stack,GPL-3.0 family,upstream_declared,https://github.com/betaflight/betaflight,target version and per-file terms not pinned
 Arduino compatibility,possible dependencies,UNDETERMINED,research_pending,https://support.arduino.cc/hc/en-us/articles/4415094490770-Licensing-for-products-based-on-Arduino,core and libraries to be individually checked
+AM32 ESC firmware,4x STM32G071 ESC MCU (v2.22),GPL-3.0,owner_confirmed_O25,https://github.com/am32-firmware/AM32,O-25 confirmed GPL-3.0 distribution with source offer obligation (CP13-04)
+DCU simulation harness,dcu_sim_harness & verification scripts,BSD-3-Clause,proposed,https://opensource.org/license/bsd-3-clause,independent verification code; unapplied pending O-09 owner approval

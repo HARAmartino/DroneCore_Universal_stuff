@@ -91,6 +91,10 @@
 
 - [ハードウェア事前シミュレーション手法調査](research/HARDWARE_SIMULATION_METHODOLOGY.md) / [再利用シミュレーション基盤（dcu_sim_harness）](../hardware/simulation/dcu_sim_harness/README.md) / [G1〜G8 事前シミュレーション統合マトリクス](../hardware/simulation/dcu_sim_harness/verification/G1_G8_SIMULATION_MATRIX_REV_A.md) / [ngspice レポート](../hardware/simulation/dcu_sim_harness/verification/SIM_REPORT_REV_A.md)。`ngspice-42`（9回路36ラン）＋95×65mm 2D熱PDE＋SI/IPC-2152＋ARM Cortex-M7/QEMU/RTA＋G7通信模擬（全項目 `VIOLATED` 0件、未確定分は Stage 1〜4 実測引継ぎ、G1〜G8未合格・HOLD）。
 
+- [REV-A-04 製造前人間レビュー・KiCad 対話配線・試作製造承認チェックリスト](REV_A_04_HUMAN_REVIEW_AND_ROUTING_CHECKLIST.md) — 安全/電源ゼロベース確認・公式フットプリント照合・シミュレーション知見反映の対話配線ルール・試作限定サインオフ欄（製造・通電・飛行 HOLD）。
+
+- [O-09 ハードウェアOSSライセンス選定・公開準備パッケージ](O09_LICENSE_AND_RELEASE_READINESS.md) — O-25（AM32 GPL-3.0）反映版、CERN-OHL v2.0（S/W/P）比較、Private公開前チェックリスト・公開タイミング案（未適用・オーナー承認待ち）。
+
 
 
 
