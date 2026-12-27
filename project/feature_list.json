@@ -4,11 +4,12 @@
     {
       "id": "F01",
       "title": "要件/基本設計",
-      "status": "review",
+      "status": "approved_v0.2_rev_a",
       "gates": [
         "G1"
       ],
       "design": [
+        "docs/DroneCore_Universal_設計要件定義書_v0.2.md",
         "docs/DroneCore_Universal_設計要件定義書_v0.1.md",
         "docs/DroneCore_Universal_電子基板ハードウェア基本設計書_v0.1.md"
       ],
@@ -18,11 +19,13 @@
     {
       "id": "F02",
       "title": "H743資源",
-      "status": "candidate",
+      "status": "candidate_d_rev_a_sim_checked",
       "gates": [
         "G1"
       ],
       "design": [
+        "firmware/dcu/h743-candidate-d-review/pinout_candidate_d_100p_144p.csv",
+        "firmware/dcu/h743-candidate-d-review/dma_tim_irq_allocation_candidate_d.csv",
         "hardware/kicad_v0.3_review/STM32H743_176pins_v0.3_review.csv"
       ],
       "passes": false,
@@ -31,12 +34,14 @@
     {
       "id": "F03",
       "title": "4ESC",
-      "status": "not_implemented",
+      "status": "rev_a_kicad_and_sim_review",
       "gates": [
         "G2",
         "G8"
       ],
       "design": [
+        "hardware/kicad_rev_a_candidate_d/02_ESC_4x_G071_DRV8329.kicad_sch",
+        "hardware/safety/cp13_02_candidate_d_safety/esc_mcu_gate_driver_comparison.csv",
         "hardware/kicad_v0.3_review/ESC_Failsafe_Mapping_v0.3.csv"
       ],
       "passes": false,
@@ -45,12 +50,14 @@
     {
       "id": "F04",
       "title": "PX4統合",
-      "status": "not_implemented",
+      "status": "pinned_3fw_am32_unbuilt",
       "gates": [
         "G3"
       ],
       "design": [
-        "firmware/README.md"
+        "firmware/README.md",
+        "firmware/dcu/cp13_04_multi_fw_am32/pinned_fw_matrix.csv",
+        "firmware/baselines/px4-v1.16.0-fmu-v6c/README.md"
       ],
       "passes": false,
       "evidence": []
@@ -58,12 +65,14 @@
     {
       "id": "F05",
       "title": "充電/BMS",
-      "status": "candidate",
+      "status": "rev_a_kicad_and_sim_review",
       "gates": [
         "G4",
         "G8"
       ],
       "design": [
+        "hardware/kicad_rev_a_candidate_d/04_USBC_PD_Charger_BMS.kicad_sch",
+        "hardware/power/cp13_03_x500_power_thermal/charging_and_vbus_review.json",
         "docs/DroneCore_Universal_電子基板ハードウェア基本設計書_v0.1.md"
       ],
       "passes": false,
@@ -72,11 +81,13 @@
     {
       "id": "F06",
       "title": "PCB",
-      "status": "placement_only",
+      "status": "rev_a_unrouted_erc_drc_0",
       "gates": [
         "G6"
       ],
       "design": [
+        "hardware/kicad_rev_a_candidate_d/README.md",
+        "hardware/rev_a_candidate_d_spec/README.md",
         "hardware/kicad_reconstructed_v0.3/PCB_PLACEMENT_README.md"
       ],
       "passes": false,
@@ -85,12 +96,13 @@
     {
       "id": "F07",
       "title": "熱/電流",
-      "status": "not_verified",
+      "status": "sim_analyzed_hw_pending",
       "gates": [
         "G5"
       ],
       "design": [
-        "docs/DroneCore_Universal_電子基板ハードウェア基本設計書_v0.1.md"
+        "hardware/power/cp13_03_x500_power_thermal/x500_power_thermal_envelope.csv",
+        "hardware/simulation/dcu_sim_harness/verification/G1_G8_SIMULATION_MATRIX_REV_A.md"
       ],
       "passes": false,
       "evidence": []
@@ -98,12 +110,13 @@
     {
       "id": "F08",
       "title": "外部PC/無線",
-      "status": "not_implemented",
+      "status": "rev_a_spec_and_g7_sim",
       "gates": [
         "G7"
       ],
       "design": [
-        "docs/DroneCore_Universal_設計要件定義書_v0.1.md"
+        "docs/DroneCore_Universal_設計要件定義書_v0.2.md",
+        "hardware/simulation/dcu_sim_harness/verification/fw_comm_results_rev_a.json"
       ],
       "passes": false,
       "evidence": []
@@ -111,12 +124,14 @@
     {
       "id": "F09",
       "title": "独立安全回路",
-      "status": "not_implemented",
+      "status": "rev_a_kicad_and_sim_review",
       "gates": [
         "G8"
       ],
       "design": [
-        "docs/SAFETY.md"
+        "docs/SAFETY.md",
+        "hardware/safety/cp13_02_candidate_d_safety/fmea_and_fault_injection_plan.csv",
+        "hardware/kicad_rev_a_candidate_d/03_Power_Safety_DualDCU.kicad_sch"
       ],
       "passes": false,
       "evidence": []
