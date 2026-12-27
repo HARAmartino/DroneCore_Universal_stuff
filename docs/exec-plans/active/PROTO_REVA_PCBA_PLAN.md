@@ -1,7 +1,7 @@
 # ExecPlan — 試作プロトタイプ Rev A（PCBサービス PCBA・段階通電）計画 v0.1
 
 作成: 2026-12-27 / 根拠: [ADR-014](../../adr/ADR-014-mainline-baseline-100p-drv8329-microsd-130-150usd.md)（O-28〜29）、[OWNER_DECISIONS.md](../../OWNER_DECISIONS.md)（O-30）、[CP-13計画](CP13_CANDIDATE_D_INTEGRATED_DESIGN.md)。
-状態: ready（`REV-A-01` より着手可能）。**REVIEW ONLY — G1〜G8 未合格、製造・通電・飛行 HOLD。製造発注・通電・飛行は各ゲートでの人間レビューおよび承認が必須（O-04/O-06）。**
+状態: in_progress（2026-12-27 `REV-A-01`〜`REV-A-03.5` 完了、`REV-A-04` 人間レビュー・KiCad対話配線・試作製造承認待ち）。**REVIEW ONLY — G1〜G8 未合格、製造・通電・飛行 HOLD。製造発注・通電・飛行は各ゲートでの人間レビューおよび承認が必須（O-04/O-06）。**
 
 ## 1. 方針（O-30 / 案A）
 - **1回目試作（Rev A）から1枚統合基板（候補D：`STM32H743VIT6` LQFP100 ＋ `STM32G071`×4 ＋ `TI DRV8329`×4 ＋ 4-bit microSD ＋ USB-C PD 60W充電/BMS ＋ 独立ハードウェア安全遮断 ＋ O-26/O-27余地）として設計し、PCBサービス（JLCPCB 等）で最小ロット（裸PCB 5枚 / PCBA 2〜5枚）を試作する。**

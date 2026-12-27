@@ -1,7 +1,7 @@
 # ExecPlan — CP-13 候補D基準の統合設計・検証計画 v0.1
 
 作成: 2026-12-26 / 根拠: [ADR-013](../../adr/ADR-013-architecture-d-x500-pricing-gpl.md)（O-22〜O-26）、[R-001統合比較](../../research/agent_studies/R-001/COMPARISON.md)
-状態: ready（技術検討着手可能）。**REVIEW ONLY — G1〜G8 未合格、製造・通電・飛行 HOLD、最終は人間によるゼロベース再設計（O-06）。**
+状態: completed（2026-12-26 `CP13-01`〜`CP13-05` 完了 → `ADR-014` および `PROTO_REVA_PCBA_PLAN.md` へ引継ぎ済み）。**REVIEW ONLY — G1〜G8 未合格、製造・通電・飛行 HOLD、最終は人間によるゼロベース再設計（O-06）。**
 
 ## 1. 目的とスコープ
 オーナー決定（O-22〜O-26）を受け、**候補D（同一1枚PCB上の FC `STM32H743` ＋ 独立ESC MCU×4、内部 DShot / Bidirectional DShot 境界 ＋ 共通外部ハードウェア安全遮断）** を第一比較基準として、人間の独立再設計および G1〜G8 検証へ接続するための技術根拠・ピン/資源表・安全回路比較・3FW/AM32ビルド・100〜150 USD原価評価を体系的に揃える。
