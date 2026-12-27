@@ -240,7 +240,11 @@ R-001 統合比較（`COMPARISON.md`）の4論点および多発機・2台運用
 - `artifact_manifest.json` の4ファイルハッシュを同期。G1〜G8未合格、製造・通電・飛行 **HOLD**、人間再設計（O-06）前提を維持。次はフェーズ3（v0.2要件書統合・参考回路設計または人間再設計開始・O-09ライセンス/公開時期）のオーナー判断。
 
 ## 試作プロトタイプ Rev A（PCBサービス PCBA）計画追加（O-30、2026-12-27）
-オーナー判断（案A：ブロック分離用0Ω抵抗/ジャンパと測定TPを備えた1枚統合基板をPCBサービス最小ロット2〜5枚で試作）を [OWNER_DECISIONS.md](docs/OWNER_DECISIONS.md)（O-30）へ記録し、[Rev A試作計画](docs/exec-plans/active/PROTO_REVA_PCBA_PLAN.md)（`REV-A-01`〜`REV-A-06`）と [INDEX.md](docs/INDEX.md) を追加・更新した。G1〜G8未合格、製造・通電・飛行 **HOLD** は維持。次は `REV-A-01`（設計要件定義書 v0.2 の統合・確定）および `REV-A-02`（Rev A 詳細ブロック仕様・PCBA適合BOM・0Ω分離マップ作成）。
+オーナー判断（案A：ブロック分離用0Ω抵抗/ジャンパと測定TPを備えた1枚統合基板をPCBサービス最小ロット2〜5枚で試作）を [OWNER_DECISIONS.md](docs/OWNER_DECISIONS.md)（O-30）へ記録し、[Rev A試作計画](docs/exec-plans/active/PROTO_REVA_PCBA_PLAN.md)（`REV-A-01`〜`REV-A-06`）と [INDEX.md](docs/INDEX.md) を追加・更新した。G1〜G8未合格、製造・通電・飛行 **HOLD** は維持。
+
+## REV-A-01 設計要件定義書 v0.2 統合版作成（2026-12-27）
+[設計要件定義書 v0.2（REV-A-01 統合版・オーナー承認待ち）](docs/DroneCore_Universal_設計要件定義書_v0.2.md) を新規作成し、`artifact_manifest.json` へ登録した。旧v0.1原本（50要件）および旧v0.2草案（O-01〜21）を保全した上で、O-01〜O-30・ADR-013/014・CP13-01〜05・Rev A試作方針（案A）を一か所へ統合し、全50要件IDの一致を検証した。G1〜G8未合格、製造・通電・飛行 **HOLD** 維持。次はオーナーによる v0.2 承認および `REV-A-02`（Rev A 詳細ブロック仕様・PCBA適合BOM・0Ω分離マップ・TP台帳）。
+
 
 
 

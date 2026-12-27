@@ -712,6 +712,11 @@
       "path": "docs/research/CP13_05_CANDIDATE_D_BOM_COST_ANALYSIS.md",
       "git_blob_sha1": "c98adc93c6a0150973825edc9cdd1911241f1d09",
       "status": "research_review_only"
+    },
+    {
+      "path": "docs/DroneCore_Universal_設計要件定義書_v0.2.md",
+      "git_blob_sha1": "f03fe4e817b55b225bcf7b25f9d23f0d4eb23c6a",
+      "status": "requirements_v02_pending_owner_approval"
     }
   ]
 }
