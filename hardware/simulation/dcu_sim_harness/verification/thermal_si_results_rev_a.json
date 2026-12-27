@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "board_revision": "RevA-Candidate-D",
+  "review_only": true,
+  "approved_for_manufacturing": false,
+  "solver": "SciPy 2D anisotropic heat PDE (steady + 10s backward-Euler) + Hammerstad-Jensen SI + IPC-2152",
+  "ipc2152_2oz_copper": {
+    "vbat_48a_cont_2oz_ext_30c_mm": 16.07,
+    "vbat_48a_cont_2oz_in4_30c_mm": 41.81,
+    "phase_12a_cont_2oz_ext_20c_mm": 3.04,
+    "phase_20a_burst_2oz_ext_30c_mm": 4.8,
+    "in4_vbat_plane_available_mm": 21.0
+  },
+  "checks": [
+    {
+      "test_id": "THM-01",
+      "gate": "G5",
+      "name": "95x65mm 6-Layer 2oz PCB Steady-State Thermal (4S 48A Cont / 9.5W)",
+      "metric": "t_board_max_c",
+      "nominal": 69.34,
+      "error_band": [
+        51.75,
+        125.93
+      ],
+      "limit": "<= 105.0 C (FR4 TG170 derated / MOSFET Tj<=125C)",
+      "verdict": "NOT_YET_KNOWN",
+      "bench_handoff": "Stage 4 X500 v2 thermal camera verification"
+    },
+    {
+      "test_id": "THM-02",
+      "gate": "G5",
+      "name": "95x65mm 6-Layer 2oz PCB 10s Burst Thermal (4S 80A Burst / 24.6W)",
+      "metric": "t_board_burst_max_c",
+      "nominal": 81.82,
+      "error_band": [
+        60.53,
+        142.85
+      ],
+      "limit": "<= 105.0 C (still-air worst case may exceed -> requires propwash/bench)",
+      "verdict": "NOT_YET_KNOWN",
+      "bench_handoff": "Stage 4 tethered 80A 10s burst thermal bench (G5)"
+    },
+    {
+      "test_id": "THM-03",
+      "gate": "G5",
+      "name": "U1 STM32H743VIT6 Quiet-Center Board Temp (4S 48A Cont)",
+      "metric": "t_u1_board_c",
+      "nominal": 66.46,
+      "error_band": [
+        61.46,
+        121.32
+      ],
+      "limit": "<= 85.0 C (STM32H743VIT6 Ta max 85C)",
+      "verdict": "NOT_YET_KNOWN",
+      "bench_handoff": "Stage 4 board NTC (NTC1) vs IR camera check"
+    },
+    {
+      "test_id": "SI-01",
+      "gate": "G6",
+      "name": "USB 2.0 Differential Pair Impedance (F.Cu W=0.23mm, S=0.18mm, h=0.18mm 2oz)",
+      "metric": "z_diff_ohm",
+      "nominal": 87.32,
+      "error_band": [
+        82.0,
+        92.98
+      ],
+      "limit": "81.0 .. 99.0 Ohm (90 Ohm +/-10%)",
+      "verdict": "SATISFIED",
+      "bench_handoff": "REV-A-04 controlled-impedance fab stackup confirmation"
+    },
+    {
+      "test_id": "SI-02",
+      "gate": "G6",
+      "name": "SDMMC1 4-bit Single-Ended Impedance (F.Cu W=0.26mm, h=0.18mm 2oz)",
+      "metric": "z0_ohm",
+      "nominal": 50.63,
+      "error_band": [
+        46.72,
+        54.72
+      ],
+      "limit": "45.0 .. 55.0 Ohm (50 Ohm +/-10%)",
+      "verdict": "SATISFIED",
+      "bench_handoff": "Stage 1 SDMMC1 50MHz read/write stress test"
+    },
+    {
+      "test_id": "SI-03",
+      "gate": "G6",
+      "name": "FDCAN1/2 Differential Pair Impedance (F.Cu W=0.13mm, S=0.30mm, h=0.18mm 2oz)",
+      "metric": "z_diff_ohm",
+      "nominal": 119.52,
+      "error_band": [
+        111.73,
+        127.82
+      ],
+      "limit": "108.0 .. 132.0 Ohm (120 Ohm +/-10%)",
+      "verdict": "SATISFIED",
+      "bench_handoff": "Stage 1 FDCAN1/2 5Mbps bus eye check"
+    }
+  ],
+  "counts": {
+    "total": 6,
+    "SATISFIED": 3,
+    "VIOLATED": 0,
+    "NOT_YET_KNOWN": 3
+  }
+}

@@ -151,6 +151,141 @@
         {"name": "hot_100c_rds_80a_burst", "v_bat": "14.8", "r_sh_main": "0.55m", "r_bus_2oz": "1.6m", "r_fet_pair": "8.0m", "r_sh_esc": "1.1m", "i_ch": "20.0"},
         {"name": "cool_25c_48a_cont", "v_bat": "16.8", "r_sh_main": "0.48m", "r_bus_2oz": "1.0m", "r_fet_pair": "5.0m", "r_sh_esc": "0.95m", "i_ch": "12.0"}
       ]
+    },
+    {
+      "test_id": "SIM-05",
+      "name": "G8 / CHG-004 Hardware Charge-Inhibit Fault Injection (FC Stuck Armed)",
+      "category": "Quasi-static",
+      "simulator": "ngspice",
+      "netlist_template": "netlists/sim05_chg004_inhibit_fault.cir.tpl",
+      "requirements": ["CHG-004", "SAF-001"],
+      "severity": 3,
+      "bench_stage": "Stage 2 & Stage 4",
+      "bench_tp": "TP-12 (HW_CHG_ACTIVE), TP-08 (DRVOFF_BUS), JP_CHG_INHIBIT",
+      "oracle": {
+        "metric": "t_chg_cutoff_total_us",
+        "unit": "us",
+        "direction": "<=",
+        "limit": 40.0,
+        "abs_max_note": "CHG-004 requires hardware cutoff of propulsion when charger is active even if FC is halted/armed (< 40 us incl. DRV8329 2.2 us)",
+        "source_doc": "docs/DroneCore_Universal_設計要件定義書_v0.2.md (CHG-004, SAF-001)"
+      },
+      "real_world_margin": 1.0,
+      "real_world_margin_reason": "U26B/U12/U11/U26 temperature skew and DRV8329 DRVOFF threshold spread",
+      "nominal_params": {"tstep": "2n", "r_iso": "0.05", "r_pu": "10k", "c_bus": "50p", "vcc": "3.3"},
+      "finer_params": {"tstep": "0.5n"},
+      "corners": [
+        {"name": "high_cap_low_vcc_slow", "r_iso": "0.2", "r_pu": "10.5k", "c_bus": "120p", "vcc": "3.0"},
+        {"name": "low_cap_high_vcc_fast", "r_iso": "0.02", "r_pu": "9.5k", "c_bus": "25p", "vcc": "3.6"}
+      ]
+    },
+    {
+      "test_id": "SIM-06",
+      "name": "G8 / O-26 Dual-DCU EXT_INTERLOCK_IN Ground E-STOP Propagation",
+      "category": "Quasi-static",
+      "simulator": "ngspice",
+      "netlist_template": "netlists/sim06_dual_interlock_por.cir.tpl",
+      "requirements": ["O-26", "SAF-001"],
+      "severity": 3,
+      "bench_stage": "Stage 2",
+      "bench_tp": "TP-14 (EXT_INTERLOCK_IN), TP-08 (DRVOFF_BUS), JP_DUAL_MODE",
+      "oracle": {
+        "metric": "t_dual_cutoff_total_us",
+        "unit": "us",
+        "direction": "<=",
+        "limit": 40.0,
+        "abs_max_note": "Peer DCU E-STOP interlock propagation over JST-GH harness must assert local DRVOFF < 40 us",
+        "source_doc": "hardware/safety/cp13_02_candidate_d_safety/dual_dcu_and_modular_boundaries.json"
+      },
+      "real_world_margin": 1.5,
+      "real_world_margin_reason": "Inter-board JST-GH harness capacitance and ESD diode loading",
+      "nominal_params": {"tstep": "2n", "r_cable": "100", "c_cable": "200p", "c_bus": "50p", "vcc": "3.3"},
+      "finer_params": {"tstep": "0.5n"},
+      "corners": [
+        {"name": "long_harness_500pF_low_vcc", "r_cable": "220", "c_cable": "500p", "c_bus": "120p", "vcc": "3.0"},
+        {"name": "short_harness_50pF_high_vcc", "r_cable": "47", "c_cable": "50p", "c_bus": "25p", "vcc": "3.6"}
+      ]
+    },
+    {
+      "test_id": "SIM-07",
+      "name": "G2 / ESC-001..004 DRV8329 2A Sink + BSC028N06NS Gate Turn-Off Transient",
+      "category": "Quasi-static",
+      "simulator": "ngspice",
+      "netlist_template": "netlists/sim07_drv8329_gate_turnoff.cir.tpl",
+      "requirements": ["ESC-001", "ESC-004"],
+      "severity": 3,
+      "bench_stage": "Stage 3",
+      "bench_tp": "TP-16 (ESC1_PHASE_A)",
+      "oracle": {
+        "metric": "t_gate_off_ns",
+        "unit": "ns",
+        "direction": "<=",
+        "limit": 300.0,
+        "abs_max_note": "Fast gate discharge below VGS(th) prevents cross-conduction shoot-through within 300ns deadtime window",
+        "source_doc": "Infineon BSC028N06NS (QG=37nC) & TI DRV8329 (2A sink) Datasheets"
+      },
+      "real_world_margin": 35.0,
+      "real_world_margin_reason": "Miller plateau nonlinearity and gate loop stray inductance (real MOSFET switching requires Stage 3 oscilloscope verification)",
+      "nominal_params": {"tstep": "0.5n", "r_drv_sink": "5.0", "r_gate": "4.7", "c_gate_eff": "3.7n"},
+      "finer_params": {"tstep": "0.1n"},
+      "corners": [
+        {"name": "high_qg_hot_sink", "r_drv_sink": "8.0", "r_gate": "5.1", "c_gate_eff": "5.0n"},
+        {"name": "low_qg_cold_sink", "r_drv_sink": "3.5", "r_gate": "4.3", "c_gate_eff": "2.8n"}
+      ]
+    },
+    {
+      "test_id": "SIM-08",
+      "name": "G4 / CHG-003 BQ76942 4S Cell Tap Open-Wire Detection Signature",
+      "category": "Quasi-static",
+      "simulator": "ngspice",
+      "netlist_template": "netlists/sim08_bq76942_open_wire.cir.tpl",
+      "requirements": ["CHG-003", "SAF-004"],
+      "severity": 3,
+      "bench_stage": "Stage 4",
+      "bench_tp": "J_BAL / BMS_nALERT (PA10)",
+      "oracle": {
+        "metric": "dv_open_wire",
+        "unit": "V",
+        "direction": ">=",
+        "limit": 1.5,
+        "abs_max_note": "Open cell-sense wire must collapse by >= 1.5V during BQ76942 open-wire pull-down test so BMS reliably trips BMS_nALERT",
+        "source_doc": "TI BQ76942 Technical Reference Manual (Open-Wire Detection)"
+      },
+      "real_world_margin": 0.25,
+      "real_world_margin_reason": "Leakage paths and ceramic cap tolerance on JST-XH balance harness",
+      "nominal_params": {"tstep": "10u", "r_filt": "100", "i_ow": "100u"},
+      "finer_params": {"tstep": "2u"},
+      "corners": [
+        {"name": "min_iow_70uA", "r_filt": "110", "i_ow": "70u"},
+        {"name": "max_iow_130uA", "r_filt": "90", "i_ow": "130u"}
+      ]
+    },
+    {
+      "test_id": "SIM-09",
+      "name": "G6 / NFR-002 Dual-IMU Low-Noise LDO (TPS7A2033) Switching Ripple Rejection",
+      "category": "Quasi-static",
+      "simulator": "ngspice",
+      "netlist_template": "netlists/sim09_imu_ldo_psrr.cir.tpl",
+      "requirements": ["NFR-002", "SNS-001", "SNS-002"],
+      "severity": 2,
+      "bench_stage": "Stage 1",
+      "bench_tp": "TP-05 (3V3_IMU)",
+      "oracle": {
+        "metric": "v_imu_ripple_mvpp",
+        "unit": "mVpp",
+        "direction": "<=",
+        "limit": 5.0,
+        "abs_max_note": "3V3_IMU supply ripple must stay <= 5 mVpp under 500kHz buck ripple for clean ICM-42688-P gyro/accel noise floor",
+        "source_doc": "TI TPS7A2033 Datasheet & TDK ICM-42688-P Power Supply Guidelines"
+      },
+      "real_world_margin": 0.5,
+      "real_world_margin_reason": "Ground-bounce coupling from ESC switching into IMU LDO reference (requires Stage 3 live-motor noise check)",
+      "nominal_params": {"tstep": "20n", "v_rip_in": "0.05", "r_iso_imu": "0.05", "psrr_gain": "0.0056", "c_out": "4.7u"},
+      "finer_params": {"tstep": "5n"},
+      "corners": [
+        {"name": "high_ripple_150mVpp_low_psrr", "v_rip_in": "0.075", "r_iso_imu": "0.1", "psrr_gain": "0.015", "c_out": "2.2u"},
+        {"name": "low_ripple_30mVpp_typ_psrr", "v_rip_in": "0.015", "r_iso_imu": "0.03", "psrr_gain": "0.003", "c_out": "10u"}
+      ]
     }
   ]
 }

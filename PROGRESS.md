@@ -267,7 +267,13 @@ Google DeepMind（BTTF `arXiv:2610.06790v2`）・Anthropic（Diode協業）・Op
   - `SIM-02`（`SAF-001..003 / CHG-004` `SAFE_PERMIT -> DRVOFF` 独立安全遮断）: 誤差帯 `1.211..3.215 µs` `<= 40.0 µs` → **`SATISFIED`**
   - `SIM-03`（`PWR-002 / O-26` 5V Buck / USB OR-ing）: 誤差帯 `4.503..5.253 V` `>= 4.4 V` → **`SATISFIED`**
   - `SIM-04`（`ESC-004 / X500 v2` 4S 80Aバースト DC損失）: 公称 `21.44 W` / 100°C高温ワースト `28.32 W`（誤差帯 `2.337..32.820 W` が `25.0 W` を跨ぐ） → **`NOT_YET_KNOWN`**（Stage 3/4 実測 `TP-01`/`TP-18` へ自動引継ぎ）
-- `scripts/validate_repository.py`（`rev_a_sim_harness`）へ回帰テストを接続し、成果物を `project/artifact_manifest.json` へ登録。G1〜G8未合格、製造・通電・飛行 **HOLD** 維持。次は **`REV-A-04`（人間レビュー・対話配線・試作製造承認）**。
+- `scripts/validate_repository.py`（`rev_a_sim_harness`）へ回帰テストを接続し、成果物を `project/artifact_manifest.json` へ登録。
+- **G1〜G8 拡充シミュレーション完了（同日追記）**: [G1_G8_SIMULATION_MATRIX_REV_A.md](hardware/simulation/dcu_sim_harness/verification/G1_G8_SIMULATION_MATRIX_REV_A.md) として全8ゲートを網羅:
+  - `ngspice-42`: 計9回路36ラン（`SIM-01..09`、G2ゲートオフ・G4断線・G6 IMU PSRR・G8 `CHG-004`/`O-26`追加）→ `SATISFIED` 7 / `VIOLATED` 0 / `NOT_YET_KNOWN` 2（`SIM-04`, `SIM-08`）
+  - G5/G6（`SciPy` 95×65mm 2D熱PDE＋Hammerstad-Jensen SI＋IPC-2152）: プロペラ風 `69.3°C`(48A)/`81.8°C`(80A)安全、無風最悪 `125〜142°C`（`NOT_YET_KNOWN` → Stage 4送風必須）、USB 90Ω最適幅 `W=0.23/S=0.18mm` 特定、`VBAT_MAIN` `In4.Cu`＋表層並列必須を特定
+  - G1/G3（`arm-none-eabi-gcc 13.2` Cortex-M7 ELF＋`QEMU 8.2` 実行＋9タスク RTA）: 76ピン/EXTI実行検証 `PASS`、CPU負荷誤差帯 `20.8..53.5%`（`<=70%`）
+  - G7（離散イベント通信模擬）: RC CRSF（20%損失時 `500ms` 誤検知0）・`FDCAN2`（`20ms`）`SATISFIED`、`ESP32-C5` 実RFは `NOT_YET_KNOWN`（Stage 1/4引継ぎ）
+- G1〜G8未合格、製造・通電・飛行 **HOLD** 維持。次は **`REV-A-04`（人間レビュー・対話配線・試作製造承認）**。
 
 
 

@@ -849,25 +849,43 @@
       "path": "hardware/simulation/dcu_sim_harness/specs/sim_limits_rev_a.json",
       "role": "rev_a_sim_harness",
       "status": "review_only",
-      "git_blob_sha1": "efb248ee89dae430fea8c79c66e3aa290e8b2d30"
+      "git_blob_sha1": "3f1f9c22f63f9477786d823e8bc193399230fd7d"
     },
     {
       "path": "hardware/simulation/dcu_sim_harness/verification/sim_results_rev_a.json",
       "role": "rev_a_sim_harness",
       "status": "review_only",
-      "git_blob_sha1": "d38cd217b48799afac11a884479b99f18b16bbce"
+      "git_blob_sha1": "14e0edf4bdc23e16b7fd9ad3a7c830f9ea8fbf07"
     },
     {
       "path": "hardware/simulation/dcu_sim_harness/verification/sim_runs_rev_a.csv",
       "role": "rev_a_sim_harness",
       "status": "review_only",
-      "git_blob_sha1": "2bc454a6f46674505d6fff0b7be7191cbe4bf3e2"
+      "git_blob_sha1": "a352f7859766beaa7733d1f305d3756f62e05715"
     },
     {
       "path": "hardware/simulation/dcu_sim_harness/verification/SIM_REPORT_REV_A.md",
       "role": "rev_a_sim_harness",
       "status": "review_only",
-      "git_blob_sha1": "6450e8edc79400c891252f2ae3a144357dc977da"
+      "git_blob_sha1": "73f31f16f8d1133bf4ec402d4e915d16d51943fd"
+    },
+    {
+      "path": "hardware/simulation/dcu_sim_harness/verification/thermal_si_results_rev_a.json",
+      "role": "rev_a_sim_harness",
+      "status": "review_only",
+      "git_blob_sha1": "6548029bf554a849b50bf780b0c6374e9f1e652b"
+    },
+    {
+      "path": "hardware/simulation/dcu_sim_harness/verification/fw_comm_results_rev_a.json",
+      "role": "rev_a_sim_harness",
+      "status": "review_only",
+      "git_blob_sha1": "e741e1a777da2154de2a29a6a49667a1aa1ab61d"
+    },
+    {
+      "path": "hardware/simulation/dcu_sim_harness/verification/G1_G8_SIMULATION_MATRIX_REV_A.md",
+      "role": "rev_a_sim_harness",
+      "status": "review_only",
+      "git_blob_sha1": "3d0f6be22afbc6ed625d96bec94be63edf3dcc39"
     }
   ]
 }

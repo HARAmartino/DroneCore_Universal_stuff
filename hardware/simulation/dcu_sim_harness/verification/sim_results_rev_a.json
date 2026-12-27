@@ -11,10 +11,10 @@
   "simulator_version": "** ngspice-42 : Circuit level simulation program",
   "spec_file": "specs/sim_limits_rev_a.json",
   "counts": {
-    "total": 4,
-    "SATISFIED": 3,
+    "total": 9,
+    "SATISFIED": 7,
     "VIOLATED": 0,
-    "NOT_YET_KNOWN": 1
+    "NOT_YET_KNOWN": 2
   },
   "results": [
     {
@@ -256,6 +256,291 @@
         "v_drop_bus": 0.268,
         "v_sh_main_mv": 40.0,
         "p_total_loss_w": 21.44
+      }
+    },
+    {
+      "test_id": "SIM-05",
+      "name": "G8 / CHG-004 Hardware Charge-Inhibit Fault Injection (FC Stuck Armed)",
+      "category": "Quasi-static",
+      "simulator": "ngspice",
+      "requirements": [
+        "CHG-004",
+        "SAF-001"
+      ],
+      "severity": 3,
+      "oracle": {
+        "metric": "t_chg_cutoff_total_us",
+        "unit": "us",
+        "direction": "<=",
+        "limit": 40.0,
+        "abs_max_note": "CHG-004 requires hardware cutoff of propulsion when charger is active even if FC is halted/armed (< 40 us incl. DRV8329 2.2 us)",
+        "source_doc": "docs/DroneCore_Universal_設計要件定義書_v0.2.md (CHG-004, SAF-001)"
+      },
+      "nominal_value": 2.21531,
+      "finer_value": 2.21292,
+      "numerical_error": 0.00239,
+      "real_world_margin": 1.0,
+      "raw_corner_range": [
+        2.21468,
+        2.21784
+      ],
+      "error_band": [
+        1.21229,
+        3.22023
+      ],
+      "verdict": "SATISFIED",
+      "verdict_without_real_margin": "SATISFIED",
+      "bench_handoff_required": false,
+      "bench_stage": "Stage 2 & Stage 4",
+      "bench_tp": "TP-12 (HW_CHG_ACTIVE), TP-08 (DRVOFF_BUS), JP_CHG_INHIBIT",
+      "corners": [
+        {
+          "name": "high_cap_low_vcc_slow",
+          "value": 2.21784,
+          "all_metrics": {
+            "t_chg_logic_us": 0.017844,
+            "t_chg_cutoff_total_us": 2.21784
+          }
+        },
+        {
+          "name": "low_cap_high_vcc_fast",
+          "value": 2.21468,
+          "all_metrics": {
+            "t_chg_logic_us": 0.014684,
+            "t_chg_cutoff_total_us": 2.21468
+          }
+        }
+      ],
+      "nominal_all_metrics": {
+        "t_chg_logic_us": 0.01531,
+        "t_chg_cutoff_total_us": 2.21531
+      }
+    },
+    {
+      "test_id": "SIM-06",
+      "name": "G8 / O-26 Dual-DCU EXT_INTERLOCK_IN Ground E-STOP Propagation",
+      "category": "Quasi-static",
+      "simulator": "ngspice",
+      "requirements": [
+        "O-26",
+        "SAF-001"
+      ],
+      "severity": 3,
+      "oracle": {
+        "metric": "t_dual_cutoff_total_us",
+        "unit": "us",
+        "direction": "<=",
+        "limit": 40.0,
+        "abs_max_note": "Peer DCU E-STOP interlock propagation over JST-GH harness must assert local DRVOFF < 40 us",
+        "source_doc": "hardware/safety/cp13_02_candidate_d_safety/dual_dcu_and_modular_boundaries.json"
+      },
+      "nominal_value": 2.22585,
+      "finer_value": 2.22642,
+      "numerical_error": 0.00057,
+      "real_world_margin": 1.5,
+      "raw_corner_range": [
+        2.21354,
+        2.29012
+      ],
+      "error_band": [
+        0.71297,
+        3.79069
+      ],
+      "verdict": "SATISFIED",
+      "verdict_without_real_margin": "SATISFIED",
+      "bench_handoff_required": false,
+      "bench_stage": "Stage 2",
+      "bench_tp": "TP-14 (EXT_INTERLOCK_IN), TP-08 (DRVOFF_BUS), JP_DUAL_MODE",
+      "corners": [
+        {
+          "name": "long_harness_500pF_low_vcc",
+          "value": 2.29012,
+          "all_metrics": {
+            "t_dual_cutoff_total_us": 2.29012
+          }
+        },
+        {
+          "name": "short_harness_50pF_high_vcc",
+          "value": 2.21354,
+          "all_metrics": {
+            "t_dual_cutoff_total_us": 2.21354
+          }
+        }
+      ],
+      "nominal_all_metrics": {
+        "t_dual_cutoff_total_us": 2.22585
+      }
+    },
+    {
+      "test_id": "SIM-07",
+      "name": "G2 / ESC-001..004 DRV8329 2A Sink + BSC028N06NS Gate Turn-Off Transient",
+      "category": "Quasi-static",
+      "simulator": "ngspice",
+      "requirements": [
+        "ESC-001",
+        "ESC-004"
+      ],
+      "severity": 3,
+      "oracle": {
+        "metric": "t_gate_off_ns",
+        "unit": "ns",
+        "direction": "<=",
+        "limit": 300.0,
+        "abs_max_note": "Fast gate discharge below VGS(th) prevents cross-conduction shoot-through within 300ns deadtime window",
+        "source_doc": "Infineon BSC028N06NS (QG=37nC) & TI DRV8329 (2A sink) Datasheets"
+      },
+      "nominal_value": 82.6427,
+      "finer_value": 82.6429,
+      "numerical_error": 0.0002,
+      "real_world_margin": 35.0,
+      "raw_corner_range": [
+        50.423,
+        150.617
+      ],
+      "error_band": [
+        15.4228,
+        185.6172
+      ],
+      "verdict": "SATISFIED",
+      "verdict_without_real_margin": "SATISFIED",
+      "bench_handoff_required": false,
+      "bench_stage": "Stage 3",
+      "bench_tp": "TP-16 (ESC1_PHASE_A)",
+      "corners": [
+        {
+          "name": "high_qg_hot_sink",
+          "value": 150.617,
+          "all_metrics": {
+            "t_gate_off_ns": 150.617
+          }
+        },
+        {
+          "name": "low_qg_cold_sink",
+          "value": 50.423,
+          "all_metrics": {
+            "t_gate_off_ns": 50.423
+          }
+        }
+      ],
+      "nominal_all_metrics": {
+        "t_gate_off_ns": 82.6427
+      }
+    },
+    {
+      "test_id": "SIM-08",
+      "name": "G4 / CHG-003 BQ76942 4S Cell Tap Open-Wire Detection Signature",
+      "category": "Quasi-static",
+      "simulator": "ngspice",
+      "requirements": [
+        "CHG-003",
+        "SAF-004"
+      ],
+      "severity": 3,
+      "oracle": {
+        "metric": "dv_open_wire",
+        "unit": "V",
+        "direction": ">=",
+        "limit": 1.5,
+        "abs_max_note": "Open cell-sense wire must collapse by >= 1.5V during BQ76942 open-wire pull-down test so BMS reliably trips BMS_nALERT",
+        "source_doc": "TI BQ76942 Technical Reference Manual (Open-Wire Detection)"
+      },
+      "nominal_value": 2.49559,
+      "finer_value": 2.49906,
+      "numerical_error": 0.00347,
+      "real_world_margin": 0.25,
+      "raw_corner_range": [
+        1.74742,
+        3.2435
+      ],
+      "error_band": [
+        1.49395,
+        3.49697
+      ],
+      "verdict": "NOT_YET_KNOWN",
+      "verdict_without_real_margin": "SATISFIED",
+      "bench_handoff_required": true,
+      "bench_stage": "Stage 4",
+      "bench_tp": "J_BAL / BMS_nALERT (PA10)",
+      "corners": [
+        {
+          "name": "min_iow_70uA",
+          "value": 1.74742,
+          "all_metrics": {
+            "v_vc2_pre": 3.70029,
+            "v_vc2_post": 1.95287,
+            "dv_open_wire": 1.74742
+          }
+        },
+        {
+          "name": "max_iow_130uA",
+          "value": 3.2435,
+          "all_metrics": {
+            "v_vc2_pre": 3.70011,
+            "v_vc2_post": 0.456614,
+            "dv_open_wire": 3.2435
+          }
+        }
+      ],
+      "nominal_all_metrics": {
+        "v_vc2_pre": 3.70018,
+        "v_vc2_post": 1.20459,
+        "dv_open_wire": 2.49559
+      }
+    },
+    {
+      "test_id": "SIM-09",
+      "name": "G6 / NFR-002 Dual-IMU Low-Noise LDO (TPS7A2033) Switching Ripple Rejection",
+      "category": "Quasi-static",
+      "simulator": "ngspice",
+      "requirements": [
+        "NFR-002",
+        "SNS-001",
+        "SNS-002"
+      ],
+      "severity": 2,
+      "oracle": {
+        "metric": "v_imu_ripple_mvpp",
+        "unit": "mVpp",
+        "direction": "<=",
+        "limit": 5.0,
+        "abs_max_note": "3V3_IMU supply ripple must stay <= 5 mVpp under 500kHz buck ripple for clean ICM-42688-P gyro/accel noise floor",
+        "source_doc": "TI TPS7A2033 Datasheet & TDK ICM-42688-P Power Supply Guidelines"
+      },
+      "nominal_value": 0.124,
+      "finer_value": 0.124,
+      "numerical_error": 0.0,
+      "real_world_margin": 0.5,
+      "raw_corner_range": [
+        0.014,
+        0.473
+      ],
+      "error_band": [
+        -0.486,
+        0.973
+      ],
+      "verdict": "SATISFIED",
+      "verdict_without_real_margin": "SATISFIED",
+      "bench_handoff_required": false,
+      "bench_stage": "Stage 1",
+      "bench_tp": "TP-05 (3V3_IMU)",
+      "corners": [
+        {
+          "name": "high_ripple_150mVpp_low_psrr",
+          "value": 0.473,
+          "all_metrics": {
+            "v_imu_ripple_mvpp": 0.473
+          }
+        },
+        {
+          "name": "low_ripple_30mVpp_typ_psrr",
+          "value": 0.014,
+          "all_metrics": {
+            "v_imu_ripple_mvpp": 0.014
+          }
+        }
+      ],
+      "nominal_all_metrics": {
+        "v_imu_ripple_mvpp": 0.124
       }
     }
   ]

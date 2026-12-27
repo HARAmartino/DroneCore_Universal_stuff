@@ -89,7 +89,7 @@
 
 - [REV-A-03 試作 Rev A（候補D）KiCad 8 参考設計パッケージ](../hardware/kicad_rev_a_candidate_d/README.md) / [階層回路図ルート](../hardware/kicad_rev_a_candidate_d/DroneCore_Universal_RevA.kicad_sch) / [6層2oz 95x65mm参考PCB](../hardware/kicad_rev_a_candidate_d/DroneCore_Universal_RevA.kicad_pcb) / [配置台帳CSV](../hardware/kicad_rev_a_candidate_d/PCB_PLACEMENT_RevA.csv) / [ERCログ](../hardware/kicad_rev_a_candidate_d/verification/erc_report.txt) / [DRCログ](../hardware/kicad_rev_a_candidate_d/verification/drc_report.txt)。`kicad-cli 8.0.9` 実測 ERC 0違反・DRC 0違反（未配線参考配置、製造出力禁止、G1〜G8未合格・HOLD）。
 
-- [ハードウェア事前シミュレーション手法調査](research/HARDWARE_SIMULATION_METHODOLOGY.md) / [再利用シミュレーション基盤（dcu_sim_harness）](../hardware/simulation/dcu_sim_harness/README.md) / [Rev A シミュレーションレポート](../hardware/simulation/dcu_sim_harness/verification/SIM_REPORT_REV_A.md) / [Oracle限界仕様JSON](../hardware/simulation/dcu_sim_harness/specs/sim_limits_rev_a.json)。PCBUnit型誤差帯3値判定（`ngspice-42` 実測: `SATISFIED` 3件 / `VIOLATED` 0件 / `NOT_YET_KNOWN` 1件 → Stage 3/4 実測引継ぎ、G1〜G8未合格・HOLD）。
+- [ハードウェア事前シミュレーション手法調査](research/HARDWARE_SIMULATION_METHODOLOGY.md) / [再利用シミュレーション基盤（dcu_sim_harness）](../hardware/simulation/dcu_sim_harness/README.md) / [G1〜G8 事前シミュレーション統合マトリクス](../hardware/simulation/dcu_sim_harness/verification/G1_G8_SIMULATION_MATRIX_REV_A.md) / [ngspice レポート](../hardware/simulation/dcu_sim_harness/verification/SIM_REPORT_REV_A.md)。`ngspice-42`（9回路36ラン）＋95×65mm 2D熱PDE＋SI/IPC-2152＋ARM Cortex-M7/QEMU/RTA＋G7通信模擬（全項目 `VIOLATED` 0件、未確定分は Stage 1〜4 実測引継ぎ、G1〜G8未合格・HOLD）。
 
 
 
