@@ -35,11 +35,11 @@
 
 - [長期的な社会・産業への影響の比較](research/LONG_TERM_IMPACT_BENCHMARK.md)
 
-- [設計要件定義書 v0.2 統合レビュー草案](DroneCore_Universal_設計要件定義書_v0.2_DRAFT.md) / [制作障壁分析](research/BUILD_BARRIER_ANALYSIS.md) / [統合計画](exec-plans/active/REQUIREMENTS_V02.md)。草案は未承認、旧原本と現行差分が現行の根拠。
+- [設計要件定義書 v0.2 統合レビュー草案（履歴保全）](DroneCore_Universal_設計要件定義書_v0.2_DRAFT.md) / [制作障壁分析](research/BUILD_BARRIER_ANALYSIS.md) / [統合計画](exec-plans/active/REQUIREMENTS_V02.md)。※2026-12-27に正式承認版の [設計要件定義書 v0.2](DroneCore_Universal_設計要件定義書_v0.2.md) へ統合済み（草案は履歴保全）。
 
 - [複数エージェント調査運用](research/MULTI_AGENT_WORKFLOW.md) / [報告テンプレート](research/templates/AGENT_REPORT.md) / [比較テンプレート](research/templates/AGENT_COMPARISON.md) / [R-001 共通課題](research/agent_studies/R-001/TASK.md) / [R-001 比較台帳](research/agent_studies/R-001/COMPARISON.md) / [導入計画](exec-plans/active/MULTI_AGENT_RESEARCH_SETUP.md)。5サービス7報告を受領し統合比較済み（`review_ready`、自動検査上の独立計上モデル数2、技術採用未承認）。独立調査役は共通課題のみを参照。
 
-- [ChatGPT担当の先行・並行作業計画](exec-plans/active/CHATGPT_PARALLEL_WORK.md) — CP-01〜13、他モデル待ちと独立して進められる作業・依存・成果物・完了条件。CP-01/04/05/06/07/08/09部分実施・CP-02/03完了。CP-10検査追加、CP-11および残件へ。
+- [ChatGPT担当の先行・並行作業計画](exec-plans/active/CHATGPT_PARALLEL_WORK.md) — CP-01〜13。CP-02/03/10/11 r02/12/13完了、ADR-013/014およびRev A試作計画へ引継ぎ済み。
 
 - [CP-01 根拠監査・訂正追補（GPT-6.2 r03）](research/agent_studies/R-001/reports/ChatGPT__GPT-6.2__2026-12-16-r03.md) / [CP-02 機能ブロック台帳](research/FUNCTION_BLOCK_INVENTORY.md) / [旧BOM対応CSV](../design_data/legacy_bom_function_map_v0.1.csv)。旧原価の棚卸しであり現行見積・採用仕様ではない。
 
@@ -69,7 +69,7 @@
 
 - [ADR-013 候補D第一基準・X500 v2基準・価格段階分離・GPL-3.0・多発/2台余地](adr/ADR-013-architecture-d-x500-pricing-gpl.md) / [CP-13 候補D統合設計計画](exec-plans/active/CP13_CANDIDATE_D_INTEGRATED_DESIGN.md)。O-22〜26のオーナー判断を反映した次工程の設計・検証計画（採用承認・技術合格ではない）。
 
-- [CP13-01 DCU 候補D（100p/144p）資源割当レビュー](../firmware/dcu/h743-candidate-d-review/README.md) / [ボード定義JSON](../firmware/dcu/h743-candidate-d-review/board_definition_candidate_d.json) / [73ピン割当CSV](../firmware/dcu/h743-candidate-d-review/pinout_candidate_d_100p_144p.csv) / [DMA・TIM・EXTI割当CSV](../firmware/dcu/h743-candidate-d-review/dma_tim_irq_allocation_candidate_d.csv)。ST固定XMLと固定NuttXによるLQFP100/144両対応の競合ゼロ候補表（`buildable=false`、G1/実機/安全合格ではない）。
+- [CP13-01 DCU 候補D（100p/144p）資源割当レビュー](../firmware/dcu/h743-candidate-d-review/README.md) / [ボード定義JSON](../firmware/dcu/h743-candidate-d-review/board_definition_candidate_d.json) / [76ピン割当CSV（ADR-014 microSD反映）](../firmware/dcu/h743-candidate-d-review/pinout_candidate_d_100p_144p.csv) / [DMA・TIM・EXTI割当CSV](../firmware/dcu/h743-candidate-d-review/dma_tim_irq_allocation_candidate_d.csv)。ST固定XMLと固定NuttXによるLQFP100/144両対応の競合ゼロ候補表（`buildable=false`、G1/実機/安全合格ではない）。
 
 - [CP13-02 候補D ESC/ゲートドライバ比較・独立安全遮断・2台DCU/派生境界レビュー](../hardware/safety/cp13_02_candidate_d_safety/README.md) / [比較CSV](../hardware/safety/cp13_02_candidate_d_safety/esc_mcu_gate_driver_comparison.csv) / [FMEA・故障注入計画CSV](../hardware/safety/cp13_02_candidate_d_safety/fmea_and_fault_injection_plan.csv) / [2台・派生境界JSON](../hardware/safety/cp13_02_candidate_d_safety/dual_dcu_and_modular_boundaries.json)。`STM32G071` + `TI DRV8329`（`DRVOFF` ≤ 2.2 µs）第一安全比較基準、12故障モード、O-26/O-27境界（全件未実証、G8未合格・HOLD）。
 
@@ -93,7 +93,7 @@
 
 - [REV-A-04 製造前人間レビュー・KiCad 対話配線・試作製造承認チェックリスト](REV_A_04_HUMAN_REVIEW_AND_ROUTING_CHECKLIST.md) — 安全/電源ゼロベース確認・公式フットプリント照合・シミュレーション知見反映の対話配線ルール・試作限定サインオフ欄（製造・通電・飛行 HOLD）。
 
-- [O-09 ハードウェアOSSライセンス選定・公開準備パッケージ](O09_LICENSE_AND_RELEASE_READINESS.md) — O-25（AM32 GPL-3.0）反映版、CERN-OHL v2.0（S/W/P）比較、Private公開前チェックリスト・公開タイミング案（未適用・オーナー承認待ち）。
+- [O-09 ハードウェアOSSライセンス選定・公開準備パッケージ](O09_LICENSE_AND_RELEASE_READINESS.md) — O-25（AM32 GPL-3.0）反映版、CERN-OHL v2.0（S/W/P）比較、公開・正式ライセンス適用前チェックリスト（GitHub Public済み・正式ライセンス未適用・オーナー承認待ち）。
 
 
 

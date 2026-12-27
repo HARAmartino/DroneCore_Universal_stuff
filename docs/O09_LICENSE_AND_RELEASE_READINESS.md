@@ -1,7 +1,7 @@
 # O-09 ハードウェアOSSライセンス選定・公開準備パッケージ
 
-作成: 2026-12-27 / 根拠: [OPEN_SOURCE_POLICY.md](OPEN_SOURCE_POLICY.md)（O-09）、[ADR-011](adr/ADR-011-open-hardware.md)、[ADR-013](adr/ADR-013-architecture-d-x500-pricing-gpl.md)（O-25 AM32 GPL-3.0 確定）
-状態: **案・準備資料（未適用）。ライセンスの確定・`LICENSE`ファイル配置・Privateリポジトリの公開操作はすべてオーナー承認後に実施する。**
+作成: 2026-12-27（2026-12-28 GitHub Public化済み反映） / 根拠: [OPEN_SOURCE_POLICY.md](OPEN_SOURCE_POLICY.md)（O-09）、[ADR-011](adr/ADR-011-open-hardware.md)、[ADR-013](adr/ADR-013-architecture-d-x500-pricing-gpl.md)（O-25 AM32 GPL-3.0 確定）
+状態: **案・準備資料（ライセンス未適用）。リポジトリ自体は2026-12-28時点でGitHub Public状態だが、正式ライセンスの確定・`LICENSE`ファイル配置・公式リリース公開はすべてオーナー承認後に実施する。**
 
 ---
 
@@ -33,9 +33,9 @@
 
 ---
 
-## 3. Private リポジトリ公開前チェックリスト（公開時期は別途承認）
+## 3. 公開・正式ライセンス適用前チェックリスト（リポジトリは現在Public・ライセンス未適用）
 
-公開操作（GitHub Visibility を Private → Public に変更、または公開用クリーンリポジトリ作成）の前に以下を完了する。
+GitHub Visibility は既に Public となっているため、正式 `LICENSE` 配置・公式リリース公開（または公開用クリーンリポジトリ整理）の前に以下を優先確認・完了する。
 
 - [ ] **C-1 権利・第三者資料の確認**: ST/TI等の公式PDFや非公開資料がリポジトリに含まれていないこと（参照URLと取得手順のみ）。
 - [ ] **C-2 秘密情報・個人情報の監査**: 全ファイルおよび Git 履歴に API キー・トークン・個人メールアドレス・発注個人情報が含まれていないこと。
